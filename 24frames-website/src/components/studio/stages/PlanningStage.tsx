@@ -5,7 +5,7 @@ import { optimised } from "../ui/optimised";
 import styles from "../stages.module.css";
 import px from "../planning.module.css";
 import { StageFooter, StageHeader } from "./StageChrome";
-import PartnerBloom from "./PartnerBloom";
+import PartnerCarousel from "./PartnerCarousel";
 import { PLANNING_SERVICES } from "@/lib/commission/planning";
 import type { StageProps } from "./types";
 
@@ -23,7 +23,7 @@ const jumpTo = (y: number) => {
 };
 
 /* Glide the page until a service's circle sits in the middle of the screen,
-   then resolve — the flower opens or closes only once it is centred. The
+   then resolve — the ring opens or closes only once it is centred. The
    aim is re-measured every frame, so it lands true even if the page shifts. */
 function glideToCentre(id: string): Promise<void> {
   const el = document.querySelector<HTMLElement>(`[data-stage="${id}"]`);
@@ -57,7 +57,7 @@ function glideToCentre(id: string): Promise<void> {
 
 /* Keep an opening or closing service exactly where it is on screen: while
    its row grows or shrinks, scroll by however far it would have moved, so
-   the flower never drifts up or down. A visitor who scrolls takes over. */
+   the ring never drifts up or down. A visitor who scrolls takes over. */
 function holdStill(id: string, opening?: boolean) {
   const el = document.querySelector<HTMLElement>(`[data-stage="${id}"]`);
   if (!el) return () => {};
@@ -94,7 +94,8 @@ function holdStill(id: string, opening?: boolean) {
     // When opening or closing, also wait for the stage to reach its final
     // size: a busy phone can start the growth a beat late.
     const core = el.querySelector<HTMLElement>("button[aria-expanded]");
-    const target = opening === undefined ? null : opening ? el.offsetWidth : core?.offsetWidth ?? el.offsetHeight;
+    const openSize = el.querySelector<HTMLElement>("[data-open-size]");
+    const target = opening === undefined ? null : opening ? openSize?.offsetHeight ?? el.offsetWidth : core?.offsetWidth ?? el.offsetHeight;
     const arrived = target === null || Math.abs(el.offsetHeight - target) <= 1;
     const still = arrived && now - settledAt > 300 && now - t0 > 1000;
     if (!still && now - t0 < 4000) raf = requestAnimationFrame(tick);
@@ -108,14 +109,14 @@ function holdStill(id: string, opening?: boolean) {
   return end;
 }
 
-/* Frame 02 — the 24 Frames privileges. Nothing to choose here: four
+/* Frame 02 — the 24 Frames privileges. Nothing to choose here: the
    services, each a single circle set alternately left and right. Opening
-   one blooms it into a flower of its five partner brands; couples mention 24 Frames
+   one turns it into a carousel of its partner brands; couples mention 24 Frames
    at those brands to redeem their privilege, and the sales team walks them
    through the offers on the call or in person. */
 export default function PlanningStage({ go }: StageProps) {
   const [open, setOpen] = useState<string | null>(null);
-  // The partner whose card is showing beside the open flower (index into its partners).
+  // The partner whose card is showing beside the open ring (index into its partners).
   const [pick, setPick] = useState<number | null>(null);
   const release = useRef<() => void>(() => {});
   useEffect(() => () => release.current(), []);
@@ -124,10 +125,10 @@ export default function PlanningStage({ go }: StageProps) {
     if (id) release.current = holdStill(id, opening);
   };
   const choose = (k: number | null) => {
-    if (open && sideBySide()) keep(open); // the card swaps in beside the flower
+    if (open && sideBySide()) keep(open); // the card swaps in beside the ring
     setPick(k);
   };
-  // On a phone the card lands below the flower, so bring it into view.
+  // On a phone the card lands below the ring, so bring it into view.
   useEffect(() => {
     if (pick === null || sideBySide()) return;
     const t = window.setTimeout(() => {
@@ -144,7 +145,7 @@ export default function PlanningStage({ go }: StageProps) {
     return () => window.clearTimeout(t);
   }, [pick]);
   // Opening or closing: first glide the circle to the middle of the screen,
-  // then bloom or fold it there, holding it still while its row resizes.
+  // then open or close it there, holding it still while its row resizes.
   const busy = useRef(false);
   const toggle = async (id: string) => {
     if (busy.current) return;
@@ -176,13 +177,13 @@ export default function PlanningStage({ go }: StageProps) {
           return (
             <li key={s.id} className={`${px.row} ${side} ${on ? px.rowOpen : ""}`} style={{ "--i": i } as React.CSSProperties}>
               <div className={px.stage} data-stage={s.id}>
-                <PartnerBloom
+                <PartnerCarousel
                   service={s}
                   open={on}
                   onToggle={() => toggle(s.id)}
                   eager={i < 2}
                   selected={on ? pick : null}
-                  onPick={(k) => choose(pick === k ? null : k)}
+                  onPick={(k) => choose(k === null || pick === k ? null : k)}
                 />
               </div>
 
@@ -205,7 +206,7 @@ export default function PlanningStage({ go }: StageProps) {
                     )}
                   </ol>
                 )}
-                {on && pick === null && <p className={px.hint}>Tap a petal or a name to see the place and the privilege.</p>}
+                {on && pick === null && <p className={px.hint}>Tap a card or a name to see the place and the privilege — or drag the ring to turn it.</p>}
                 {on && pick !== null && s.partners[pick] && (() => {
                   const p = s.partners[pick];
                   return (
