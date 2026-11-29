@@ -246,7 +246,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                 className={`${styles.tile} ${styles.finalTile}`}
               >
                 <div ref={finalInnerRef} className={styles.finalTileInner}>
-                  <span className={styles.finalFrameNo}>24 / 24</span>
+                  <span className={styles.finalFrameNo} aria-hidden="true">24 / 24</span>
                   <div className={styles.finalBrand}>
                     <img
                       src="/images/logo-dark-header.webp"

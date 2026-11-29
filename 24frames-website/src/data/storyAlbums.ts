@@ -74,6 +74,41 @@ export const STORY_ALBUMS: Record<string, StoryAlbum> = {
       { src: "/images/stories/karthik-and-gayathri/album/album-18.jpg", webp: "/images/stories/karthik-and-gayathri/album/album-18.webp", w: 1500, h: 2000 },
     ],
   },
+  "jaswanth-and-sai-swetha": {
+    kicker: "The Album",
+    title: "Jaswanth Sai & Sai Swetha, before the wedding",
+    intro: "Their pre-wedding session — carved doorways and a courtyard swing by day, sandstone arches and palace façades lit up after dark.",
+    film: null,
+    frames: [
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-01.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-01.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-02.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-02.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-03.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-03.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-04.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-04.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-05.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-05.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-06.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-06.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-07.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-07.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-08.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-08.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/jaswanth-and-sai-swetha/album/album-09.jpg", webp: "/images/stories/jaswanth-and-sai-swetha/album/album-09.webp", w: 1067, h: 1600 },
+    ],
+  },
+  "vidya-sagar-and-harshitha": {
+    kicker: "The Album",
+    title: "Vidya Sagar & Harshitha, after the wedding",
+    intro: "A post-wedding session in ivory — a walk under palms as the sky turned pink, then portraits by a pool lit blue after dark.",
+    film: null,
+    frames: [
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-01.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-01.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-02.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-02.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-03.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-03.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-04.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-04.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-05.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-05.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-06.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-06.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-07.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-07.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-08.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-08.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-09.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-09.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-10.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-10.webp", w: 1067, h: 1600 },
+    ],
+  },
 };
 
 // Route aliases share the same album.
