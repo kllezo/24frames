@@ -1,7 +1,7 @@
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/homepage/HeroSection";
-import LivingContactSheet from "@/components/homepage/LivingContactSheet";
+import VowsSection from "@/components/homepage/VowsSection";
 import TheCollection from "@/components/homepage/TheCollection";
 import FounderRecognitionSection from "@/components/homepage/FounderRecognitionSection";
 import AsSeenInStrip from "@/components/homepage/AsSeenInStrip";
@@ -19,8 +19,8 @@ export default function HomePage() {
         {/* The First Frame (Cinematic Hero Opening) */}
         <HeroSection />
 
-        {/* The Vows (Curated Exhibition & Wedding Stories Archive) */}
-        <LivingContactSheet />
+        {/* The Vows — six client wedding stories and the wedding film */}
+        <VowsSection />
 
         {/* The Collection (Curated Disciplines of Optics) */}
         <TheCollection />

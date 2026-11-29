@@ -57,15 +57,17 @@ export default function StoriesPage() {
                     <span className={styles.badgeTopRight}>
                       {story.framesCount} CURATED FRAMES
                     </span>
-                    <span className={styles.badgeBottomLeft}>
-                      {story.venue}
-                    </span>
+                    {story.venue && (
+                      <span className={styles.badgeBottomLeft}>
+                        {story.venue}
+                      </span>
+                    )}
                   </div>
 
                   <div className={styles.storyCardBody}>
                     <div className={styles.storyMetaRow}>
                       <span className={styles.storyCategory}>{story.category}</span>
-                      <span className={styles.storyYear}>{story.year}</span>
+                      {story.year && <span className={styles.storyYear}>{story.year}</span>}
                     </div>
 
                     <h2 className={styles.storyTitle}>{story.title}</h2>
@@ -74,7 +76,7 @@ export default function StoriesPage() {
                     <p className={styles.storyExcerpt}>{story.narrativeOverview}</p>
 
                     <div className={styles.storyCardFooter}>
-                      <span className={styles.locationSpan}>{story.location}</span>
+                      <span className={styles.locationSpan}>{story.location || story.category}</span>
                       <span className={styles.explorePrompt}>
                         Step Inside Story →
                       </span>

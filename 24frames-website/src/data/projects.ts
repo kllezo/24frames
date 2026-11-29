@@ -297,36 +297,4 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
       }
     ]
   },
-  "nishanth-sanzena": {
-    slug: "nishanth-sanzena",
-    title: "Nishanth X Sanzena",
-    subtitle: "Couple Shoot Film",
-    client: "Nishanth & Sanzena",
-    category: "Couple Shoot Film",
-    location: "Hyderabad, India",
-    venue: "Outdoor Editorial Location",
-    year: "2024",
-    coverImage: "/videos/portfolio/nishanth-sanzena/poster.jpg",
-    heroAspect: "cinematic",
-    overview:
-      "A 3-minute 12-second cinematic couple shoot film directed and produced by 24 Frames Wedding Films. Combining intimate handheld framing with sweeping widescreen compositions.",
-    story: [
-      "Streamed in 4K UHD via YouTube: https://youtu.be/s32UT21hnBg",
-      "Directed and graded by 24 Frames Wedding Films."
-    ],
-    filmReel: {
-      camera: "ARRI Alexa Mini LF / Sony FX6",
-      lens: "Cooke Anamorphic /i Full Frame Plus",
-      aspectRatio: "2.39:1 Anamorphic Cinema",
-      colorProfile: "Arri LogC to 24F Film Print Emulation",
-      framesCount: "Duration: 3m 12s (4K UHD)"
-    },
-    gallery: [
-      {
-        url: "/videos/portfolio/nishanth-sanzena/poster.jpg",
-        caption: "Nishanth X Sanzena — Theatrical Poster",
-        aspect: "landscape"
-      }
-    ]
-  }
 };

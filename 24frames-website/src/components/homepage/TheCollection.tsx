@@ -380,7 +380,6 @@ export default function TheCollection({ isDedicatedRoute = false }: TheCollectio
                   tabIndex={0}
                   role="button"
                   aria-expanded={isSelected}
-                  aria-label={`${discipline.title} portfolio`}
                 >
                   {/* Background Photographic Canvas */}
                   <div className={styles.imageCanvas}>
@@ -533,7 +532,7 @@ export default function TheCollection({ isDedicatedRoute = false }: TheCollectio
                         className={styles.textLink}
                         data-custom-nav="true"
                         onClick={(e) => handleNavigateClick(e, discipline, displayImage)}
-                        aria-label={`Enter the full ${discipline.title} portfolio`}
+                        aria-label={`View gallery — ${discipline.title}`}
                       >
                         View gallery <span aria-hidden="true">→</span>
                       </Link>

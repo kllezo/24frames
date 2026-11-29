@@ -125,7 +125,7 @@ export default function HeroSection() {
           <Link
             href="/#vows"
             className={styles.scrollDownBtn}
-            aria-label="Scroll to The Vows chapter"
+            aria-label="Explore the living cinema — scroll to The Vows"
           >
             <span>EXPLORE THE LIVING CINEMA</span>
             <span className={styles.arrowIcon} aria-hidden="true">↓</span>

@@ -111,17 +111,27 @@ export default async function StoryDetailPage({ params }: PageProps) {
                 </div>
 
                 <div className={styles.metadataGrid}>
+                  {story.location && (
+                    <div className={styles.metaCell}>
+                      <span className={styles.metaLabel}>LOCATION</span>
+                      <span className={styles.metaVal}>{story.location}</span>
+                    </div>
+                  )}
+                  {story.venue && (
+                    <div className={styles.metaCell}>
+                      <span className={styles.metaLabel}>VENUE</span>
+                      <span className={styles.metaVal}>{story.venue}</span>
+                    </div>
+                  )}
+                  {story.year && (
+                    <div className={styles.metaCell}>
+                      <span className={styles.metaLabel}>ARCHIVE YEAR</span>
+                      <span className={styles.metaVal}>{story.year}</span>
+                    </div>
+                  )}
                   <div className={styles.metaCell}>
-                    <span className={styles.metaLabel}>LOCATION</span>
-                    <span className={styles.metaVal}>{story.location}</span>
-                  </div>
-                  <div className={styles.metaCell}>
-                    <span className={styles.metaLabel}>VENUE</span>
-                    <span className={styles.metaVal}>{story.venue}</span>
-                  </div>
-                  <div className={styles.metaCell}>
-                    <span className={styles.metaLabel}>ARCHIVE YEAR</span>
-                    <span className={styles.metaVal}>{story.year}</span>
+                    <span className={styles.metaLabel}>COVERAGE</span>
+                    <span className={styles.metaVal}>{story.category}</span>
                   </div>
                   <div className={styles.metaCell}>
                     <span className={styles.metaLabel}>CURATED FRAMES</span>

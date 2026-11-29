@@ -1,0 +1,181 @@
+/* The Vows — six wedding stories as an editorial collection. */
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.5vw, 48px);
+}
+
+.grid {
+  --gap-x: clamp(40px, 6vw, 104px);
+  --gap-y: clamp(72px, 8vw, 128px);
+  --offset: clamp(96px, 11vw, 176px);
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--offset);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap-x);
+  row-gap: var(--gap-y);
+}
+
+/* The right-hand column sits lower, like facing pages in a magazine. */
+.card:nth-child(even) { translate: 0 var(--offset); }
+
+.card {
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.grid[data-armed] .card:not([data-shown]) { opacity: 0; transform: translateY(28px); }
+.card:nth-child(even)[data-shown] { transition-delay: 0.12s; }
+
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.link:focus-visible { outline: 2px solid #b4935a; outline-offset: 8px; }
+
+/* Every cover is 4:5, with its own crop position. */
+.media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #ece4d6;
+}
+.media picture { display: block; width: 100%; height: 100%; }
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* The photograph settles into place as the card arrives. */
+.card[data-shown] .media img,
+.grid:not([data-armed]) .media img { transform: none; }
+/* A fine champagne line drawn inside the frame on hover. */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(250, 246, 238, 0.85);
+  opacity: 0;
+  transition: opacity 0.6s ease, inset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .media img { transform: scale(1.035); }
+  .link:hover .media::after { opacity: 1; inset: 18px; }
+  .link:hover .cta { color: #09453e; gap: 14px; }
+  .link:hover .cta::after { transform: scaleX(1); }
+}
+
+.body {
+  padding-top: clamp(20px, 2vw, 28px);
+  max-width: 520px;
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 12px;
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8a6f45;
+}
+.no {
+  font-family: var(--font-mono, "Space Mono", ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  color: #b4935a;
+  padding-right: 14px;
+  border-right: 1px solid rgba(180, 147, 90, 0.45);
+}
+
+.names {
+  margin: 0;
+  font-family: var(--font-headline, "Cormorant Garamond", serif);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.4vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #141713;
+  text-wrap: balance;
+}
+
+.desc {
+  margin: 12px 0 0;
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+  line-height: 1.65;
+  color: #4a403b;
+  text-wrap: pretty;
+}
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #141713;
+  transition: color 0.4s ease, gap 0.4s ease;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tablet: still two columns, with a gentler offset. */
+@media (max-width: 1023px) {
+  .grid {
+    --gap-x: clamp(24px, 4vw, 40px);
+    --gap-y: 72px;
+    --offset: 72px;
+  }
+  .names { font-size: clamp(1.5rem, 3.2vw, 1.9rem); }
+}
+
+/* Phones: one column, large photographs, no offset. */
+@media (max-width: 767px) {
+  .wrap { padding: 0 20px; }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 64px;
+    padding-bottom: 0;
+  }
+  .card:nth-child(even) { translate: none; }
+  .card { transition-duration: 0.8s; }
+  .grid[data-armed] .card:not([data-shown]) { transform: translateY(18px); }
+  .card:nth-child(even)[data-shown] { transition-delay: 0s; }
+  .media img { transform: scale(1.03); }
+  .body { padding-top: 18px; }
+  .names { font-size: clamp(1.6rem, 7.2vw, 2rem); }
+  .cta { min-height: 44px; margin-top: 8px; padding-bottom: 0; }
+  .cta::after { bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .media img, .media::after, .cta, .cta::after { transition: none; }
+  .media img { transform: none; }
+}

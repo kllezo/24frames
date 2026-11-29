@@ -376,7 +376,6 @@ export default function ClientGalleryExperience({
         <div ref={gridRef} className={styles.cardsShowcaseWrapper}>
           <div
             className={styles.cardsGrid}
-            role="list"
           >
             {CLIENT_GALLERY_FEATURES.map((item) => {
               const themeClass = styles[`card_${item.theme}`] || "";
@@ -388,7 +387,6 @@ export default function ClientGalleryExperience({
                   href={item.href}
                   data-custom-nav="true"
                   className={`${styles.card} ${themeClass} ${isOpen ? styles.cardOpen : ""}`}
-                  aria-label={`${item.number} ${item.title} — Click to view section`}
                   aria-expanded={isOpen}
                   onPointerEnter={(e) => handlePointerEnter(item.id, e)}
                   onPointerLeave={handlePointerLeave}

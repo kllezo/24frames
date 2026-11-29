@@ -160,7 +160,7 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     },
     framesCount: 7,
     nextStorySlug: "sirish-and-harshitha",
-    prevStorySlug: "karthik-and-gayathri",
+    prevStorySlug: "vidya-sagar-and-harshitha",
     frames: [
       {
         id: "bs-01",
@@ -662,7 +662,7 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
       secondaryButtonText: "Return to All Stories"
     },
     framesCount: 9,
-    nextStorySlug: "bellam-srikonda",
+    nextStorySlug: "jaswanth-and-sai-swetha",
     prevStorySlug: "hrithika-abhishek",
     frames: [
       {
@@ -765,6 +765,226 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
         caption: "Artisanal heritage detail: a vintage folding field camera resting on a wooden tripod on the lawn"
       }
     ]
+  },
+  "jaswanth-and-sai-swetha": {
+    slug: "jaswanth-and-sai-swetha",
+    title: "Jaswanth Sai & Sai Swetha",
+    shortTitle: "Jaswanth Sai & Sai Swetha",
+    subtitle: "Pre-Wedding Portraits & Wedding Celebration",
+    coupleNames: "Jaswanth Sai & Sai Swetha",
+    category: "Wedding & Pre-Wedding",
+    location: "",
+    venue: "",
+    year: "",
+    chapterKicker: "HERITAGE COURTYARDS · PALACE NIGHTS · WEDDING VOWS",
+    coverImage: "/images/stories/jaswanth-and-sai-swetha/cover.jpg",
+    coverWebp: "/images/stories/jaswanth-and-sai-swetha/cover.webp",
+    coverPosition: "50% 40%",
+    coverCaption: "Jaswanth Sai and Sai Swetha in an embrace before a palace façade lit at night",
+    narrativeOverview:
+      "A celebration photographed over several days — a pre-wedding session in heritage courtyards and before palace façades lit at night, then a wedding in gold silk beneath a floral mandap.",
+    curatorialStatement: [
+      "Their pre-wedding portraits move from carved doorways and a courtyard swing in daylight to sandstone arches and palace façades glowing after dark.",
+      "The wedding days follow the same warmth: getting ready by the mirror, the rituals in gold silk, and a final garlanded embrace under fireworks."
+    ],
+    editorialSection: {
+      chapterBadge: "PRE-WEDDING & WEDDING",
+      chapterTitle: "From Courtyard Light to Palace Nights",
+      handwrittenQuote: {
+        kicker: "After dark",
+        text: "“The façade lit up behind them, and for a moment the whole evening felt like theirs alone.”"
+      },
+      provenance: {
+        label: "Coverage",
+        value: "Pre-wedding session & wedding celebrations"
+      },
+      exhibitionFocus: {
+        label: "Editorial Style",
+        value: "Heritage settings, night portraits & candid ritual"
+      },
+      narrativeLead:
+        "Heritage courtyards by day, palace façades by night, and a wedding told through the small moments in between.",
+      curatorialStatement: [
+        "Their pre-wedding portraits move from carved doorways and a courtyard swing in daylight to sandstone arches and palace façades glowing after dark.",
+        "The wedding days follow the same warmth: getting ready by the mirror, the rituals in gold silk, and a final garlanded embrace under fireworks."
+      ]
+    },
+    galleryEditorial: {
+      badge: "THE WEDDING DAY",
+      title: "The Wedding Day",
+      subtitle: "Getting ready, the ceremony in gold silk, and the night that closed it.",
+      narrativeFragments: [
+        { chapter: "The Mirror", note: "Coral silk, temple jewellery and a last look before the day began.", position: "right" },
+        { chapter: "The Mandap", note: "Gold silk beneath the floral canopy.", position: "left" }
+      ]
+    },
+    inquiryCta: {
+      tag: "Wedding & Pre-Wedding",
+      heading: "Tell Us About Your Celebration",
+      body:
+        "From a pre-wedding session to every day of the wedding, we would love to hear what you are planning.",
+      primaryButtonText: "Explore Commission Availability →",
+      secondaryButtonText: "Return to All Stories"
+    },
+    framesCount: 5,
+    nextStorySlug: "vidya-sagar-and-harshitha",
+    prevStorySlug: "karthik-and-gayathri",
+    frames: [
+      {
+        id: "js-01",
+        frameNo: "01",
+        filename: "album-10.jpg",
+        url: "/images/stories/jaswanth-and-sai-swetha/album/album-10.jpg",
+        webpUrl: "/images/stories/jaswanth-and-sai-swetha/album/album-10.webp",
+        width: 1067,
+        height: 1600,
+        aspect: "portrait",
+        caption: "Sai Swetha at the mirror on the wedding morning, in coral silk and temple jewellery"
+      },
+      {
+        id: "js-02",
+        frameNo: "02",
+        filename: "album-11.jpg",
+        url: "/images/stories/jaswanth-and-sai-swetha/album/album-11.jpg",
+        webpUrl: "/images/stories/jaswanth-and-sai-swetha/album/album-11.webp",
+        width: 1067,
+        height: 1600,
+        aspect: "portrait",
+        caption: "Sai Swetha in soft window light before the ceremony"
+      },
+      {
+        id: "js-03",
+        frameNo: "03",
+        filename: "album-12.jpg",
+        url: "/images/stories/jaswanth-and-sai-swetha/album/album-12.jpg",
+        webpUrl: "/images/stories/jaswanth-and-sai-swetha/album/album-12.webp",
+        width: 1067,
+        height: 1600,
+        aspect: "portrait",
+        caption: "Jaswanth Sai and Sai Swetha sharing a smile before the ceremony"
+      },
+      {
+        id: "js-04",
+        frameNo: "04",
+        filename: "album-13.jpg",
+        url: "/images/stories/jaswanth-and-sai-swetha/album/album-13.jpg",
+        webpUrl: "/images/stories/jaswanth-and-sai-swetha/album/album-13.webp",
+        width: 1067,
+        height: 1600,
+        aspect: "portrait",
+        caption: "The couple in gold silk at the mandap, beneath the floral canopy"
+      },
+      {
+        id: "js-05",
+        frameNo: "05",
+        filename: "album-14.jpg",
+        url: "/images/stories/jaswanth-and-sai-swetha/album/album-14.jpg",
+        webpUrl: "/images/stories/jaswanth-and-sai-swetha/album/album-14.webp",
+        width: 1067,
+        height: 1600,
+        aspect: "portrait",
+        caption: "Garlanded and close, with fireworks in the night sky behind them"
+      }
+    ]
+  },
+  "vidya-sagar-and-harshitha": {
+    slug: "vidya-sagar-and-harshitha",
+    title: "Vidya Sagar & Harshitha",
+    shortTitle: "Vidya Sagar & Harshitha",
+    subtitle: "Wedding Celebration & Post-Wedding Portraits",
+    coupleNames: "Vidya Sagar & Harshitha",
+    category: "Wedding & Post-Wedding",
+    location: "",
+    venue: "",
+    year: "",
+    chapterKicker: "RED SILK · IVORY AT DUSK · BLUE AFTER DARK",
+    coverImage: "/images/stories/vidya-sagar-and-harshitha/cover.jpg",
+    coverWebp: "/images/stories/vidya-sagar-and-harshitha/cover.webp",
+    coverPosition: "50% 45%",
+    coverCaption: "Vidya Sagar and Harshitha walking hand in hand under palms at dusk",
+    narrativeOverview:
+      "A wedding in red and gold silk, followed by a post-wedding session in ivory — a walk under palms at dusk and portraits beside a pool lit blue after dark.",
+    curatorialStatement: [
+      "After the wedding, the two of them returned to the camera in matching ivory: a slow walk on the lawn as the sky turned pink, and close, unguarded portraits as night fell.",
+      "By the pool, the light turned blue and the session became playful — a twirl, a dip, and a dupatta caught in the air."
+    ],
+    editorialSection: {
+      chapterBadge: "WEDDING & POST-WEDDING",
+      chapterTitle: "Ivory at Dusk",
+      handwrittenQuote: {
+        kicker: "Golden hour",
+        text: "“The sky turned pink over the palms, and they simply kept walking.”"
+      },
+      provenance: {
+        label: "Coverage",
+        value: "Wedding celebrations & post-wedding session"
+      },
+      exhibitionFocus: {
+        label: "Editorial Style",
+        value: "Dusk light, night portraits & quiet intimacy"
+      },
+      narrativeLead:
+        "Red silk for the wedding, ivory for the evening after — and a pool lit blue to close the story.",
+      curatorialStatement: [
+        "After the wedding, the two of them returned to the camera in matching ivory: a slow walk on the lawn as the sky turned pink, and close, unguarded portraits as night fell.",
+        "By the pool, the light turned blue and the session became playful — a twirl, a dip, and a dupatta caught in the air."
+      ]
+    },
+    galleryEditorial: {
+      badge: "THE WEDDING DAY",
+      title: "The Wedding Day",
+      subtitle: "Red silk, gold jewellery and the quiet moments between rituals.",
+      narrativeFragments: [
+        { chapter: "Together", note: "Ivory and red silk on the wedding day.", position: "right" },
+        { chapter: "The Veil", note: "A smile under red and gold.", position: "left" }
+      ]
+    },
+    inquiryCta: {
+      tag: "Wedding & Post-Wedding",
+      heading: "Tell Us About Your Celebration",
+      body:
+        "From the wedding itself to a relaxed session afterwards, we would love to hear what you are planning.",
+      primaryButtonText: "Explore Commission Availability →",
+      secondaryButtonText: "Return to All Stories"
+    },
+    framesCount: 3,
+    nextStorySlug: "bellam-srikonda",
+    prevStorySlug: "jaswanth-and-sai-swetha",
+    frames: [
+      {
+        id: "vh-01",
+        frameNo: "01",
+        filename: "album-11.jpg",
+        url: "/images/stories/vidya-sagar-and-harshitha/album/album-11.jpg",
+        webpUrl: "/images/stories/vidya-sagar-and-harshitha/album/album-11.webp",
+        width: 1067,
+        height: 1600,
+        aspect: "portrait",
+        caption: "Vidya Sagar and Harshitha together on the wedding day, in ivory and red silk"
+      },
+      {
+        id: "vh-02",
+        frameNo: "02",
+        filename: "album-12.jpg",
+        url: "/images/stories/vidya-sagar-and-harshitha/album/album-12.jpg",
+        webpUrl: "/images/stories/vidya-sagar-and-harshitha/album/album-12.webp",
+        width: 1067,
+        height: 1600,
+        aspect: "portrait",
+        caption: "A quiet moment between the couple on the wedding day"
+      },
+      {
+        id: "vh-03",
+        frameNo: "03",
+        filename: "album-13.jpg",
+        url: "/images/stories/vidya-sagar-and-harshitha/album/album-13.jpg",
+        webpUrl: "/images/stories/vidya-sagar-and-harshitha/album/album-13.webp",
+        width: 1067,
+        height: 1600,
+        aspect: "portrait",
+        caption: "Harshitha in a red veil and gold jewellery, smiling down"
+      }
+    ]
   }
 };
 
@@ -779,4 +999,6 @@ export const STORIES_LIST: StoryDetail[] = [
   STORIES_DATA["sirish-and-harshitha"],
   STORIES_DATA["hrithika-abhishek"],
   STORIES_DATA["karthik-and-gayathri"],
+  STORIES_DATA["jaswanth-and-sai-swetha"],
+  STORIES_DATA["vidya-sagar-and-harshitha"],
 ];

@@ -61,6 +61,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "sirish-and-harshitha",
     "hrithika-abhishek",
     "karthik-and-gayathri",
+    "jaswanth-and-sai-swetha",
+    "vidya-sagar-and-harshitha",
   ].map((slug) => ({
     url: `${baseUrl}/stories/${slug}`,
     lastModified: currentDate,

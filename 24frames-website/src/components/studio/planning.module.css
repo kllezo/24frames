@@ -5,7 +5,8 @@
 
 .row {
   --D: clamp(210px, 21vw, 280px);   /* the service circle */
-  --F: calc(var(--D) * 2.45);       /* the bloomed lotus */
+  --F: calc(var(--D) * 2.45);       /* the width of the open ring */
+  --Fo: calc(var(--F) * 0.64);      /* and its height */
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -22,19 +23,62 @@
   to { opacity: 1; transform: none; }
 }
 
-/* A box the size of the bloomed flower; it grows taller as the flower opens. */
+/* A box as wide as the open ring; it grows taller as the ring opens. */
 .stage { position: relative; width: var(--F); height: var(--D); transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.rowOpen .stage { height: var(--F); }
+.rowOpen .stage { height: var(--Fo); }
+/* The open height, for PlanningStage to measure while it holds the ring still. */
+.openSize { position: absolute; top: 0; left: 0; width: 0; height: var(--Fo); visibility: hidden; pointer-events: none; }
 
-.bloom { position: absolute; inset: 0; display: grid; place-items: center; }
-.flower { position: absolute; left: 50%; top: 50%; width: var(--F); height: var(--F); transform: translate(-50%, -50%); overflow: visible; pointer-events: none; will-change: transform; contain: layout style; }
-/* The warm glow behind the flower: its own layer, so its breathing never repaints the petals. */
-.halo { position: absolute; left: 50%; top: 50%; width: calc(var(--F) * 0.98); height: calc(var(--F) * 0.98); margin: calc(var(--F) * -0.49) 0 0 calc(var(--F) * -0.49); border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(246, 220, 160, 0.5) 0%, rgba(243, 204, 204, 0.2) 55%, rgba(243, 204, 204, 0) 100%); opacity: 0; transform: scale(0.6); will-change: opacity, transform; transition: opacity 1.8s ease, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1); }
-.bloomOpen .halo { opacity: 1; transform: none; animation: haloBreath 5s ease-in-out 2.4s infinite; }
-@keyframes haloBreath { 50% { opacity: 0.72; } }
-.petalMono { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 54px; fill: #a9824a; letter-spacing: 1px; }
+/* The carousel: partner cards on a ring that turns round the seal. */
+.carousel { position: absolute; inset: 0; --cw: calc(var(--F) * 0.175); --ch: calc(var(--cw) * 1.46); }
+.scene { position: absolute; inset: 0; perspective: calc(var(--F) * 1.9); perspective-origin: 50% 36%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.carouselOpen .scene { cursor: grab; }
+.carouselOpen .scene:active { cursor: grabbing; }
+.ring { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; } /* only the circle and the cards take taps */
+/* A soft shadow on the floor beneath the ring. */
+.floor { position: absolute; left: 50%; top: 83%; width: 80%; height: 16%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(16, 48, 42, 0.16), rgba(16, 48, 42, 0)); opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+.carouselOpen .floor { opacity: 1; transition: opacity 1.4s ease 0.4s; }
 
-/* The partners, named beside the flower once it opens. */
+.slide { position: absolute; left: 50%; top: 47%; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); transform-style: preserve-3d; pointer-events: none; will-change: transform; }
+.carouselOpen .slidePick { pointer-events: auto; cursor: pointer; }
+.face,
+.back {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  opacity: 0;
+  background: #fffdf8;
+  box-shadow: 0 0 0 1px rgba(169, 138, 82, 0.35), 0 22px 30px -20px rgba(16, 48, 42, 0.5);
+}
+.face { display: flex; flex-direction: column; padding: 7% 7% 6%; transition: box-shadow 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.slidePick:hover .face { box-shadow: 0 0 0 1.5px #c9a768, 0 24px 32px -20px rgba(16, 48, 42, 0.55); }
+.slideOn .face { box-shadow: 0 0 0 2px #b8904c, 0 26px 34px -20px rgba(16, 48, 42, 0.55); transform: translateY(-4%); }
+.facePhoto { position: relative; flex: 1; min-height: 0; }
+.facePhotoClip { position: absolute; inset: 0; overflow: hidden; background: #e9dfcc; display: grid; place-items: center; }
+.facePhotoClip img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+.facePhotoClip .faceLogoOnly { width: 72%; height: 72%; object-fit: contain; }
+.faceMono { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: calc(var(--cw) * 0.3); color: #a9824a; }
+/* The brand's own mark, set on the photograph's lower edge like a seal. */
+.faceLogo { position: absolute; left: 50%; bottom: 0; width: 34%; aspect-ratio: 1; translate: -50% 50%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #fffdf8; box-shadow: 0 0 0 1px #c9a768, 0 0 0 3px #fffdf8, 0 6px 12px -6px rgba(16, 48, 42, 0.45); }
+.faceLogo img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+.faceLogo .logoContain { width: 74%; height: 74%; object-fit: contain; }
+.faceName { margin-top: 9%; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: max(11px, calc(var(--cw) * 0.13)); line-height: 1.08; text-align: center; color: #1d2a26; text-wrap: balance; }
+.faceHasLogo .faceName { margin-top: 22%; }
+.facePerk { display: block; margin-top: 3px; min-height: 1.2em; font-family: var(--mono, ui-monospace, monospace); font-size: max(7px, calc(var(--cw) * 0.066)); letter-spacing: 0.16em; text-transform: uppercase; text-align: center; color: #a98a52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A partner still to be confirmed: the monogram, waiting for its name. */
+.faceSoon { display: grid; place-content: center; justify-items: center; gap: 6%; background: #f9f3e6; box-shadow: inset 0 0 0 5px #f9f3e6, inset 0 0 0 6px rgba(185, 144, 76, 0.4), 0 22px 30px -20px rgba(16, 48, 42, 0.45); }
+.soonMark { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: calc(var(--cw) * 0.3); line-height: 1; color: rgba(184, 144, 76, 0.7); }
+/* The back of every card carries the 24 monogram. */
+.back { transform: rotateY(180deg); display: grid; place-items: center; background: #f7efdf; box-shadow: inset 0 0 0 5px #f7efdf, inset 0 0 0 6px rgba(185, 144, 76, 0.55), 0 22px 30px -20px rgba(16, 48, 42, 0.5); }
+.back span { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: calc(var(--cw) * 0.32); color: #b8904c; }
+
+/* The circle at the centre, inside the ring so the cards pass in front and behind. */
+.bill { position: absolute; left: 50%; top: 50%; width: var(--D); height: var(--D); margin: calc(var(--D) / -2) 0 0 calc(var(--D) / -2); transform-style: preserve-3d; }
+.bill .core { pointer-events: auto; }
+
+/* The partners, named beside the ring once it opens. */
 .partners {
   list-style: none;
   margin: 18px 0 0;
@@ -89,12 +133,12 @@
 }
 .core:hover { transform: scale(1.02); }
 .core:focus-visible { outline: 2px solid var(--gold, #a98a52); outline-offset: 12px; }
-.bloomOpen .core { transform: scale(0.62); box-shadow: 0 0 0 1px rgba(169, 138, 82, 0.7), 0 0 0 7px rgba(255, 250, 244, 0.95), 0 0 0 9px rgba(222, 168, 172, 0.55), 0 0 60px 10px rgba(246, 213, 140, 0.45); }
-.bloomOpen .core:hover { transform: scale(0.64); }
-.core > img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; transition: opacity 0.9s ease 0.3s, transform 1.2s ease; }
-.bloomOpen .core > img { opacity: 0; transform: scale(1.06); }
+.carouselOpen .core { transform: scale(0.56); box-shadow: 0 0 0 1px rgba(169, 138, 82, 0.7), 0 0 0 7px rgba(255, 250, 244, 0.95), 0 0 0 9px rgba(201, 167, 104, 0.45), 0 0 60px 10px rgba(246, 213, 140, 0.4); }
+.carouselOpen .core:hover { transform: scale(0.58); }
+.core > img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; -webkit-user-drag: none; transition: opacity 0.9s ease 0.3s, transform 1.2s ease; }
+.carouselOpen .core > img { opacity: 0; transform: scale(1.06); }
 
-/* The heart of the open flower: the 24 Frames seal on warm ivory. */
+/* The heart of the open ring: the 24 Frames seal on warm ivory. */
 .coreSeal {
   position: absolute;
   inset: 0;
@@ -109,7 +153,7 @@
   opacity: 0;
   transition: opacity 0.8s ease 0.5s;
 }
-.bloomOpen .coreSeal { opacity: 1; }
+.carouselOpen .coreSeal { opacity: 1; }
 .coreSeal img { width: 100%; height: auto; display: block; }
 .coreSeal small {
   font-family: var(--mono, ui-monospace, monospace);
@@ -129,15 +173,7 @@
 }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* The gold stamens appear once the petals have opened. */
-.stamens { opacity: 0; transform: scale(0.85); transform-origin: center; transform-box: fill-box; transition: opacity 0.4s ease, transform 0.4s ease; }
-.bloomOpen .stamens { opacity: 1; transform: none; transition: opacity 1.2s ease 1.6s, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.4s; }
-
-/* Petals you can tap once the flower is open. */
-.petalPick { pointer-events: visiblePainted; cursor: pointer; }
-.petalPick:hover > path:nth-child(2) { filter: brightness(1.03); }
-
-/* The partner's card: a photograph and a few lines, beside the flower. */
+/* The partner's card: a photograph and a few lines, beside the ring. */
 .hint { margin: 10px 0 0; font-size: 12.5px; font-style: italic; color: var(--sage, #66716b); }
 .card {
   position: relative;
@@ -200,7 +236,11 @@
 .footnote { margin: clamp(32px, 4vw, 48px) 0 0; font-size: 12.5px; color: var(--sage, #66716b); text-align: center; }
 
 @media (max-width: 820px) {
-  .row, .right { --D: min(40vw, 210px); --F: min(calc(var(--D) * 2.45), 92vw); grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .row, .right { --D: min(40vw, 210px); --F: min(calc(var(--D) * 2.45), 92vw); --Fo: calc(var(--F) * 0.74); grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .carousel { --cw: calc(var(--F) * 0.21); }
+  /* Narrow cards: let a long privilege take a second line instead of being cut. */
+  .face { padding: 6% 6% 5%; }
+  .facePerk { white-space: normal; letter-spacing: 0.08em; line-height: 1.3; text-wrap: balance; }
   .right .stage { order: 0; }
   .right .copy, .copy { text-align: center; justify-items: center; justify-self: center; }
   .card { grid-template-columns: 1fr; width: 100%; }
@@ -209,7 +249,7 @@
 }
 @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .row, .stage, .core, .halo { animation: none; transition: none; }
+  .row, .stage, .core, .face, .floor { animation: none; transition: none; }
 }
 
 /* Back from a partner's card to the list. */
