@@ -7,6 +7,7 @@ import DatePicker from "../ui/DatePicker";
 import { StageFooter, StageHeader } from "./StageChrome";
 import Invitation from "../ui/Invitation";
 import { coupleHints } from "@/lib/commission/validation";
+import { listMissing, stageMissing } from "../state/requirements";
 import { formatDateLong, isPastDate, todayISO, weekdayOf } from "@/lib/commission/format";
 import type { PreferredContact } from "@/lib/commission/types";
 import type { StageProps } from "./types";
@@ -16,11 +17,21 @@ const CONTACTS: { id: PreferredContact; label: string }[] = [
   { id: "call", label: "Phone call" },
 ];
 
-export default function CoupleStage({ draft, actions, go }: StageProps) {
+/** A small gold mark beside a required field. */
+function Req() {
+  return (
+    <>
+      <span className={cx.reqMark} aria-hidden="true">*</span>
+      <span className={cx.srOnlyReq}>(required)</span>
+    </>
+  );
+}
+
+export default function CoupleStage({ draft, quote, config, actions, go }: StageProps) {
   const c = draft.couple;
   const hints = coupleHints(draft);
-  const hasName = !!(c.brideName.trim() || c.groomName.trim());
   const past = isPastDate(c.weddingDate);
+  const missing = stageMissing("couple", draft, quote, config);
 
   return (
     <div className={styles.stageInner}>
@@ -28,13 +39,13 @@ export default function CoupleStage({ draft, actions, go }: StageProps) {
         frame="01"
         kicker="Frame 01 · The Couple"
         title={<>Tell us whose story <em>we are telling.</em></>}
-        lead="Only a name is needed to begin. Watch the invitation write itself as you go."
+        lead="A name, a phone number and the date are all we need to begin. Watch the invitation write itself as you go."
       />
 
       <div className={cx.coupleLayout}>
         <div className={cx.atelierForm}>
           <section className={cx.formCard} aria-labelledby="f-names">
-            <h2 id="f-names" className={cx.formCardTitle}><span>I</span> The couple</h2>
+            <h2 id="f-names" className={cx.formCardTitle}><span>I</span> The couple <Req /></h2>
             <div className={cx.namePair}>
               <label className={cx.lux}>
                 <input id="bride-name" value={c.brideName} onChange={(e) => actions.couple({ brideName: e.target.value })} placeholder=" " maxLength={60} autoComplete="off" />
@@ -49,7 +60,7 @@ export default function CoupleStage({ draft, actions, go }: StageProps) {
           </section>
 
           <section className={cx.formCard} aria-labelledby="f-date">
-            <h2 id="f-date" className={cx.formCardTitle}><span>II</span> The date</h2>
+            <h2 id="f-date" className={cx.formCardTitle}><span>II</span> The date <Req /></h2>
             <div className={cx.datePair}>
               <DatePicker
                 label="Exact date"
@@ -62,6 +73,7 @@ export default function CoupleStage({ draft, actions, go }: StageProps) {
               <span className={cx.orRule} aria-hidden="true">or</span>
               <label className={cx.lux}>
                 <input
+                  id="couple-approx-date"
                   value={c.approximateDate}
                   onChange={(e) => actions.couple({ approximateDate: e.target.value })}
                   placeholder=" "
@@ -91,8 +103,8 @@ export default function CoupleStage({ draft, actions, go }: StageProps) {
             <h2 id="f-reach" className={cx.formCardTitle}><span>III</span> How to reach you</h2>
             <div className={cx.reachGrid}>
               <label className={cx.lux}>
-                <input type="tel" inputMode="tel" value={c.phone} onChange={(e) => actions.couple({ phone: e.target.value })} placeholder=" " maxLength={20} aria-invalid={!!hints.phone} />
-                <span>Phone number</span>
+                <input id="couple-phone" type="tel" inputMode="tel" value={c.phone} onChange={(e) => actions.couple({ phone: e.target.value })} placeholder=" " maxLength={20} aria-invalid={!!hints.phone} aria-required="true" />
+                <span>Phone number <Req /></span>
                 {hints.phone && <small className={base.hint}>{hints.phone}</small>}
               </label>
               <label className={cx.lux}>
@@ -143,8 +155,7 @@ export default function CoupleStage({ draft, actions, go }: StageProps) {
         backLabel="Opening"
         onNext={() => go("planning")}
         nextLabel="Continue"
-        nextDisabled={past}
-        hint={past ? "The wedding date has already passed." : hasName ? undefined : "Add at least one name — it will appear on the proposal."}
+        hint={missing.length ? `Still needed: ${listMissing(missing)}.` : undefined}
       />
     </div>
   );

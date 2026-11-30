@@ -6490,3 +6490,7 @@ img.overtureCrest {
   color: var(--sage);
   opacity: 1;
 }
+
+/* Required-field marks on the couple step. */
+.reqMark { margin-left: 0.25em; color: #b8904c; font-weight: 600; }
+.srOnlyReq { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
