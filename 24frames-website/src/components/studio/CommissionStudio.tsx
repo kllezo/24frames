@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./studio.module.css";
 import cx from "./cinema.module.css";
 import { STAGES, clearStoredConsultation, useStudioStore, type StageId } from "./state/store";
+import { firstIncompleteStage, listMissing, stageMissing, type MissingItem } from "./state/requirements";
 import type { StudioConfig } from "@/lib/commission/types";
 import { coupleNames } from "@/lib/commission/model";
 import Ledger from "./Ledger";
@@ -62,7 +63,41 @@ export default function CommissionStudio({
     if (!confirmReset && d.open) d.close();
   }, [confirmReset]);
 
-  const go = (stage: StageId) => actions.go(stage);
+  /* Moving forward is only allowed once every step before the target has
+     its required details; otherwise the couple is taken to the first step
+     that still needs something, with a note of what is missing. */
+  const [blocked, setBlocked] = useState<{ stage: StageId; missing: MissingItem[] } | null>(null);
+  const firstIncomplete = firstIncompleteStage(state.draft, quote, config);
+  const go = (stage: StageId) => {
+    const to = STAGES.findIndex((s) => s.id === stage);
+    if (to > 0) {
+      for (let i = 1; i < to; i++) {
+        const id = STAGES[i].id;
+        const missing = stageMissing(id, state.draft, quote, config);
+        if (!missing.length) continue;
+        if (id !== state.stage) actions.go(id);
+        setBlocked({ stage: id, missing });
+        const focus = missing.find((m) => m.focus)?.focus;
+        if (focus) {
+          window.setTimeout(() => {
+            const el = document.getElementById(focus);
+            el?.scrollIntoView({ block: "center", behavior: "smooth" });
+            el?.focus({ preventScroll: true });
+          }, id === state.stage ? 0 : 450);
+        }
+        return;
+      }
+    }
+    setBlocked(null);
+    actions.go(stage);
+  };
+  // The note clears itself once the step is complete, or after a while.
+  const stillMissing = blocked ? stageMissing(blocked.stage, state.draft, quote, config) : [];
+  useEffect(() => {
+    if (!blocked) return;
+    const t = window.setTimeout(() => setBlocked(null), 7000);
+    return () => window.clearTimeout(t);
+  }, [blocked]);
   const props: StageProps = {
     config,
     draft: state.draft,
@@ -158,7 +193,8 @@ export default function CommissionStudio({
             <ol>
               {STAGES.slice(1).map((s, i) => {
                 const idx = i + 1;
-                const reachable = idx <= state.reached || idx <= stageIdx + 1;
+                // A step further on opens only once every step before it is complete.
+                const reachable = (idx <= state.reached || idx <= stageIdx + 1) && idx <= firstIncomplete;
                 const isCurrent = s.id === state.stage;
                 return (
                   <li key={s.id}>
@@ -227,6 +263,16 @@ export default function CommissionStudio({
           </button>
         </div>
       </dialog>
+
+      {blocked && stillMissing.length > 0 && blocked.stage === state.stage && (
+        <div className={styles.requiredNote} role="alert">
+          <strong>Almost there.</strong>{" "}
+          {blocked.stage === "commission"
+            ? `Before the proposal: ${listMissing(stillMissing)}.`
+            : `Before you continue, please add ${listMissing(stillMissing)}.`}
+          <button type="button" onClick={() => setBlocked(null)} aria-label="Dismiss">×</button>
+        </div>
+      )}
 
       {!portal && <IdleLock onWipe={() => clearStoredConsultation()} />}
     </div>
