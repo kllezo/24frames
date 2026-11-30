@@ -54,9 +54,6 @@ export default function StoriesPage() {
                       />
                     </picture>
                     <div className={styles.storyOverlay} />
-                    <span className={styles.badgeTopRight}>
-                      {story.framesCount} CURATED FRAMES
-                    </span>
                     {story.venue && (
                       <span className={styles.badgeBottomLeft}>
                         {story.venue}

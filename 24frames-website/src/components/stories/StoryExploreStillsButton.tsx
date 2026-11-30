@@ -3,14 +3,10 @@
 import styles from "@/app/stories/[slug]/StoryDetail.module.css";
 
 interface Props {
-  framesCount: number;
   targetId?: string;
 }
 
-export default function StoryExploreStillsButton({
-  framesCount,
-  targetId = "stills",
-}: Props) {
+export default function StoryExploreStillsButton({ targetId = "stills" }: Props) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const target = document.getElementById(targetId);
@@ -36,9 +32,8 @@ export default function StoryExploreStillsButton({
       href={`#${targetId}`}
       onClick={handleClick}
       className={styles.primaryActionBtn}
-      aria-label={`Explore curated stills (${framesCount})`}
     >
-      EXPLORE CURATED STILLS ({framesCount}) <span aria-hidden="true">↓</span>
+      EXPLORE THE STILLS <span aria-hidden="true">↓</span>
     </a>
   );
 }

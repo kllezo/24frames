@@ -133,16 +133,12 @@ export default async function StoryDetailPage({ params }: PageProps) {
                     <span className={styles.metaLabel}>COVERAGE</span>
                     <span className={styles.metaVal}>{story.category}</span>
                   </div>
-                  <div className={styles.metaCell}>
-                    <span className={styles.metaLabel}>CURATED FRAMES</span>
-                    <span className={styles.metaVal}>{story.framesCount} Stills</span>
-                  </div>
                 </div>
 
                 <p className={styles.heroNarrativeLead}>{story.narrativeOverview}</p>
 
                 <div className={styles.heroActionRow}>
-                  <StoryExploreStillsButton framesCount={story.frames.length} targetId="stills" />
+                  <StoryExploreStillsButton targetId="stills" />
                   <a href="#inquire" className={styles.secondaryActionBtn}>
                     COMMISSION 24 FRAMES <span>→</span>
                   </a>
