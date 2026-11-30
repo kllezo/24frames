@@ -352,6 +352,8 @@ export default function ClientGalleryExperience({
       <LiquidDotCanvas className={styles.liquidCanvas} />
 
       <div className={styles.container}>
+        {/* One box holds the heading and the five cards together. */}
+        <div className={styles.suitePanel}>
         {/* ── 1. EDITORIAL SECTION HEADER ── */}
         <div ref={headerRef} className={styles.editorialHeader}>
           <div className={styles.chapterBadgeRow}>
@@ -567,6 +569,7 @@ export default function ClientGalleryExperience({
               </span>
             </Link>
           </div>
+        </div>
         </div>
 
         {/* ── 3. REFINED BRAND CREST DIVIDER & SUB-FOOTER LINE MATCHING REFERENCE ── */}

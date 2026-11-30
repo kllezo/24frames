@@ -116,14 +116,21 @@
 /* ─────────────────────────────────────────────────────────────
    2. FIVE STEPPED ARCHIVAL FOLDER CARDS (EXACT REFERENCE COMP)
    ───────────────────────────────────────────────────────────── */
-.cardsShowcaseWrapper {
+/* The single box around the heading and the cards. */
+.suitePanel {
+  position: relative;
+  z-index: 5;
   background: #FFFFFF;
   border: 1px solid rgba(9, 69, 62, 0.12);
   border-radius: 4px;
-  padding: clamp(1.2rem, 1.8vw, 2rem);
-  /* Generous top headroom accommodates the dramatic physical upward pop-out */
-  padding-top: clamp(5.5rem, 7.5vw, 7.5rem);
   box-shadow: 0 12px 40px rgba(9, 69, 62, 0.05), 0 2px 6px rgba(0, 0, 0, 0.02);
+  padding: clamp(3.5rem, 5.5vw, 5.25rem) clamp(1.2rem, 1.8vw, 2rem) clamp(1.2rem, 1.8vw, 2rem);
+}
+.suitePanel .editorialHeader { margin-bottom: 0; }
+
+.cardsShowcaseWrapper {
+  /* Top headroom for the cards' upward pop-out, inside the shared box. */
+  padding-top: clamp(5rem, 7vw, 7rem);
   width: 100%;
   position: relative;
   z-index: 5;
@@ -717,11 +724,14 @@
     margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
   }
 
-  /* Compact wrapper padding without artificial 6rem desktop pop-out headroom */
+  .suitePanel { padding: 2.5rem clamp(1rem, 3.5vw, 1.5rem) clamp(1rem, 3.5vw, 1.5rem); }
+  /* Keep the small kicker inside the box on narrow screens. */
+  .suitePanel .goldRule { display: none; }
+  .suitePanel .chapterMarker { white-space: normal; text-align: center; letter-spacing: 0.16em; line-height: 1.7; }
+
+  /* Compact spacing without the desktop pop-out headroom */
   .cardsShowcaseWrapper {
-    padding: clamp(1rem, 3.5vw, 1.5rem);
-    padding-top: 1.5rem;
-    border-radius: 4px;
+    padding-top: 2rem;
   }
 
   /* Single clean vertical stack of archival folders */
