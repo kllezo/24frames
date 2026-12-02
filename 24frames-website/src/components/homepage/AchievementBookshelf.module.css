@@ -72,7 +72,7 @@
   font-weight: 400;
   font-style: italic;
   color: #77766E;
-  max-width: 640px;
+  max-width: 40rem;
   margin: 0 auto;
   line-height: 1.5;
 }
@@ -82,9 +82,9 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  max-width: 1000px;
+  max-width: 62.5rem;
   margin: 0 auto;
-  perspective: 800px;
+  perspective: 50rem;
 }
 
 /* ── Individual Shelf ───────────────────────────────── */
@@ -99,14 +99,14 @@
   justify-content: center;
   gap: clamp(1.25rem, 2.5vw, 2.5rem);
   padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 2rem) 0;
-  min-height: clamp(180px, 24vh, 260px);
+  min-height: clamp(11.25rem, 24vh, 16.25rem);
 }
 
 .shelfLedge {
   width: 100%;
-  height: 14px;
+  height: 0.875rem;
   background: linear-gradient(180deg, #E4DED2 0%, #D5CEBE 60%, #C8C0B0 100%);
-  border-radius: 0 0 4px 4px;
+  border-radius: 0 0 0.25rem 0.25rem;
   box-shadow:
     0 4px 12px rgba(32, 35, 31, 0.08),
     0 2px 4px rgba(32, 35, 31, 0.04),
@@ -117,10 +117,10 @@
 .shelfLedge::before {
   content: "";
   position: absolute;
-  top: -3px;
+  top: -0.1875rem;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 0.1875rem;
   background: linear-gradient(180deg, #D5CEBE, #E4DED2);
   border-radius: 2px 2px 0 0;
 }
@@ -139,7 +139,7 @@
 }
 
 .shelfItem:hover {
-  transform: translateY(-16px) scale(1.08) rotateX(-8deg) rotateY(4deg);
+  transform: translateY(-1rem) scale(1.08) rotateX(-8deg) rotateY(4deg);
   z-index: 10;
 }
 
@@ -159,9 +159,9 @@
 /* ── Item Visual (The "book/frame" on the shelf) ───── */
 .itemVisual {
   position: relative;
-  width: clamp(100px, 14vw, 140px);
-  height: clamp(130px, 18vw, 180px);
-  border-radius: 6px;
+  width: clamp(6.25rem, 14vw, 8.75rem);
+  height: clamp(8.125rem, 18vw, 11.25rem);
+  border-radius: 0.375rem;
   overflow: hidden;
   box-shadow:
     0 6px 20px rgba(32, 35, 31, 0.08),
@@ -188,7 +188,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 8px;
+  width: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -207,7 +207,7 @@
   align-items: center;
   gap: 0.1rem;
   text-align: center;
-  max-width: clamp(100px, 14vw, 140px);
+  max-width: clamp(6.25rem, 14vw, 8.75rem);
 }
 
 .itemType {
@@ -254,7 +254,7 @@
 /* ── Expanded Card ──────────────────────────────────── */
 .expandedCard {
   position: relative;
-  width: min(90vw, 780px);
+  width: min(90vw, 48.75rem);
   max-height: calc(100dvh - 2rem);
   max-height: calc(100svh - 2rem);
   overflow: hidden;
@@ -284,8 +284,8 @@
 
 .closeBtn {
   position: static;
-  width: 34px;
-  height: 34px;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 50%;
   background: var(--color-surface-alt);
   border: 1px solid var(--color-border);
@@ -329,7 +329,7 @@
 .expandedImage {
   width: 100%;
   height: 100%;
-  min-height: 360px;
+  min-height: 22.5rem;
   object-fit: cover;
   display: block;
 }
@@ -395,7 +395,7 @@
 }
 
 .expandedDivider {
-  width: 40px;
+  width: 2.5rem;
   height: 2px;
   background: var(--color-border);
   margin: 0.5rem 0;
@@ -455,7 +455,7 @@
 }
 
 .viewAll:hover .arrow {
-  transform: translateY(3px);
+  transform: translateY(0.1875rem);
 }
 
 /* ── Responsive ─────────────────────────────────────── */
@@ -468,12 +468,12 @@
   }
 
   .itemVisual {
-    width: 80px;
-    height: 105px;
+    width: 5rem;
+    height: 6.5625rem;
   }
 
   .itemLabel {
-    max-width: 80px;
+    max-width: 5rem;
   }
 
   .expandedBackdrop {
@@ -483,7 +483,7 @@
   .expandedCard {
     width: calc(100% - 1rem);
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1rem);
-    border-radius: 16px;
+    border-radius: 1rem;
   }
 
   .expandedHeader {
@@ -501,8 +501,8 @@
 
   .expandedImage {
     min-height: unset;
-    height: clamp(160px, 24vh, 220px);
-    max-height: 240px;
+    height: clamp(10rem, 24vh, 13.75rem);
+    max-height: 15rem;
   }
 
   .expandedContent {

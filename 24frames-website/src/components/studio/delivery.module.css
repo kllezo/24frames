@@ -3,8 +3,8 @@
 /* ---------- Lock glyph ---------- */
 
 .lock {
-  width: 30px;
-  height: 36px;
+  width: 1.875rem;
+  height: 2.25rem;
   overflow: visible;
   fill: none;
   stroke: var(--sage);
@@ -25,7 +25,7 @@
 
 .shackle {
   transform-box: view-box;
-  transform-origin: 12px 22px;
+  transform-origin: 0.75rem 1.375rem;
   transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -44,7 +44,7 @@
 }
 
 .lockOpen .shackle {
-  transform: translateY(-5px) rotate(-32deg);
+  transform: translateY(-0.3125rem) rotate(-32deg);
 }
 
 /* ---------- Timeline ---------- */
@@ -66,9 +66,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: 62px;
+  padding-top: 3.875rem;
   font-family: var(--serif);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-style: italic;
   color: var(--sage);
   white-space: nowrap;
@@ -81,13 +81,13 @@
 
 .track {
   position: relative;
-  margin: 0 56px;
-  min-height: 236px;
+  margin: 0 3.5rem;
+  min-height: 14.75rem;
 }
 
 .rail {
   position: absolute;
-  top: 74px;
+  top: 4.625rem;
   left: 0;
   right: 0;
   height: 1px;
@@ -100,7 +100,7 @@
   position: absolute;
   top: -0.5px;
   right: 100%;
-  width: 56px;
+  width: 3.5rem;
   height: 2px;
   background: linear-gradient(90deg, transparent, rgba(176, 145, 90, 0.35));
 }
@@ -126,10 +126,10 @@
 
 .indicator i {
   position: absolute;
-  left: -9px;
-  top: -9px;
-  width: 18px;
-  height: 18px;
+  left: -0.5625rem;
+  top: -0.5625rem;
+  width: 1.125rem;
+  height: 1.125rem;
   background: var(--ivory);
   border: 1px solid var(--gold);
   transform: rotate(45deg) scale(0.6);
@@ -147,7 +147,7 @@
 .milestones {
   position: relative;
   height: 100%;
-  min-height: 236px;
+  min-height: 14.75rem;
 }
 
 .milestone {
@@ -159,7 +159,7 @@
   flex-direction: column;
   align-items: center;
   /* Never wider than the gap between milestones (container units). */
-  width: min(132px, calc((100cqw - 340px) / 4.2));
+  width: min(8.25rem, calc((100cqw - 21.25rem) / 4.2));
   padding: 0 0 0.5rem;
   text-align: center;
   background: none;
@@ -173,9 +173,9 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 38px;
+  width: 3.625rem;
+  height: 3.625rem;
+  margin-bottom: 2.375rem;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--ivory);
@@ -185,7 +185,7 @@
 .lockWrap::before {
   content: "";
   position: absolute;
-  inset: -9px;
+  inset: -0.5625rem;
   border-radius: 50%;
   border: 1px solid var(--gold);
   opacity: 0;
@@ -195,7 +195,7 @@
 
 .milestone:hover .lockWrap {
   border-color: var(--sage);
-  transform: translateY(-3px);
+  transform: translateY(-0.1875rem);
 }
 
 .milestone:focus-visible {
@@ -209,7 +209,7 @@
 
 .msDays {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -217,7 +217,7 @@
 .msName {
   margin-top: 0.2rem;
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.12;
   min-height: 2.24em;
   overflow-wrap: break-word;
@@ -227,14 +227,14 @@
 
 .msMult {
   margin-top: 0.3rem;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--sage);
 }
 
 .msFee {
   margin-top: 0.25rem;
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--sage);
   font-variant-numeric: tabular-nums;
   transition: color 0.5s, transform 0.6s var(--ease);
@@ -246,7 +246,7 @@
 
 .milestoneOn .lockWrap {
   border-color: var(--gold);
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem);
   box-shadow: 0 18px 30px -18px rgba(176, 145, 90, 0.9);
 }
 
@@ -263,7 +263,7 @@
 
 .milestoneOn .msFee {
   color: var(--forest);
-  font-size: 22px;
+  font-size: 1.375rem;
   transform: translateY(2px);
 }
 
@@ -285,7 +285,7 @@
 }
 
 .tierDetail {
-  min-height: 200px;
+  min-height: 12.5rem;
 }
 
 .tierDetailInner {
@@ -295,13 +295,13 @@
 @keyframes tierIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(0.625rem);
   }
 }
 
 .tierTitle {
   font-family: var(--serif);
-  font-size: clamp(34px, 3.6vw, 48px);
+  font-size: clamp(2.125rem, 3.6vw, 3rem);
   font-weight: 500;
   font-style: italic;
   line-height: 1.02;
@@ -311,22 +311,22 @@
 
 .tierMeaning {
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 1.3125rem;
   line-height: 1.4;
   margin-bottom: 1.25rem;
 }
 
 .tierFacts > div {
   display: grid;
-  grid-template-columns: 140px 1fr;
+  grid-template-columns: 8.75rem 1fr;
   gap: 1rem;
   padding: 0.7rem 0;
   border-top: 1px solid var(--line);
-  font-size: 14.5px;
+  font-size: 0.9062rem;
 }
 
 .tierFacts dt {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -348,7 +348,7 @@
 .feeFigure > span {
   display: block;
   font-family: var(--serif);
-  font-size: clamp(46px, 5vw, 64px);
+  font-size: clamp(2.875rem, 5vw, 4rem);
   font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -358,7 +358,7 @@
 .feeFigure small {
   display: block;
   margin-top: 0.3rem;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: #d7bd88;
 }
 
@@ -371,14 +371,14 @@
   padding: 1rem 0;
   border-block: 1px solid rgba(251, 245, 233, 0.18);
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
 }
 
 .equation small {
   display: block;
   font-family: var(--sans);
-  font-size: 10.5px;
+  font-size: 0.6562rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(251, 245, 233, 0.6);
@@ -420,7 +420,7 @@
 
 .bandTick {
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 0.4375rem;
   fill: rgba(251, 245, 233, 0.55);
 }
 
@@ -440,7 +440,7 @@
 }
 
 .bandNote {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: rgba(251, 245, 233, 0.82);
 }
 
@@ -451,7 +451,7 @@
 
 .bandFoot {
   margin-top: 0.8rem;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: rgba(251, 245, 233, 0.55);
 }
 
@@ -467,9 +467,9 @@
   align-items: center;
   gap: 1rem;
   width: 100%;
-  min-height: 56px;
+  min-height: 3.5rem;
   padding: 0.75rem 1.25rem;
-  font-size: 14.5px;
+  font-size: 0.9062rem;
   font-weight: 500;
   color: var(--forest);
   background: none;
@@ -479,12 +479,12 @@
 }
 
 .adjustHead .mono {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 
 .adjustHead svg {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -499,13 +499,13 @@
 
 .adjustBody h3 {
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 500;
   color: var(--forest);
 }
 
 .adjustBody > div > p {
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   margin-bottom: 0.75rem;
 }
 
@@ -552,9 +552,9 @@
   }
 
   .rail {
-    top: 44px;
-    bottom: 44px;
-    left: 29px;
+    top: 2.75rem;
+    bottom: 2.75rem;
+    left: 1.8125rem;
     right: auto;
     width: 1px;
     height: auto;
@@ -590,12 +590,12 @@
     left: auto;
     transform: none;
     display: grid;
-    grid-template-columns: 58px 1fr auto;
+    grid-template-columns: 3.625rem 1fr auto;
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: 1.25rem;
     width: 100%;
-    height: 88px;
+    height: 5.5rem;
     padding: 0;
     text-align: left;
   }

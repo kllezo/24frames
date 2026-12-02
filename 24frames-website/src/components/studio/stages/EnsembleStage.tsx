@@ -1,6 +1,6 @@
 "use client";
 
-import { optimised } from "../ui/optimised";
+import { optimised, optimisedSrcSet } from "../ui/optimised";
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "../ensemble.module.css";
 import cx from "../cinema.module.css";
@@ -141,7 +141,7 @@ export default function EnsembleStage(props: StageProps) {
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className={cx.posterImg} src={optimised(s.image, 640)} alt={s.imageAlt} loading="lazy" decoding="async" id={`img-${s.id}`} />
+                  <img className={cx.posterImg} src={optimised(s.image, 640)} srcSet={optimisedSrcSet(s.image, 640)} alt={s.imageAlt} loading="lazy" decoding="async" id={`img-${s.id}`} />
                   <span className={cx.posterShade} aria-hidden="true" />
                   <span className={cx.posterNo}>{roman(i)}</span>
                   {s.signature && <span className={cx.posterBadge}>Signature</span>}
@@ -297,7 +297,7 @@ function Matrix({
               <th key={s.id} scope="col">
                 <button className={cx.cmSvc} onClick={() => onOpen(s.id)} title={`${s.name} — full profile`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={optimised(s.image, 256)} alt="" loading="lazy" decoding="async" />
+                  <img src={optimised(s.image, 256)} srcSet={optimisedSrcSet(s.image, 256)} alt="" loading="lazy" decoding="async" />
                   <span>{short(roleParts(s.name).title)}{roleParts(s.name).plain && <small className={cx.rolePlain}>({short(roleParts(s.name).plain ?? "")})</small>}</span>
                   <small>{formatINR(s.price)}</small>
                 </button>
@@ -315,7 +315,7 @@ function Matrix({
                 <th scope="row" className={cx.cmEvent}>
                   <div className={cx.cmEventIn}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={optimised(occasionImage(e.type), 256)} alt="" loading="lazy" decoding="async" />
+                  <img src={optimised(occasionImage(e.type), 256)} srcSet={optimisedSrcSet(occasionImage(e.type), 256)} alt="" loading="lazy" decoding="async" />
                   <span>
                     <b>{eventDisplayName(e, config)}</b>
                     <small>
@@ -396,7 +396,7 @@ function Dossier({
       <div className={styles.dossierInner}>
         <div className={styles.dossierMedia}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={optimised(s.image, 828)} alt={s.imageAlt} decoding="async" />
+          <img src={optimised(s.image, 828)} srcSet={optimisedSrcSet(s.image, 828)} alt={s.imageAlt} decoding="async" />
           <div className={styles.dossierMediaCap}>
             <span className={base.mono}>No. {String(s.order).padStart(2, "0")} · {s.epithet.toUpperCase()}</span>
           </div>
@@ -440,7 +440,7 @@ function Dossier({
                 <li key={e.id} className={q > 0 ? cx.dosOn : ""}>
                   <div className={cx.dosRow}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={optimised(occasionImage(e.type), 256)} alt="" loading="lazy" decoding="async" />
+                    <img src={optimised(occasionImage(e.type), 256)} srcSet={optimisedSrcSet(occasionImage(e.type), 256)} alt="" loading="lazy" decoding="async" />
                     <span className={cx.dosEvent}>
                       <b>{eventDisplayName(e, config)}</b>
                       {sug && sug.quantity !== q ? (

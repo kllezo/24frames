@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import px from "../planning.module.css";
-import { optimised } from "../ui/optimised";
+import { optimised, optimisedSrcSet } from "../ui/optimised";
 import type { PlanningService } from "@/lib/commission/planning";
 
 /* One service as a single circle. Opening it raises the partner cards out
@@ -226,10 +226,10 @@ export default function PartnerCarousel({
                       <span className={px.facePhotoClip}>
                         {photo ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={optimised(photo, 384)} alt="" loading="lazy" decoding="async" draggable={false} />
+                          <img src={optimised(photo, 384)} srcSet={optimisedSrcSet(photo, 384)} alt="" loading="lazy" decoding="async" draggable={false} />
                         ) : p.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img className={px.faceLogoOnly} src={optimised(p.image, 256)} alt="" loading="lazy" decoding="async" draggable={false} />
+                          <img className={px.faceLogoOnly} src={optimised(p.image, 256)} srcSet={optimisedSrcSet(p.image, 256)} alt="" loading="lazy" decoding="async" draggable={false} />
                         ) : (
                           <span className={px.faceMono}>{monogram(p.name)}</span>
                         )}
@@ -237,7 +237,7 @@ export default function PartnerCarousel({
                       {logo && (
                         <span className={px.faceLogo}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={optimised(logo, 256)} alt="" loading="lazy" decoding="async" draggable={false} className={p.fit === "contain" ? px.logoContain : undefined} />
+                          <img src={optimised(logo, 256)} srcSet={optimisedSrcSet(logo, 256)} alt="" loading="lazy" decoding="async" draggable={false} className={p.fit === "contain" ? px.logoContain : undefined} />
                         </span>
                       )}
                     </div>

@@ -2,7 +2,7 @@
 
 .proposalGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(17.5rem, 1fr);
   gap: 2rem;
   align-items: start;
 }
@@ -17,19 +17,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 48px;
+  min-height: 3rem;
   padding: 0.35rem 1rem;
   border-bottom: 1px solid var(--line);
 }
 
 .previewBar .mono {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 
 .previewFrame {
   position: relative;
-  height: min(78vh, 900px);
-  min-height: 420px;
+  height: min(78vh, 56.25rem);
+  min-height: 26.25rem;
 }
 
 .previewFrame iframe {
@@ -49,21 +49,21 @@
   padding: 2rem;
   text-align: center;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 1.375rem;
   color: var(--forest);
 }
 
 .previewMsg small {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--sage);
 }
 
 /* A sheet of paper "developing" while the PDF renders. */
 .develop {
   position: relative;
-  width: 84px;
-  height: 112px;
+  width: 5.25rem;
+  height: 7rem;
   margin-bottom: 0.75rem;
   background: var(--paper);
   border: 1px solid var(--line);
@@ -99,7 +99,7 @@
 
 .submitTotal {
   font-family: var(--serif);
-  font-size: clamp(40px, 4vw, 54px);
+  font-size: clamp(2.5rem, 4vw, 3.375rem);
   font-weight: 500;
   line-height: 1;
   color: var(--forest);
@@ -114,12 +114,12 @@
 .messagePreview {
   border-top: 1px solid var(--line);
   padding-top: 0.75rem;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .messagePreview summary {
   cursor: pointer;
-  min-height: 36px;
+  min-height: 2.25rem;
   display: flex;
   align-items: center;
   font-weight: 500;
@@ -127,12 +127,12 @@
 }
 
 .messagePreview pre {
-  max-height: 320px;
+  max-height: 20rem;
   overflow: auto;
   margin-top: 0.5rem;
   padding: 0.9rem;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   line-height: 1.5;
   white-space: pre-wrap;
   background: #eef3ea;
@@ -140,7 +140,7 @@
 }
 
 .fine {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--sage);
 }
 
@@ -162,8 +162,8 @@
 /* ---------- Composed (confirmation) ---------- */
 
 .composed {
-  padding: clamp(2rem, 5vw, 4.5rem) clamp(16px, 4vw, 4rem) 5rem;
-  max-width: 1320px;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 4rem) 5rem;
+  max-width: 82.5rem;
   margin: 0 auto;
 }
 
@@ -175,8 +175,8 @@
 }
 
 .composedSeal {
-  width: 96px;
-  height: 96px;
+  width: 6rem;
+  height: 6rem;
   margin: 0 auto 1.5rem;
 }
 
@@ -215,7 +215,7 @@
 
 .composedTitle {
   font-family: var(--serif);
-  font-size: clamp(44px, 6vw, 86px);
+  font-size: clamp(2.75rem, 6vw, 5.375rem);
   font-weight: 500;
   line-height: 1;
   color: var(--forest);
@@ -230,7 +230,7 @@
 .composedLead {
   margin-top: 1rem;
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 1.5rem;
   font-style: italic;
   color: var(--sage);
   animation: rise 1.2s 0.6s var(--ease) both;
@@ -239,7 +239,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(1rem);
   }
 }
 
@@ -253,7 +253,7 @@
 }
 
 .composedFacts dt {
-  font-size: 10.5px;
+  font-size: 0.6562rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -262,7 +262,7 @@
 
 .composedFacts dd {
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 1.5rem;
   color: var(--forest);
 }
 
@@ -278,7 +278,7 @@
 
 .share {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(18.75rem, 1fr);
   gap: 2rem;
   align-items: start;
   margin-top: 2rem;
@@ -292,7 +292,7 @@
 
 .shareTitle {
   font-family: var(--serif);
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 500;
   color: var(--forest);
 }
@@ -307,7 +307,7 @@
 
 .shareStep h3 {
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 500;
   color: var(--forest);
   margin-bottom: 0.6rem;
@@ -338,13 +338,13 @@
 
 .shareNote {
   padding: 0.75rem 1rem;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   border-left: 2px solid var(--gold);
   background: var(--gold-soft);
 }
 
 .activity h3 {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -362,7 +362,7 @@
   grid-template-columns: auto 1fr;
   gap: 0.75rem;
   align-items: start;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .activity small {
@@ -372,7 +372,7 @@
 
 .pill {
   padding: 0.12rem 0.5rem;
-  font-size: 10.5px;
+  font-size: 0.6562rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   white-space: nowrap;

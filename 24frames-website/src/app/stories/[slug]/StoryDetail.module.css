@@ -8,7 +8,7 @@
 }
 
 .container {
-  max-width: 1380px;
+  max-width: 86.25rem;
   margin: 0 auto;
   padding: 0 clamp(1.25rem, 4vw, 3.5rem);
   width: 100%;
@@ -46,7 +46,7 @@
   padding: 0.5rem 1rem;
   background: rgba(22, 75, 64, 0.06);
   border: 1px solid rgba(22, 75, 64, 0.15);
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   transition: all 0.3s ease;
 }
 
@@ -54,7 +54,7 @@
   background: #164B40;
   color: #FFFFFF;
   border-color: #164B40;
-  transform: translateX(-3px);
+  transform: translateX(-0.1875rem);
 }
 
 .heroNavBadges {
@@ -82,14 +82,14 @@
   color: #164B40;
   background: rgba(22, 75, 64, 0.08);
   padding: 0.3rem 0.75rem;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   border: 1px solid rgba(22, 75, 64, 0.18);
 }
 
 /* Two-Column Grid: Left Column Photograph (600–720px) + Right Column Editorial Info */
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(360px, 48%) 1fr;
+  grid-template-columns: minmax(22.5rem, 48%) 1fr;
   gap: clamp(2.5rem, 5vw, 5.5rem);
   align-items: center;
   width: 100%;
@@ -105,8 +105,8 @@
 .heroImageFrame {
   position: relative;
   width: 100%;
-  max-width: 660px;
-  border-radius: 20px;
+  max-width: 41.25rem;
+  border-radius: 1.25rem;
   overflow: hidden;
   box-shadow: 0 20px 45px rgba(22, 75, 64, 0.1);
   border: 1px solid rgba(216, 208, 194, 0.75);
@@ -129,7 +129,7 @@
 
   .heroImageFrame {
     max-width: 100%;
-    border-radius: 14px;
+    border-radius: 0.875rem;
   }
 
   .heroImage {
@@ -230,7 +230,7 @@
 .primaryActionBtn {
   background: #164B40;
   color: #FAF8F2;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   padding: 0.75rem 1.6rem;
   font-family: var(--font-mono, "Space Mono", monospace);
   font-size: 0.6875rem;
@@ -254,7 +254,7 @@
   background: transparent;
   border: 1px solid rgba(22, 75, 64, 0.25);
   color: #164B40;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   padding: 0.75rem 1.4rem;
   font-family: var(--font-mono, "Space Mono", monospace);
   font-size: 0.6875rem;
@@ -286,7 +286,7 @@
   flex-direction: column;
   gap: 0.35rem;
   margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
-  max-width: 680px;
+  max-width: 42.5rem;
 }
 
 .narrativePoemChapter {
@@ -373,8 +373,8 @@
   padding: 1.25rem 1.5rem;
   background: var(--color-surface, #FFFFFF);
   border: 1px solid var(--color-border, #E4DED2);
-  border-left: 3px solid var(--color-accent, #164B40);
-  border-radius: 4px;
+  border-left: 0.1875rem solid var(--color-accent, #164B40);
+  border-radius: 0.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -407,7 +407,7 @@
 
 .gallerySectionHeader {
   text-align: center;
-  max-width: 780px;
+  max-width: 48.75rem;
   margin: 0 auto clamp(3.5rem, 7vw, 5.5rem);
 }
 
@@ -474,14 +474,14 @@
 .gridColCenterAnchor {
   grid-column: 2 / 12; /* 10 columns centered anchor */
   margin: clamp(1rem, 2vw, 2.5rem) auto;
-  max-width: 1040px;
+  max-width: 65rem;
 }
 
 /* Edge-to-Edge Image Frame Wrap */
 .imageFrameWrap {
   position: relative;
   width: 100%;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(9, 69, 62, 0.08);
   border: 1px solid rgba(24, 28, 26, 0.1);
@@ -490,7 +490,7 @@
 }
 
 .imageFrameWrap:hover {
-  transform: translateY(-3px);
+  transform: translateY(-0.1875rem);
   box-shadow: 0 22px 50px rgba(9, 69, 62, 0.14);
 }
 
@@ -613,7 +613,7 @@
   padding: 2rem;
   background: var(--color-bg, #FAF8F2);
   border: 1px solid var(--color-border, #E4DED2);
-  border-radius: 4px;
+  border-radius: 0.25rem;
   text-decoration: none;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -621,7 +621,7 @@
 .navCard:hover {
   background: #FFFFFF;
   border-color: var(--color-accent, #164B40);
-  transform: translateY(-3px);
+  transform: translateY(-0.1875rem);
   box-shadow: 0 12px 30px rgba(22, 75, 64, 0.08);
 }
 
@@ -665,7 +665,7 @@
 }
 
 .ctaBox {
-  max-width: 720px;
+  max-width: 45rem;
   margin: 0 auto;
   position: relative;
   z-index: 2;

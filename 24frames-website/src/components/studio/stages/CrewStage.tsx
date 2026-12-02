@@ -1,6 +1,6 @@
 "use client";
 
-import { optimised } from "../ui/optimised";
+import { optimised, optimisedSrcSet } from "../ui/optimised";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { shutter } from "../ui/shutter";
 import { scrollToElement } from "../ui/scroll";
@@ -301,7 +301,7 @@ export default function CrewStage({ config, draft, go }: StageProps) {
                   <span className={cx.medInner}>
                     <span className={cx.medDisc}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={optimised(s.image, 384)} alt="" draggable={false} loading="eager" decoding="async" />
+                      <img src={optimised(s.image, 384)} srcSet={optimisedSrcSet(s.image, 384)} alt="" draggable={false} loading="eager" decoding="async" />
                     </span>
                     <span className={cx.medNo}>{roman(i)}</span>
                   </span>

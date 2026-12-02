@@ -18,9 +18,9 @@
 /* A blurred wash of the photograph fills the panel… */
 .reelWash {
   position: absolute;
-  inset: -40px;
-  width: calc(100% + 80px);
-  height: calc(100% + 80px);
+  inset: -2.5rem;
+  width: calc(100% + 5rem);
+  height: calc(100% + 5rem);
   object-fit: cover;
   filter: blur(28px) saturate(1.05) brightness(0.92);
   opacity: 0.85;
@@ -67,7 +67,7 @@
 
 .reelCaption {
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-style: italic;
   color: #fbf5e9;
 }
@@ -77,14 +77,14 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 14px;
-  width: 10px;
+  right: 0.875rem;
+  width: 0.625rem;
   z-index: 3;
   background-image: linear-gradient(rgba(251, 245, 233, 0.5) 0 0);
-  background-size: 10px 14px;
+  background-size: 0.625rem 0.875rem;
   background-repeat: repeat-y;
-  -webkit-mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 34px);
-  mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 34px);
+  -webkit-mask: repeating-linear-gradient(180deg, #000 0 0.875rem, transparent 0.875rem 2.125rem);
+  mask: repeating-linear-gradient(180deg, #000 0 0.875rem, transparent 0.875rem 2.125rem);
   opacity: 0.45;
 }
 
@@ -92,12 +92,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(2.5rem, 6vw, 6rem) clamp(16px, 5vw, 5.5rem);
+  padding: clamp(2.5rem, 6vw, 6rem) clamp(1rem, 5vw, 5.5rem);
 }
 
 .overtureTitle {
   font-family: var(--serif);
-  font-size: clamp(44px, 5.6vw, 88px);
+  font-size: clamp(2.75rem, 5.6vw, 5.5rem);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.015em;
@@ -128,7 +128,7 @@
 
 .overtureLead {
   max-width: 34rem;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--ink);
   opacity: 0;
   animation: fadeUp 1s 0.9s var(--ease) forwards;
@@ -140,7 +140,7 @@
   padding-left: 1rem;
   border-left: 1px solid var(--gold);
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-style: italic;
   color: var(--sage);
   opacity: 0;
@@ -154,7 +154,7 @@
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(0.75rem);
   }
   to {
     opacity: 1;
@@ -180,7 +180,7 @@
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--sage);
   opacity: 0;
   animation: fadeUp 1s 1.5s var(--ease) forwards;
@@ -194,7 +194,7 @@
 
 .journey .mono,
 .journey span {
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--gold);
 }
 
@@ -205,18 +205,18 @@
 
   .reel {
     height: 46vh;
-    min-height: 280px;
+    min-height: 17.5rem;
   }
 
   .overtureText {
-    padding: 2rem 16px 3rem;
+    padding: 2rem 1rem 3rem;
   }
 }
 
 /* ---------- Stage chrome ---------- */
 
 .stageInner {
-  max-width: 1120px;
+  max-width: 70rem;
   margin: 0 auto;
 }
 
@@ -232,7 +232,7 @@
   top: -0.35em;
   right: 0;
   font-family: var(--serif);
-  font-size: clamp(110px, 14vw, 190px);
+  font-size: clamp(6.875rem, 14vw, 11.875rem);
   font-weight: 400;
   line-height: 1;
   color: transparent;
@@ -245,7 +245,7 @@
   animation: titleIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   position: relative;
   font-family: var(--serif);
-  font-size: clamp(38px, 4.6vw, 64px);
+  font-size: clamp(2.375rem, 4.6vw, 4rem);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.01em;
@@ -262,7 +262,7 @@
   animation: leadIn 1.2s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
   position: relative;
   max-width: 40rem;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--sage);
 }
 
@@ -280,7 +280,7 @@
 .footerHint {
   flex: 1;
   text-align: right;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   color: var(--sage);
 }
 
@@ -295,7 +295,7 @@
 .checklist {
   margin-top: 1.5rem;
   padding: 1rem 1.25rem;
-  font-size: 14px;
+  font-size: 0.875rem;
   border: 1px solid rgba(176, 145, 90, 0.5);
   background: var(--gold-soft);
 }
@@ -308,7 +308,7 @@
 @media (max-width: 760px) {
   .frameNo {
     right: 0;
-    font-size: 96px;
+    font-size: 6rem;
   }
 
   .stageFooter {
@@ -340,14 +340,14 @@
 .monogram {
   display: grid;
   place-items: center;
-  width: clamp(88px, 11vw, 132px);
+  width: clamp(5.5rem, 11vw, 8.25rem);
   aspect-ratio: 1;
   border: 1px solid var(--gold);
   outline: 1px solid var(--gold-soft);
   outline-offset: 6px;
   border-radius: 50%;
   font-family: var(--serif);
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: clamp(1.875rem, 4vw, 2.875rem);
   font-style: italic;
   color: var(--forest);
   letter-spacing: 0.04em;
@@ -363,7 +363,7 @@
 
 .dedicationPre {
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-style: italic;
   color: var(--sage);
 }
@@ -387,7 +387,7 @@
   max-width: 100%;
   padding: 0.1rem 0;
   font-family: var(--serif);
-  font-size: clamp(38px, 5vw, 64px);
+  font-size: clamp(2.375rem, 5vw, 4rem);
   font-weight: 500;
   line-height: 1.1;
   color: var(--forest);
@@ -408,7 +408,7 @@
 }
 
 .nameField small {
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--sage-soft);
@@ -417,7 +417,7 @@
 
 .ampersand {
   font-family: var(--script);
-  font-size: clamp(54px, 6vw, 84px);
+  font-size: clamp(3.375rem, 6vw, 5.25rem);
   line-height: 1;
   color: var(--gold);
   padding-bottom: 1.2rem;
@@ -441,7 +441,7 @@
 
   .ampersand {
     padding-bottom: 0;
-    font-size: 48px;
+    font-size: 3rem;
   }
 
   .nameRow {
@@ -471,10 +471,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--forest);
   background: var(--paper);
   border: 1px solid var(--line);
@@ -483,8 +483,8 @@
 }
 
 .presetChip svg {
-  width: 13px;
-  height: 13px;
+  width: 0.8125rem;
+  height: 0.8125rem;
   fill: none;
   stroke: var(--gold);
   stroke-width: 1.5;
@@ -514,7 +514,7 @@
 }
 
 .ribbonDay {
-  flex: 1 0 140px;
+  flex: 1 0 8.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -528,7 +528,7 @@
 
 .ribbonDate {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--sage);
@@ -536,7 +536,7 @@
 
 .ribbonDate b {
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 500;
   color: var(--forest);
   letter-spacing: 0;
@@ -544,17 +544,17 @@
 
 .ribbonDots {
   display: flex;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .ribbonDots i {
-  width: 18px;
-  height: 3px;
+  width: 1.125rem;
+  height: 0.1875rem;
   background: var(--gold);
 }
 
 .ribbonNames {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--sage);
 }
 
@@ -563,12 +563,12 @@
   text-align: center;
   border: 1px dashed var(--line-strong);
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 1.3125rem;
   color: var(--forest);
 }
 
 .emptyState svg {
-  width: 140px;
+  width: 8.75rem;
   margin: 0 auto 1rem;
   fill: none;
   stroke: var(--gold);
@@ -577,7 +577,7 @@
 
 .emptyState .muted {
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 0.875rem;
   margin-top: 0.4rem;
 }
 
@@ -594,14 +594,14 @@
 
 .entry {
   display: grid;
-  grid-template-columns: 74px 28px minmax(0, 1fr);
+  grid-template-columns: 4.625rem 1.75rem minmax(0, 1fr);
   animation: entryIn 0.7s var(--ease) both;
 }
 
 @keyframes entryIn {
   from {
     opacity: 0;
-    transform: translateX(-12px);
+    transform: translateX(-0.75rem);
   }
 }
 
@@ -611,7 +611,7 @@
   align-items: flex-end;
   padding-top: 1.3rem;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 0.6562rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sage);
@@ -620,7 +620,7 @@
 
 .entryDate b {
   font-family: var(--serif);
-  font-size: 34px;
+  font-size: 2.125rem;
   font-weight: 500;
   color: var(--forest);
   letter-spacing: 0;
@@ -657,8 +657,8 @@
 .entryNode i {
   position: relative;
   margin-top: 1.6rem;
-  width: 11px;
-  height: 11px;
+  width: 0.6875rem;
+  height: 0.6875rem;
   border: 1px solid var(--forest);
   background: var(--ivory);
   transform: rotate(45deg);
@@ -699,7 +699,7 @@
 
 .entryName {
   font-family: var(--serif);
-  font-size: clamp(24px, 2.6vw, 32px);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 500;
   line-height: 1.1;
   color: var(--forest);
@@ -711,14 +711,14 @@
 }
 
 .entryMeta {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--sage);
 }
 
 .flag {
   margin-top: 0.3rem;
   padding: 0.1rem 0.5rem;
-  font-size: 11.5px;
+  font-size: 0.7188rem;
   color: var(--gold-ink);
   background: var(--gold-soft);
 }
@@ -749,18 +749,18 @@
 .duration {
   padding-bottom: 0.8rem;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--gold);
   white-space: nowrap;
 }
 
 @media (max-width: 760px) {
   .entry {
-    grid-template-columns: 50px 20px minmax(0, 1fr);
+    grid-template-columns: 3.125rem 1.25rem minmax(0, 1fr);
   }
 
   .entryDate b {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
 
   .entryHead {
@@ -774,7 +774,7 @@
   .entryEditor {
     grid-template-columns: 1fr;
     padding: 1rem;
-    margin-left: -70px;
+    margin-left: -4.375rem;
   }
 }
 
@@ -785,20 +785,20 @@
 }
 
 .dateActions svg {
-  width: 12px;
-  height: 12px;
+  width: 0.75rem;
+  height: 0.75rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
 }
 
 @keyframes titleIn {
-  from { opacity: 0; transform: translateY(28px); clip-path: inset(0 0 100% 0); filter: blur(6px); }
+  from { opacity: 0; transform: translateY(1.75rem); clip-path: inset(0 0 100% 0); filter: blur(6px); }
   to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); filter: none; }
 }
 
 @keyframes leadIn {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(1rem); }
   to { opacity: 1; transform: none; }
 }
 

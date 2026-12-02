@@ -1,9 +1,9 @@
 /* Studio administration. */
 
 .admin {
-  max-width: 1280px;
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 2rem clamp(16px, 4vw, 3rem) 5rem;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 5rem;
 }
 
 .head {
@@ -17,7 +17,7 @@
 
 .title {
   font-family: var(--serif);
-  font-size: clamp(38px, 4.5vw, 56px);
+  font-size: clamp(2.375rem, 4.5vw, 3.5rem);
   font-weight: 500;
   line-height: 1;
   color: var(--forest);
@@ -25,7 +25,7 @@
 
 .meta {
   margin-top: 0.5rem;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   color: var(--sage);
 }
 
@@ -43,7 +43,7 @@
 }
 
 .dirty {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #7c5f28;
 }
@@ -51,7 +51,7 @@
 .ok {
   margin-bottom: 1rem;
   padding: 0.8rem 1rem;
-  font-size: 14px;
+  font-size: 0.875rem;
   border-left: 2px solid var(--forest);
   background: rgba(9, 69, 62, 0.06);
 }
@@ -66,10 +66,10 @@
 
 .tabs button {
   flex: 0 0 auto;
-  min-height: 48px;
+  min-height: 3rem;
   padding: 0.5rem 0;
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 1.25rem;
   color: var(--sage);
   background: none;
   border: 0;
@@ -88,14 +88,14 @@
 }
 
 .fine {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--sage);
 }
 
 .h2 {
   margin-top: 1.5rem;
   font-family: var(--serif);
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 500;
   color: var(--forest);
 }
@@ -108,7 +108,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.375rem), 1fr));
   gap: 1.1rem 1.5rem;
   align-items: end;
 }
@@ -127,7 +127,7 @@
 /* Records */
 
 .searchRow {
-  max-width: 520px;
+  max-width: 32.5rem;
   margin-bottom: 1.5rem;
 }
 
@@ -135,7 +135,7 @@
   padding: 3rem 1rem;
   text-align: center;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 1.375rem;
   color: var(--forest);
   border: 1px dashed var(--line-strong);
 }
@@ -149,12 +149,12 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .table th {
   padding: 0.75rem 0.9rem;
-  font-size: 10.5px;
+  font-size: 0.6562rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -174,13 +174,13 @@
 .table td small {
   display: block;
   color: var(--sage);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .rowLink {
   padding: 0;
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 1.1875rem;
   color: var(--forest);
   text-align: left;
   background: none;
@@ -220,7 +220,7 @@
 
 .itemHead {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 4.5rem 1fr;
   gap: 1rem;
   align-items: center;
   width: 100%;
@@ -232,27 +232,27 @@
 }
 
 .itemHead img {
-  width: 72px;
-  height: 54px;
+  width: 4.5rem;
+  height: 3.375rem;
   object-fit: cover;
 }
 
 .itemHead b {
   display: block;
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 500;
   color: var(--forest);
 }
 
 .itemHead small {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--sage);
 }
 
 .itemBody {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 1.1rem 1.5rem;
   align-items: end;
   padding: 1.25rem;
@@ -270,9 +270,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: 0.3rem 0.75rem;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   border: 1px solid var(--line);
   cursor: pointer;
 }
@@ -283,14 +283,14 @@
 
 .imageField {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 10rem 1fr;
   gap: 1.25rem;
   align-items: start;
 }
 
 .imageField img {
-  width: 160px;
-  height: 120px;
+  width: 10rem;
+  height: 7.5rem;
   object-fit: cover;
   border: 1px solid var(--line);
 }
@@ -314,14 +314,14 @@
 
 .band h3 {
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 500;
   color: var(--forest);
   margin-bottom: 0.75rem;
 }
 
 .band .table {
-  max-width: 560px;
+  max-width: 35rem;
   margin-bottom: 0.5rem;
 }
 
@@ -331,13 +331,13 @@
 
 .probe {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 13.75rem 1fr;
   gap: 1.25rem;
   align-items: end;
   margin-top: 1.25rem;
   padding-top: 1rem;
   border-top: 1px dashed var(--line);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .tier {
@@ -355,7 +355,7 @@
 
 .presetRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 140px auto auto;
+  grid-template-columns: minmax(0, 1fr) 8.75rem auto auto;
   gap: 1rem;
   align-items: end;
   width: 100%;
