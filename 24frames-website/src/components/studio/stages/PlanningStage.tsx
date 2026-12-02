@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { optimised } from "../ui/optimised";
+import { optimised, optimisedSrcSet } from "../ui/optimised";
 import styles from "../stages.module.css";
 import px from "../planning.module.css";
 import { StageFooter, StageHeader } from "./StageChrome";
@@ -214,7 +214,7 @@ export default function PlanningStage({ go }: StageProps) {
                       {p.photo && (
                         <figure className={px.cardPhoto}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={optimised(p.photo, 640)} alt={p.name} decoding="async" />
+                          <img src={optimised(p.photo, 640)} srcSet={optimisedSrcSet(p.photo, 640)} alt={p.name} decoding="async" />
                         </figure>
                       )}
                       <div className={px.cardBody}>

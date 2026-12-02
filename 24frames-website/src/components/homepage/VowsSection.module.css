@@ -3,21 +3,21 @@
 .section {
   position: relative;
   width: 100%;
-  padding: clamp(96px, 11vw, 160px) 0 clamp(16px, 2vw, 24px);
+  padding: clamp(6rem, 11vw, 10rem) 0 clamp(1rem, 2vw, 1.5rem);
   background: var(--color-bg, #faf8f2);
   overflow: hidden;
 }
 
-.vows { scroll-margin-top: 90px; }
+.vows { scroll-margin-top: 5.625rem; }
 
 .head {
-  max-width: 1240px;
+  max-width: 77.5rem;
   margin: 0 auto;
-  padding: 0 clamp(20px, 3.5vw, 48px);
+  padding: 0 clamp(1.25rem, 3.5vw, 3rem);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23.75rem);
   align-items: end;
-  gap: 32px;
+  gap: 2rem;
 }
 
 .title {
@@ -55,11 +55,11 @@
 .all {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding-bottom: 4px;
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+  padding-bottom: 0.25rem;
   font-family: var(--font-body, Inter, sans-serif);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -68,25 +68,110 @@
   border-bottom: 1px solid rgba(9, 69, 62, 0.4);
   transition: color 0.3s ease, border-color 0.3s ease, gap 0.3s ease;
 }
-.all:hover { color: #b4935a; border-color: #b4935a; gap: 14px; }
+.all:hover { color: #b4935a; border-color: #b4935a; gap: 0.875rem; }
 .all:focus-visible { outline: 2px solid #b4935a; outline-offset: 4px; }
 
+/* A fine champagne rule with a small star at its centre. */
 .rule {
-  max-width: calc(1240px - 2 * clamp(20px, 3.5vw, 48px));
-  height: 1px;
-  margin: clamp(28px, 3vw, 40px) auto clamp(48px, 6vw, 88px);
-  background: linear-gradient(90deg, rgba(180, 147, 90, 0.75), rgba(180, 147, 90, 0.75) 70%, transparent);
+  max-width: calc(77.5rem - 2 * clamp(1.25rem, 3.5vw, 3rem));
+  margin: clamp(1.75rem, 3vw, 2.5rem) auto 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
-.anchor { position: relative; top: -120px; height: 0; }
+.rule span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(180, 147, 90, 0.7) 18%, rgba(180, 147, 90, 0.7)); }
+.rule span:last-child { background: linear-gradient(90deg, rgba(180, 147, 90, 0.7), rgba(180, 147, 90, 0.7) 82%, transparent); }
+.rule i { font-style: normal; font-size: 0.7rem; color: #b4935a; }
+
+/* The opening carries a faint script watermark and a soft vignette of light. */
+.opening {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(0.5rem, 1vw, 1rem);
+}
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: -40% 0 -10%;
+  z-index: -2;
+  background: radial-gradient(60% 55% at 22% 40%, rgba(236, 222, 192, 0.55), rgba(250, 248, 242, 0) 70%);
+  pointer-events: none;
+}
+.watermark {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -0.32em;
+  translate: -12% 0;
+  font-family: var(--font-cursive, var(--font-allura), Allura, cursive);
+  font-size: clamp(9rem, 22vw, 20rem);
+  line-height: 1;
+  color: #09453e;
+  opacity: 0.045;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.kicker {
+  margin: 0 0 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8a6f45;
+}
+.kicker::before { content: ""; width: 2.5rem; height: 1px; background: rgba(180, 147, 90, 0.8); }
+
+/* The contents line: the six couples, numbered, like an album's first page. */
+.contents {
+  max-width: 77.5rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 3.5vw, 3rem) 0;
+}
+.contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  row-gap: 0.25rem;
+}
+.contents li { border-bottom: 1px solid rgba(180, 147, 90, 0.22); }
+.contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  padding: 0.7rem 0;
+  color: #141713;
+  text-decoration: none;
+  transition: color 0.3s ease, padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contents a:hover { color: #09453e; padding-left: 0.375rem; }
+.contents a:focus-visible { outline: 2px solid #b4935a; outline-offset: 2px; }
+.contentsNo { font-family: var(--font-mono, "Space Mono", monospace); font-size: 0.6875rem; letter-spacing: 0.08em; color: #b4935a; }
+.contentsName {
+  font-family: var(--font-headline, "Cormorant Garamond", serif);
+  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anchor { position: relative; top: -7.5rem; height: 0; }
 
 .ending {
-  max-width: 1180px;
+  max-width: 73.75rem;
   margin: 0 auto;
-  padding: 24px clamp(20px, 3.5vw, 48px) 0;
+  padding: 1.5rem clamp(1.25rem, 3.5vw, 3rem) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 1.5rem;
   border-top: 1px solid rgba(9, 69, 62, 0.12);
 }
 .brand {
@@ -107,7 +192,7 @@
 .more {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem;
   font-family: var(--font-body, Inter, sans-serif);
   font-size: 0.75rem;
   font-weight: 500;
@@ -121,15 +206,20 @@
 .more:focus-visible { outline: 2px solid #b4935a; outline-offset: 4px; }
 
 @media (max-width: 1023px) {
-  .head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 20px; }
-  .intro { max-width: 520px; }
+  .head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.25rem; }
+  .intro { max-width: 32.5rem; }
+  .contents ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
-  .head { padding: 0 20px; }
-  .rule { margin: 28px 20px 48px; max-width: none; }
-  .ending { flex-direction: column; text-align: center; gap: 12px; padding: 24px 20px 0; }
+  .head { padding: 0 1.25rem; }
+  .rule { margin: 1.75rem 1.25rem 0; max-width: none; }
+  .contents { padding: 1rem 1.25rem 0; }
+  .contents ol { grid-template-columns: minmax(0, 1fr); }
+  .contentsName { white-space: normal; }
+  .watermark { left: auto; right: -0.1em; translate: none; top: -0.2em; font-size: 9rem; }
+  .ending { flex-direction: column; text-align: center; gap: 0.75rem; padding: 1.5rem 1.25rem 0; }
   .line { display: none; }
   .phrase { white-space: normal; }
-  .more { min-height: 44px; }
+  .more { min-height: 2.75rem; }
 }

@@ -1,16 +1,16 @@
 /* Frame 02 — the 24 Frames privileges: four large circles set alternately
    left and right; opening one fans five partner brands out beside it. */
 
-.rows { list-style: none; margin: clamp(28px, 4vw, 56px) 0 0; padding: 0; display: grid; gap: clamp(40px, 6vw, 88px); }
+.rows { list-style: none; margin: clamp(1.75rem, 4vw, 3.5rem) 0 0; padding: 0; display: grid; gap: clamp(2.5rem, 6vw, 5.5rem); }
 
 .row {
-  --D: clamp(210px, 21vw, 280px);   /* the service circle */
+  --D: clamp(13.125rem, 21vw, 17.5rem);   /* the service circle */
   --F: calc(var(--D) * 2.45);       /* the width of the open ring */
   --Fo: calc(var(--F) * 0.64);      /* and its height */
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(12px, 2vw, 32px);
+  gap: clamp(0.75rem, 2vw, 2rem);
   animation: rise 0.8s var(--ease, ease) both;
   animation-delay: calc(var(--i) * 90ms);
 }
@@ -19,7 +19,7 @@
 .right .copy { text-align: right; justify-items: end; }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(1.125rem); }
   to { opacity: 1; transform: none; }
 }
 
@@ -64,9 +64,9 @@
 .faceLogo { position: absolute; left: 50%; bottom: 0; width: 34%; aspect-ratio: 1; translate: -50% 50%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #fffdf8; box-shadow: 0 0 0 1px #c9a768, 0 0 0 3px #fffdf8, 0 6px 12px -6px rgba(16, 48, 42, 0.45); }
 .faceLogo img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
 .faceLogo .logoContain { width: 74%; height: 74%; object-fit: contain; }
-.faceName { margin-top: 9%; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: max(11px, calc(var(--cw) * 0.13)); line-height: 1.08; text-align: center; color: #1d2a26; text-wrap: balance; }
+.faceName { margin-top: 9%; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: max(0.6875rem, calc(var(--cw) * 0.13)); line-height: 1.08; text-align: center; color: #1d2a26; text-wrap: balance; }
 .faceHasLogo .faceName { margin-top: 22%; }
-.facePerk { display: block; margin-top: 3px; min-height: 1.2em; font-family: var(--mono, ui-monospace, monospace); font-size: max(7px, calc(var(--cw) * 0.066)); letter-spacing: 0.16em; text-transform: uppercase; text-align: center; color: #a98a52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.facePerk { display: block; margin-top: 0.1875rem; min-height: 1.2em; font-family: var(--mono, ui-monospace, monospace); font-size: max(0.4375rem, calc(var(--cw) * 0.066)); letter-spacing: 0.16em; text-transform: uppercase; text-align: center; color: #a98a52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* A partner still to be confirmed: the monogram, waiting for its name. */
 .faceSoon { display: grid; place-content: center; justify-items: center; gap: 6%; background: #f9f3e6; box-shadow: inset 0 0 0 5px #f9f3e6, inset 0 0 0 6px rgba(185, 144, 76, 0.4), 0 22px 30px -20px rgba(16, 48, 42, 0.45); }
 .soonMark { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: calc(var(--cw) * 0.3); line-height: 1; color: rgba(184, 144, 76, 0.7); }
@@ -81,18 +81,18 @@
 /* The partners, named beside the ring once it opens. */
 .partners {
   list-style: none;
-  margin: 18px 0 0;
+  margin: 1.125rem 0 0;
   padding: 0;
   display: grid;
   gap: 2px;
-  width: min(100%, 460px);
+  width: min(100%, 28.75rem);
 }
 .right .partners { justify-items: end; margin-left: auto; }
 .partners li {
   width: 100%;
   border-bottom: 1px solid rgba(169, 138, 82, 0.22);
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(0.375rem);
   animation: partnerIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: calc(0.5s + var(--k) * 0.12s);
 }
@@ -101,9 +101,9 @@
   box-sizing: border-box;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 0.625rem;
   width: 100%;
-  padding: 9px 4px;
+  padding: 0.5625rem 0.25rem;
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease;
 }
@@ -112,9 +112,9 @@
 .partnerOn { background: rgba(201, 167, 104, 0.14); }
 .partnerOn .partnerName { color: #8a6a3c; font-style: italic; }
 .right .partnerBtn { flex-direction: row-reverse; text-align: right; }
-.partnerNo { font-family: var(--mono, ui-monospace, monospace); font-size: 10.5px; letter-spacing: 0.12em; color: #a98a52; min-width: 18px; }
-.partnerName { font-family: var(--serif, Georgia, serif); font-size: 19px; color: #1d2a26; }
-.partnerPerk { margin-left: auto; font-size: 12.5px; letter-spacing: 0.04em; color: #8a6a3c; white-space: nowrap; }
+.partnerNo { font-family: var(--mono, ui-monospace, monospace); font-size: 0.6562rem; letter-spacing: 0.12em; color: #a98a52; min-width: 1.125rem; }
+.partnerName { font-family: var(--serif, Georgia, serif); font-size: 1.1875rem; color: #1d2a26; }
+.partnerPerk { margin-left: auto; font-size: 0.7812rem; letter-spacing: 0.04em; color: #8a6a3c; white-space: nowrap; }
 .right .partnerPerk { margin-left: 0; margin-right: auto; }
 @keyframes partnerIn { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .partners li, .card { animation: none; opacity: 1; transform: none; } }
@@ -174,57 +174,57 @@
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* The partner's card: a photograph and a few lines, beside the ring. */
-.hint { margin: 10px 0 0; font-size: 12.5px; font-style: italic; color: var(--sage, #66716b); }
+.hint { margin: 0.625rem 0 0; font-size: 0.7812rem; font-style: italic; color: var(--sage, #66716b); }
 .card {
   position: relative;
   display: grid;
   grid-template-columns: 42% minmax(0, 1fr);
-  margin-top: 14px;
-  width: min(100%, 460px);
+  margin-top: 0.875rem;
+  width: min(100%, 28.75rem);
   background: #fffdf8;
   border: 1px solid rgba(169, 138, 82, 0.35);
   box-shadow: 0 30px 60px -40px rgba(16, 48, 42, 0.45);
   text-align: left;
   animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.cardPhoto { margin: 0; min-height: 210px; overflow: hidden; background: #efe6d4; }
+.cardPhoto { margin: 0; min-height: 13.125rem; overflow: hidden; background: #efe6d4; }
 .cardPhoto img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-.cardBody { display: grid; align-content: start; gap: 5px; padding: 14px 16px 16px; }
-.cardKicker { font-family: var(--mono, ui-monospace, monospace); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #a98a52; }
-.cardTitle { margin: 0; padding-right: 26px; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 22px; line-height: 1.15; color: var(--forest-ink, #10302a); }
-.cardText { margin: 0; font-size: 13px; line-height: 1.55; color: #3f4a45; }
-.cardNote { margin: 2px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--sage, #66716b); }
+.cardBody { display: grid; align-content: start; gap: 0.3125rem; padding: 0.875rem 1rem 1rem; }
+.cardKicker { font-family: var(--mono, ui-monospace, monospace); font-size: 0.6562rem; letter-spacing: 0.16em; text-transform: uppercase; color: #a98a52; }
+.cardTitle { margin: 0; padding-right: 1.625rem; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 1.375rem; line-height: 1.15; color: var(--forest-ink, #10302a); }
+.cardText { margin: 0; font-size: 0.8125rem; line-height: 1.55; color: #3f4a45; }
+.cardNote { margin: 2px 0 0; font-size: 0.7188rem; line-height: 1.5; color: var(--sage, #66716b); }
 .cardClose {
   all: unset;
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 30px;
-  height: 30px;
+  top: 0.625rem;
+  right: 0.625rem;
+  width: 1.875rem;
+  height: 1.875rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: rgba(255, 253, 248, 0.92);
   color: #10302a;
-  font-size: 18px;
+  font-size: 1.125rem;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(16, 48, 42, 0.18);
 }
 .cardClose:focus-visible { outline: 2px solid var(--gold, #a98a52); outline-offset: 2px; }
-@keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
 
 /* The words beside each circle. */
-.copy { display: grid; gap: 8px; justify-items: start; max-width: 460px; }
+.copy { display: grid; gap: 0.5rem; justify-items: start; max-width: 28.75rem; }
 .right .copy { justify-self: end; }
-.no { font-family: var(--mono, ui-monospace, monospace); font-size: 11px; letter-spacing: 0.2em; color: var(--gold, #a98a52); }
-.title { margin: 0; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; color: var(--forest-ink, #10302a); }
-.line { margin: 0; font-size: 15px; line-height: 1.6; color: var(--sage, #66716b); }
+.no { font-family: var(--mono, ui-monospace, monospace); font-size: 0.6875rem; letter-spacing: 0.2em; color: var(--gold, #a98a52); }
+.title { margin: 0; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.1; color: var(--forest-ink, #10302a); }
+.line { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: var(--sage, #66716b); }
 .more {
   all: unset;
   cursor: pointer;
-  margin-top: 6px;
-  padding-bottom: 3px;
-  font-size: 11.5px;
+  margin-top: 0.375rem;
+  padding-bottom: 0.1875rem;
+  font-size: 0.7188rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--forest, #0f3d35);
@@ -233,10 +233,10 @@
 .more:hover { color: var(--gold, #a98a52); }
 .more:focus-visible { outline: 2px solid var(--gold, #a98a52); outline-offset: 4px; }
 
-.footnote { margin: clamp(32px, 4vw, 48px) 0 0; font-size: 12.5px; color: var(--sage, #66716b); text-align: center; }
+.footnote { margin: clamp(2rem, 4vw, 3rem) 0 0; font-size: 0.7812rem; color: var(--sage, #66716b); text-align: center; }
 
 @media (max-width: 820px) {
-  .row, .right { --D: min(40vw, 210px); --F: min(calc(var(--D) * 2.45), 92vw); --Fo: calc(var(--F) * 0.74); grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .row, .right { --D: min(40vw, 13.125rem); --F: min(calc(var(--D) * 2.45), 92vw); --Fo: calc(var(--F) * 0.74); grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .carousel { --cw: calc(var(--F) * 0.21); }
   /* Narrow cards: let a long privilege take a second line instead of being cut. */
   .face { padding: 6% 6% 5%; }
@@ -256,8 +256,8 @@
 .backToList {
   all: unset;
   cursor: pointer;
-  margin-top: 10px;
-  font-size: 11.5px;
+  margin-top: 0.625rem;
+  font-size: 0.7188rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8a6a3c;

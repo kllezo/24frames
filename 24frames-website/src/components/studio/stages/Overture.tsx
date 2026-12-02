@@ -1,6 +1,6 @@
 "use client";
 
-import { optimised } from "../ui/optimised";
+import { optimised, optimisedSrcSet } from "../ui/optimised";
 import styles from "../stages.module.css";
 import base from "../studio.module.css";
 import { STAGES } from "../state/store";
@@ -26,7 +26,7 @@ export default function Overture({ draft, actions, go, hasProgress }: StageProps
         <img className={styles.reelWash} src={optimised(STILL.src, 640)} alt="" decoding="async" />
         <figure className={styles.reelStill}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={optimised(STILL.src, 1200)} alt="" decoding="async" fetchPriority="high" />
+          <img src={optimised(STILL.src, 1200)} srcSet={optimisedSrcSet(STILL.src, 1200)} alt="" decoding="async" fetchPriority="high" />
         </figure>
         <div className={styles.reelCounter}>
           <span className={styles.reelCaption}>{STILL.caption}</span>

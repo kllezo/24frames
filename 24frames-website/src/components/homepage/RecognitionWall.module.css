@@ -7,7 +7,7 @@
 }
 
 .container {
-  max-width: 1560px;
+  max-width: 97.5rem;
   margin: 0 auto;
   padding: 0 clamp(1rem, 3.5vw, 2.5rem);
   width: 100%;
@@ -66,7 +66,7 @@
   font-weight: 400;
   font-style: italic;
   color: #77766E;
-  max-width: 680px;
+  max-width: 42.5rem;
   line-height: 1.45;
 }
 
@@ -74,7 +74,7 @@
 .wall {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(14px, 2vw, 24px);
+  gap: clamp(0.875rem, 2vw, 1.5rem);
   margin-bottom: var(--space-2xl);
   width: 100%;
 }
@@ -93,7 +93,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 290px;
+  min-height: 18.125rem;
   will-change: transform, opacity;
   text-align: left;
 }
@@ -101,7 +101,7 @@
 .card:hover {
   border-color: #164B40;
   box-shadow: 0 18px 45px rgba(22, 75, 64, 0.12);
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem);
 }
 
 .card:focus-visible {
@@ -111,7 +111,7 @@
 
 .size_large {
   grid-column: span 2;
-  min-height: 350px;
+  min-height: 21.875rem;
 }
 
 .size_medium {
@@ -124,7 +124,7 @@
 
 .type_testimonial {
   background: #FFFFFF;
-  border-left: 3px solid #164B40;
+  border-left: 0.1875rem solid #164B40;
 }
 
 .cardImageWrap {
@@ -273,7 +273,7 @@
 }
 
 .viewAll:hover .arrow {
-  transform: translateY(3px);
+  transform: translateY(0.1875rem);
 }
 
 /* --- Responsive Adaptations --- */
@@ -296,7 +296,7 @@
   .size_medium,
   .size_small {
     grid-column: span 1;
-    min-height: 240px;
+    min-height: 15rem;
   }
 
   .cardContent {

@@ -17,7 +17,7 @@
 
 .container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 90rem;
   margin: 0 auto;
   padding-left: clamp(1.25rem, 3.5vw, 2.75rem);
   padding-right: clamp(1.25rem, 3.5vw, 2.75rem);
@@ -38,7 +38,7 @@
 /* "Plan your events with" — one large line, as tall as the 24 FRAMES
    wordmark, resting on the same line to its left. */
 .brandTitleBlock {
-  --logo-w: clamp(240px, 31vw, 470px);
+  --logo-w: clamp(15rem, 31vw, 29.375rem);
   flex: 1 1 auto;
   display: flex;
   align-items: flex-end;
@@ -89,7 +89,7 @@
 }
 
 .quoteDivider {
-  width: clamp(120px, 14vw, 200px);
+  width: clamp(7.5rem, 14vw, 12.5rem);
   height: 1px;
   background: rgba(9, 69, 62, 0.18);
   margin: 0.9rem 0;
@@ -197,7 +197,7 @@
 }
 
 .emailBigLink:hover .emailArrow {
-  transform: translateX(4px);
+  transform: translateX(0.25rem);
 }
 
 .contactEmail {
@@ -262,7 +262,7 @@
   flex-direction: column;
   gap: 0.15rem;
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   margin-top: 0.2rem;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -300,13 +300,13 @@
 }
 
 .mapPinSvg {
-  width: 12px;
-  height: 12px;
+  width: 0.75rem;
+  height: 0.75rem;
   flex-shrink: 0;
 }
 
 .studioSeparator {
-  width: 44px;
+  width: 2.75rem;
   height: 1px;
   background: rgba(9, 69, 62, 0.15);
   margin: 0.45rem 0;
@@ -347,8 +347,8 @@
 }
 
 .socialSvg {
-  width: 17px;
-  height: 17px;
+  width: 1.0625rem;
+  height: 1.0625rem;
   color: #09453e;
 }
 
@@ -361,12 +361,12 @@
   background: #09453e;
   color: #FAF8F2;
   padding: 0.55rem 0.55rem 0.55rem 1.4rem;
-  border-radius: 9999px;
+  border-radius: 624.9375rem;
   text-decoration: none;
   box-shadow: 0 4px 18px rgba(9, 69, 62, 0.18);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
   width: 100%;
-  max-width: 250px;
+  max-width: 15.625rem;
 }
 
 .commissionBtnText {
@@ -379,8 +379,8 @@
 }
 
 .commissionCircleBadge {
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
   display: flex;
@@ -391,8 +391,8 @@
 }
 
 .commissionCircleBadge svg {
-  width: 15px;
-  height: 15px;
+  width: 0.9375rem;
+  height: 0.9375rem;
   color: #FAF8F2;
 }
 
@@ -403,7 +403,7 @@
 }
 
 .commissionPillBtn:hover .commissionCircleBadge {
-  transform: translateX(3px);
+  transform: translateX(0.1875rem);
   background: rgba(255, 255, 255, 0.22);
 }
 
@@ -504,8 +504,8 @@
 }
 
 .backToTopBtn {
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   border: 1px solid rgba(9, 69, 62, 0.25);
   background: transparent;
@@ -518,8 +518,8 @@
 }
 
 .backToTopBtn svg {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .backToTopBtn:hover {
@@ -552,7 +552,7 @@
   }
 
   .brandTitleBlock {
-    --logo-w: min(300px, 72vw);
+    --logo-w: min(18.75rem, 72vw);
     flex-direction: column;
     align-items: flex-start;
     gap: 0.6rem;
@@ -608,13 +608,13 @@
      footer, curving across the top — ╭────╮. The tint sits at the line and
      fades as it comes down. */
   inset: 0;
-  border: 3px solid #09453e;
+  border: 0.1875rem solid #09453e;
   border-bottom: 0;
-  border-radius: clamp(36px, 5vw, 64px) clamp(36px, 5vw, 64px) 0 0;
+  border-radius: clamp(2.25rem, 5vw, 4rem) clamp(2.25rem, 5vw, 4rem) 0 0;
   /* A deep band of colour at the line that fades as it comes down; the
      sides catch a little of it too so the line melts into the walls. */
   background:
-    linear-gradient(to bottom, rgba(9, 69, 62, 0.34) 0, rgba(9, 69, 62, 0.18) clamp(50px, 6vw, 90px), rgba(9, 69, 62, 0.06) clamp(130px, 14vw, 200px), rgba(9, 69, 62, 0) clamp(240px, 26vw, 360px)),
-    linear-gradient(to right, rgba(9, 69, 62, 0.10), rgba(9, 69, 62, 0) 48px, rgba(9, 69, 62, 0) calc(100% - 48px), rgba(9, 69, 62, 0.10));
+    linear-gradient(to bottom, rgba(9, 69, 62, 0.34) 0, rgba(9, 69, 62, 0.18) clamp(3.125rem, 6vw, 5.625rem), rgba(9, 69, 62, 0.06) clamp(8.125rem, 14vw, 12.5rem), rgba(9, 69, 62, 0) clamp(15rem, 26vw, 22.5rem)),
+    linear-gradient(to right, rgba(9, 69, 62, 0.10), rgba(9, 69, 62, 0) 3rem, rgba(9, 69, 62, 0) calc(100% - 3rem), rgba(9, 69, 62, 0.10));
   pointer-events: none;
 }

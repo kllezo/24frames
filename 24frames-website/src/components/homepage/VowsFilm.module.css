@@ -1,29 +1,29 @@
-/* The wedding film band inside The Vows. */
+/* A wedding film band inside The Vows (shared by both films). */
 
 .band {
   position: relative;
   width: 100%;
-  margin: clamp(96px, 12vw, 176px) 0 clamp(72px, 9vw, 128px);
+  margin: clamp(6rem, 12vw, 11rem) 0 clamp(4.5rem, 9vw, 8rem);
 }
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 .stage {
   position: relative;
   width: 100%;
-  height: clamp(380px, 52vh, 500px);
+  height: clamp(23.75rem, 52vh, 31.25rem);
   overflow: hidden;
   background: #0e1613;
-  clip-path: url(#vowsFilmCurve);
-  -webkit-clip-path: url(#vowsFilmCurve);
 }
 
 .poster {
   display: block;
   width: 100%;
-  height: 100%;
+  height: 112%;
+  margin-top: -6%;
   object-fit: cover;
   object-position: center 25%;
-  transition: opacity 0.6s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.6s ease, transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 .scrim {
   position: absolute;
@@ -32,23 +32,41 @@
   pointer-events: none;
   transition: opacity 0.6s ease;
 }
+.alignRight .scrim {
+  background: linear-gradient(270deg, rgba(6, 14, 11, 0.88) 0%, rgba(6, 14, 11, 0.62) 34%, rgba(6, 14, 11, 0.12) 64%, rgba(6, 14, 11, 0) 100%);
+}
+
+/* A fine champagne line that sweeps across once as the band arrives. */
+.sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 201, 136, 0.85) 40%, rgba(226, 201, 136, 0.85) 60%, transparent);
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
 
 .content {
   position: absolute;
   inset: 0;
-  max-width: 1240px;
+  max-width: 77.5rem;
   margin: 0 auto;
-  padding: 0 clamp(20px, 3.5vw, 48px);
+  padding: 0 clamp(1.25rem, 3.5vw, 3rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 2rem;
   transition: opacity 0.45s ease;
 }
-.text { max-width: 520px; display: grid; gap: 14px; justify-items: start; }
+.alignRight .content { flex-direction: row-reverse; justify-content: flex-start; gap: clamp(1.5rem, 3vw, 3rem); }
+.text { max-width: 32.5rem; display: grid; gap: 0.875rem; justify-items: start; }
+.alignRight .text { justify-items: end; text-align: right; }
 .label {
   font-family: var(--font-body, Inter, sans-serif);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -67,15 +85,15 @@
   font-family: var(--font-body, Inter, sans-serif);
   font-size: clamp(0.95rem, 1.1vw, 1.05rem);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.86);
 }
 .watch {
   all: unset;
   cursor: pointer;
-  margin-top: 6px;
-  padding: 10px 0;
+  margin-top: 0.375rem;
+  padding: 0.625rem 0;
   font-family: var(--font-body, Inter, sans-serif);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -92,20 +110,32 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: clamp(68px, 7vw, 92px);
-  height: clamp(68px, 7vw, 92px);
+  width: clamp(4.25rem, 7vw, 5.75rem);
+  height: clamp(4.25rem, 7vw, 5.75rem);
   border-radius: 50%;
   color: #fff;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.06);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(10, 18, 15, 0.28);
 }
 .play svg { width: 40%; height: 40%; margin-left: 4%; }
-.play:hover { transform: scale(1.06); border-color: #d6b878; color: #d6b878; background: rgba(214, 184, 120, 0.14); }
+.play:hover { transform: scale(1.06); border-color: #d6b878; color: #d6b878; background: rgba(214, 184, 120, 0.16); }
+
+/* ── Entrance: the poster settles from a slow push-in, the words rise. ── */
+.band[data-armed]:not([data-shown]) .poster { transform: scale(1.12); }
+.band[data-armed]:not([data-shown]) .text,
+.band[data-armed]:not([data-shown]) .play { opacity: 0; transform: translateY(1.5rem); }
+.text { transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s; }
+.play { transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, color 0.3s ease, background 0.3s ease; }
+.band[data-shown] .sweep { animation: sweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+@keyframes sweep {
+  0% { transform: scaleX(0); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
 
 /* Playing: the poster dims away and the film opens in the middle. */
-.playing .stage { clip-path: none; -webkit-clip-path: none; height: clamp(320px, min(62vh, 52vw), 640px); }
-.playing .poster { opacity: 0; transform: scale(1.04); }
+.playing .stage { height: clamp(20rem, min(62vh, 52vw), 40rem); }
+.playing .poster { opacity: 0; }
 .playing .scrim { opacity: 0; }
 .playing .content { opacity: 0; pointer-events: none; }
 .player {
@@ -113,12 +143,12 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: clamp(16px, 3vw, 36px);
+  padding: clamp(1rem, 3vw, 2.25rem);
   animation: playerIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .frame {
   width: 100%;
-  max-width: 1100px;
+  max-width: 68.75rem;
   aspect-ratio: 16 / 9;
   max-height: 100%;
   background: #000;
@@ -128,34 +158,36 @@
   all: unset;
   cursor: pointer;
   position: absolute;
-  top: 14px;
-  right: 16px;
-  padding: 10px 16px;
+  top: 0.875rem;
+  right: 1rem;
+  padding: 0.625rem 1rem;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: #fff;
   font-family: var(--font-body, Inter, sans-serif);
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
 }
 .close:hover { background: #d6b878; color: #111; border-color: #d6b878; }
 @keyframes playerIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 767px) {
-  .stage { height: clamp(420px, 70vh, 520px); }
-  /* The poster carries its own printed title along the bottom; on a tall
-     phone frame, run the photograph past the bottom edge so only ours shows. */
-  .poster { height: 132%; object-position: 64% 0%; }
-  .scrim { background: linear-gradient(180deg, rgba(6, 14, 11, 0.2) 0%, rgba(6, 14, 11, 0.55) 45%, rgba(6, 14, 11, 0.9) 100%); }
-  .content { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 0 20px 64px; gap: 20px; }
-  .play { position: absolute; top: 64px; right: 20px; }
+  .stage { height: clamp(26.25rem, 70vh, 32.5rem); }
+  .scrim, .alignRight .scrim { background: linear-gradient(180deg, rgba(6, 14, 11, 0.15) 0%, rgba(6, 14, 11, 0.5) 45%, rgba(6, 14, 11, 0.9) 100%); }
+  /* Posters carry their own printed titles; on a tall phone frame, run the
+     photograph past the bottom edge so only ours shows. */
+  .poster { height: 136%; margin-top: 0; object-position: 64% 0% !important; }
+  .alignRight .poster { height: 112%; margin-top: -6%; object-position: 50% 50% !important; }
+  .content, .alignRight .content { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 0 1.25rem 4rem; gap: 1.25rem; }
+  .alignRight .text { justify-items: start; text-align: left; }
+  .play { position: absolute; top: 4rem; right: 1.25rem; }
   .playing .stage { height: auto; aspect-ratio: 16 / 9; }
   .player { padding: 0; }
-  .close { top: 8px; right: 8px; padding: 8px 12px; }
+  .close { top: 0.5rem; right: 0.5rem; padding: 0.5rem 0.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .poster, .scrim, .content, .play, .watch { transition: none; }
-  .player { animation: none; }
+  .poster, .scrim, .content, .play, .watch, .text { transition: none; }
+  .player, .band[data-shown] .sweep { animation: none; }
 }

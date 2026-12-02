@@ -1,15 +1,15 @@
 /* The Vows — six wedding stories as an editorial collection. */
 
 .wrap {
-  max-width: 1240px;
+  max-width: 77.5rem;
   margin: 0 auto;
-  padding: 0 clamp(20px, 3.5vw, 48px);
+  padding: 0 clamp(1.25rem, 3.5vw, 3rem);
 }
 
 .grid {
-  --gap-x: clamp(40px, 6vw, 104px);
-  --gap-y: clamp(72px, 8vw, 128px);
-  --offset: clamp(96px, 11vw, 176px);
+  --gap-x: clamp(2.5rem, 6vw, 6.5rem);
+  --gap-y: clamp(4.5rem, 8vw, 8rem);
+  --offset: clamp(6rem, 11vw, 11rem);
   list-style: none;
   margin: 0;
   padding: 0 0 var(--offset);
@@ -25,7 +25,7 @@
 .card {
   transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.grid[data-armed] .card:not([data-shown]) { opacity: 0; transform: translateY(28px); }
+.grid[data-armed] .card:not([data-shown]) { opacity: 0; transform: translateY(1.75rem); }
 .card:nth-child(even)[data-shown] { transition-delay: 0.12s; }
 
 .link {
@@ -59,32 +59,46 @@
 .media::after {
   content: "";
   position: absolute;
-  inset: 14px;
+  inset: 0.875rem;
   border: 1px solid rgba(250, 246, 238, 0.85);
-  opacity: 0;
+  opacity: 0.38;
   transition: opacity 0.6s ease, inset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
+/* A soft fall of shade at the foot of the photograph on hover. */
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 18, 15, 0) 55%, rgba(10, 18, 15, 0.32) 100%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.media::after { z-index: 2; }
+
 @media (hover: hover) and (pointer: fine) {
+  .link:hover .media::before { opacity: 1; }
   .link:hover .media img { transform: scale(1.035); }
-  .link:hover .media::after { opacity: 1; inset: 18px; }
-  .link:hover .cta { color: #09453e; gap: 14px; }
+  .link:hover .media::after { opacity: 1; inset: 1.125rem; }
+  .link:hover .cta { color: #09453e; gap: 0.875rem; }
   .link:hover .cta::after { transform: scaleX(1); }
 }
 
 .body {
-  padding-top: clamp(20px, 2vw, 28px);
-  max-width: 520px;
+  padding-top: clamp(1.25rem, 2vw, 1.75rem);
+  max-width: 32.5rem;
 }
 
 .meta {
   display: flex;
   align-items: baseline;
-  gap: 14px;
-  margin: 0 0 12px;
+  gap: 0.875rem;
+  margin: 0 0 0.75rem;
   font-family: var(--font-body, Inter, sans-serif);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -94,7 +108,7 @@
   font-family: var(--font-mono, "Space Mono", ui-monospace, monospace);
   letter-spacing: 0.08em;
   color: #b4935a;
-  padding-right: 14px;
+  padding-right: 0.875rem;
   border-right: 1px solid rgba(180, 147, 90, 0.45);
 }
 
@@ -110,7 +124,7 @@
 }
 
 .desc {
-  margin: 12px 0 0;
+  margin: 0.75rem 0 0;
   font-family: var(--font-body, Inter, sans-serif);
   font-size: clamp(0.95rem, 1.05vw, 1.02rem);
   line-height: 1.65;
@@ -122,11 +136,11 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  padding-bottom: 4px;
+  gap: 0.625rem;
+  margin-top: 1.125rem;
+  padding-bottom: 0.25rem;
   font-family: var(--font-body, Inter, sans-serif);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -149,30 +163,30 @@
 /* Tablet: still two columns, with a gentler offset. */
 @media (max-width: 1023px) {
   .grid {
-    --gap-x: clamp(24px, 4vw, 40px);
-    --gap-y: 72px;
-    --offset: 72px;
+    --gap-x: clamp(1.5rem, 4vw, 2.5rem);
+    --gap-y: 4.5rem;
+    --offset: 4.5rem;
   }
   .names { font-size: clamp(1.5rem, 3.2vw, 1.9rem); }
 }
 
 /* Phones: one column, large photographs, no offset. */
 @media (max-width: 767px) {
-  .wrap { padding: 0 20px; }
+  .wrap { padding: 0 1.25rem; }
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 64px;
+    row-gap: 4rem;
     padding-bottom: 0;
   }
   .card:nth-child(even) { translate: none; }
   .card { transition-duration: 0.8s; }
-  .grid[data-armed] .card:not([data-shown]) { transform: translateY(18px); }
+  .grid[data-armed] .card:not([data-shown]) { transform: translateY(1.125rem); }
   .card:nth-child(even)[data-shown] { transition-delay: 0s; }
   .media img { transform: scale(1.03); }
-  .body { padding-top: 18px; }
+  .body { padding-top: 1.125rem; }
   .names { font-size: clamp(1.6rem, 7.2vw, 2rem); }
-  .cta { min-height: 44px; margin-top: 8px; padding-bottom: 0; }
-  .cta::after { bottom: 10px; }
+  .cta { min-height: 2.75rem; margin-top: 0.5rem; padding-bottom: 0; }
+  .cta::after { bottom: 0.625rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

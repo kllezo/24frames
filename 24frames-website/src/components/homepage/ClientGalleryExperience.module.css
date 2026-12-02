@@ -13,7 +13,7 @@
   /* Lowered heading by approximately 45-60px on desktop + responsive scaling */
   padding-top: clamp(7.5rem, 11vw, 11.5rem);
   padding-bottom: clamp(5.5rem, 8vw, 8.5rem);
-  scroll-margin-top: 140px; /* Generous clearance preventing fixed navbar overlap */
+  scroll-margin-top: 8.75rem; /* Generous clearance preventing fixed navbar overlap */
   border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
@@ -30,7 +30,7 @@
 
 .container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 90rem;
   margin: 0 auto;
   padding-left: clamp(1.25rem, 3.5vw, 2.75rem);
   padding-right: clamp(1.25rem, 3.5vw, 2.75rem);
@@ -57,7 +57,7 @@
   justify-content: center;
   gap: 1rem;
   width: 100%;
-  max-width: 580px;
+  max-width: 36.25rem;
 }
 
 .goldRule {
@@ -97,7 +97,7 @@
   font-weight: 400;
   line-height: 1.68;
   color: #4D5450;
-  max-width: 680px;
+  max-width: 42.5rem;
   margin: 0;
 }
 
@@ -122,7 +122,7 @@
   z-index: 5;
   background: #FFFFFF;
   border: 1px solid rgba(9, 69, 62, 0.12);
-  border-radius: 4px;
+  border-radius: 0.25rem;
   box-shadow: 0 12px 40px rgba(9, 69, 62, 0.05), 0 2px 6px rgba(0, 0, 0, 0.02);
   padding: clamp(3.5rem, 5.5vw, 5.25rem) clamp(1.2rem, 1.8vw, 2rem) clamp(1.2rem, 1.8vw, 2rem);
 }
@@ -148,8 +148,8 @@
 /* Individual Feature Card — Stepped Archival Folder */
 .card {
   position: relative;
-  height: clamp(340px, 28vw, 385px);
-  border-radius: 4px;
+  height: clamp(21.25rem, 28vw, 24.0625rem);
+  border-radius: 0.25rem;
   /* overflow: visible allows photograph to pop up proudly above the card sleeve */
   overflow: visible;
   text-decoration: none;
@@ -159,7 +159,7 @@
   background: #FAF8F2;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
   z-index: 1;
-  perspective: 1200px;
+  perspective: 75rem;
   transform-style: preserve-3d;
   transition: box-shadow 0.45s ease;
 }
@@ -185,7 +185,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   z-index: 2;
   background: transparent;
   pointer-events: auto;
@@ -209,7 +209,7 @@
 .card:hover .cardPhotoArea,
 .card:focus-visible .cardPhotoArea,
 .card.cardOpen .cardPhotoArea {
-  transform: translateY(-92px) scale(1.02);
+  transform: translateY(-5.75rem) scale(1.02);
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32);
   z-index: 4;
 }
@@ -252,7 +252,7 @@
   /* Resting state: covers bottom ~90%, exposing top ~10% photo peek */
   height: calc(100% - clamp(34px, 2.8vw, 42px));
   z-index: 10;
-  border-radius: 4px 4px 4px 4px;
+  border-radius: 0.25rem 0.25rem 0.25rem 0.25rem;
   overflow: hidden;
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
   border-top: 1px solid rgba(255, 255, 255, 0.28);
@@ -271,8 +271,8 @@
 .card:hover .folderCover,
 .card:focus-visible .folderCover,
 .card.cardOpen .folderCover {
-  height: 148px;
-  transform: perspective(900px) rotateX(-14deg);
+  height: 9.25rem;
+  transform: perspective(56.25rem) rotateX(-14deg);
   box-shadow: 0 -14px 32px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.12);
   border-top: 1.5px solid rgba(255, 255, 255, 0.45);
 }
@@ -297,7 +297,7 @@
 .card.cardOpen .restingFolderFace {
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-8px);
+  transform: translateY(-0.5rem);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -311,13 +311,13 @@
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  padding: clamp(12px, 1.2vw, 16px) clamp(14px, 1.4vw, 18px);
+  padding: clamp(0.75rem, 1.2vw, 1rem) clamp(0.875rem, 1.4vw, 1.125rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(8px);
+  transform: translateY(0.5rem);
   transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
               transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
   z-index: 14;
@@ -394,7 +394,7 @@
 .card:hover .infoPromptArrow,
 .card:focus-visible .infoPromptArrow,
 .card.cardOpen .infoPromptArrow {
-  transform: translateX(4px);
+  transform: translateX(0.25rem);
 }
 
 /* Stepped Tab Header (Moves with cover, remains crisp on folded strip) */
@@ -403,8 +403,8 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 48px;
-  padding: 0 clamp(12px, 1.2vw, 18px);
+  height: 3rem;
+  padding: 0 clamp(0.75rem, 1.2vw, 1.125rem);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -452,10 +452,10 @@
 /* Folder Body Content: Number remains visible on flap; secondary content fades out */
 .folderBody {
   position: absolute;
-  top: 48px;
-  left: clamp(12px, 1.2vw, 18px);
-  right: clamp(12px, 1.2vw, 18px);
-  bottom: clamp(10px, 1vw, 14px);
+  top: 3rem;
+  left: clamp(0.75rem, 1.2vw, 1.125rem);
+  right: clamp(0.75rem, 1.2vw, 1.125rem);
+  bottom: clamp(0.625rem, 1vw, 0.875rem);
   display: flex;
   flex-direction: column;
   z-index: 8;
@@ -490,7 +490,7 @@
 .card:focus-visible .folderTitle,
 .card.cardOpen .folderTitle {
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(0.375rem);
   pointer-events: none;
 }
 
@@ -500,7 +500,7 @@
   line-height: 1.48;
   font-weight: 400;
   margin: 0;
-  padding-right: 28px;
+  padding-right: 1.75rem;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
@@ -512,7 +512,7 @@
 .card:focus-visible .folderDesc,
 .card.cardOpen .folderDesc {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(0.5rem);
   pointer-events: none;
 }
 
@@ -521,8 +521,8 @@
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   border-radius: 50%;
   border-width: 1px;
   border-style: solid;
@@ -536,13 +536,13 @@
 .card:focus-visible .folderCircleBtn,
 .card.cardOpen .folderCircleBtn {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(0.625rem);
   pointer-events: none;
 }
 
 .folderCircleIcon {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -582,12 +582,12 @@
 }
 
 .suiteExploreLink:hover {
-  transform: translateX(3px);
+  transform: translateX(0.1875rem);
 }
 
 .suiteCircleBtn {
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   border-radius: 50%;
   background: #09453E;
   color: #FAF8F2;
@@ -598,8 +598,8 @@
 }
 
 .suiteCircleBtn svg {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -700,8 +700,8 @@
 }
 
 .socialSvg {
-  width: 17px;
-  height: 17px;
+  width: 1.0625rem;
+  height: 1.0625rem;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -717,7 +717,7 @@
   .section {
     padding-top: clamp(4.5rem, 8vw, 6rem);
     padding-bottom: clamp(3.5rem, 6vw, 4.5rem);
-    scroll-margin-top: 100px;
+    scroll-margin-top: 6.25rem;
   }
 
   .editorialHeader {
@@ -742,8 +742,8 @@
 
   /* Closed folder card: compact, proportioned, crisp tab peek */
   .card {
-    height: 220px;
-    border-radius: 4px;
+    height: 13.75rem;
+    border-radius: 0.25rem;
     background: transparent;
     overflow: visible;
     position: relative;
@@ -753,7 +753,7 @@
 
   /* Open folder card: expands in normal document flow, pushing subsequent cards down cleanly */
   .card.cardOpen {
-    height: 410px;
+    height: 25.625rem;
     z-index: 20;
     box-shadow: 0 16px 36px rgba(9, 69, 62, 0.16);
   }
@@ -765,7 +765,7 @@
     left: 0;
     right: 0;
     height: 100%;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     transform: translateY(0);
     z-index: 2;
     transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
@@ -778,9 +778,9 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 260px;
+    height: 16.25rem;
     transform: translateY(0) scale(1.0);
-    border-radius: 4px;
+    border-radius: 0.25rem;
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
     z-index: 6;
   }
@@ -791,8 +791,8 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: calc(100% - 34px);
-    border-radius: 4px 4px 4px 4px;
+    height: calc(100% - 2.125rem);
+    border-radius: 0.25rem 0.25rem 0.25rem 0.25rem;
     transform-origin: center bottom;
     transform: rotateX(0deg);
     z-index: 10;
@@ -803,8 +803,8 @@
 
   /* Open folder cover: compresses to 142px information panel at bottom */
   .card.cardOpen .folderCover {
-    height: 142px;
-    transform: perspective(700px) rotateX(-8deg);
+    height: 8.875rem;
+    transform: perspective(43.75rem) rotateX(-8deg);
     box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.08);
     border-top: 1.5px solid rgba(255, 255, 255, 0.45);
     z-index: 15;
@@ -813,7 +813,7 @@
   .card.cardOpen .restingFolderFace {
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-6px);
+    transform: translateY(-0.375rem);
   }
 
   .card.cardOpen .compressedInfoPanel {
@@ -849,7 +849,7 @@
 
   .card:not(.cardOpen):hover .folderCover,
   .card:not(.cardOpen):focus-visible .folderCover {
-    height: calc(100% - 34px);
+    height: calc(100% - 2.125rem);
     transform: rotateX(0deg);
   }
 
@@ -886,7 +886,7 @@
     font-size: 0.78rem;
     line-height: 1.45;
     -webkit-line-clamp: 2;
-    padding-right: 32px;
+    padding-right: 2rem;
   }
 
   .footnoteRow {

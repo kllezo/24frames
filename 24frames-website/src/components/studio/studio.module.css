@@ -36,14 +36,14 @@
   --script: var(--studio-script), "Allura", cursive;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --topbar: 64px;
+  --topbar: 4rem;
 
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--ivory);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
@@ -68,7 +68,7 @@
 
 .mono {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--sage);
@@ -76,7 +76,7 @@
 
 .kicker {
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -94,10 +94,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 46px;
+  min-height: 2.875rem;
   padding: 0.7rem 1.5rem;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -110,8 +110,8 @@
 .btnPrimary svg,
 .btnPrimaryLg svg,
 .btnSecondary svg {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -133,13 +133,13 @@
 
 .btnPrimary:hover:not(:disabled) svg:last-child,
 .btnPrimaryLg:hover:not(:disabled) svg:last-child {
-  transform: translateX(4px);
+  transform: translateX(0.25rem);
 }
 
 .btnPrimaryLg {
-  min-height: 58px;
+  min-height: 3.625rem;
   padding: 1rem 2.2rem;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
 }
 
@@ -155,12 +155,12 @@
 }
 
 .btnGhost {
-  min-height: 36px;
+  min-height: 2.25rem;
   padding: 0.4rem 0.8rem;
   background: transparent;
   color: var(--forest);
   border: 1px solid transparent;
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
 }
 
@@ -173,10 +173,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 36px;
+  min-height: 2.25rem;
   padding: 0.25rem 0;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--forest);
   background: none;
@@ -194,7 +194,7 @@
   color: #f1dcae;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -210,8 +210,8 @@
 .iconBtn {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   color: var(--forest);
   border: 1px solid transparent;
   background: transparent;
@@ -220,8 +220,8 @@
 }
 
 .iconBtn svg {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.4;
@@ -248,7 +248,7 @@
 }
 
 .fieldLabel {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -264,9 +264,9 @@
 .input,
 .textarea {
   width: 100%;
-  min-height: 48px;
+  min-height: 3rem;
   padding: 0.7rem 0.15rem;
-  font: 400 16px/1.4 var(--sans);
+  font: 400 1rem/1.4 var(--sans);
   color: var(--ink);
   background: transparent;
   border: 0;
@@ -279,14 +279,14 @@
 select.input {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%2309453e' stroke-width='1.3'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 4px center;
-  background-size: 14px;
+  background-position: right 0.25rem center;
+  background-size: 0.875rem;
   padding-right: 1.6rem;
 }
 
 .textarea {
   resize: vertical;
-  min-height: 88px;
+  min-height: 5.5rem;
   padding: 0.7rem 0.75rem;
   border: 1px solid var(--line);
   background: var(--field);
@@ -319,13 +319,13 @@ select.input {
 
 .pinInput {
   font-family: var(--mono);
-  font-size: 22px;
+  font-size: 1.375rem;
   letter-spacing: 0.5em;
   text-align: center;
 }
 
 .hint {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--sage);
 }
 
@@ -334,7 +334,7 @@ select.input {
 }
 
 .error {
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   color: var(--danger);
 }
 
@@ -342,15 +342,15 @@ select.input {
   flex-direction: row;
   align-items: flex-start;
   gap: 0.7rem;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
   padding: 0.4rem 0;
 }
 
 .checkField input {
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1875rem;
   accent-color: var(--forest);
   flex-shrink: 0;
 }
@@ -358,7 +358,7 @@ select.input {
 .checkField small {
   display: block;
   color: var(--sage);
-  font-size: 12.5px;
+  font-size: 0.7812rem;
 }
 
 .segmented {
@@ -372,9 +372,9 @@ select.input {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.5rem 1.05rem;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--forest);
   background: transparent;
@@ -416,7 +416,7 @@ select.input {
 .notice,
 .banner {
   padding: 0.9rem 1.1rem;
-  font-size: 14px;
+  font-size: 0.875rem;
   border-left: 2px solid var(--gold);
   background: var(--gold-soft);
 }
@@ -437,7 +437,7 @@ select.input {
   margin-top: 0.4rem;
   padding: 0.22rem 0.6rem;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 0.625rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-ink);
@@ -447,8 +447,8 @@ select.input {
 
 .illustrative::before {
   content: "";
-  width: 5px;
-  height: 5px;
+  width: 0.3125rem;
+  height: 0.3125rem;
   border-radius: 50%;
   background: var(--gold);
 }
@@ -466,8 +466,8 @@ select.input {
 .stepper button {
   display: grid;
   place-items: center;
-  width: 44px;
-  min-height: 44px;
+  width: 2.75rem;
+  min-height: 2.75rem;
   color: var(--forest);
   background: none;
   border: 0;
@@ -485,8 +485,8 @@ select.input {
 }
 
 .stepper svg {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -497,7 +497,7 @@ select.input {
   place-items: center;
   min-width: 2.4rem;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 500;
   color: var(--forest);
   border-inline: 1px solid var(--line);
@@ -515,13 +515,13 @@ select.input {
 }
 
 .stepperSm button {
-  width: 36px;
-  min-height: 40px;
+  width: 2.25rem;
+  min-height: 2.5rem;
 }
 
 .stepperSm output {
   min-width: 2rem;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 /* ---------- Toast & dialog ---------- */
@@ -529,37 +529,37 @@ select.input {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(96px + env(safe-area-inset-bottom));
+  bottom: calc(6rem + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 60;
   display: flex;
   align-items: center;
   gap: 1.2rem;
   padding: 0.6rem 0.75rem 0.6rem 1.25rem;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100vw - 2rem);
   color: var(--ivory);
   background: var(--forest-deep);
-  font-size: 14px;
+  font-size: 0.875rem;
   box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
   animation: toastIn 0.5s var(--ease);
 }
 
 @media (min-width: 1180px) {
   .toast {
-    bottom: 32px;
+    bottom: 2rem;
   }
 }
 
 @keyframes toastIn {
   from {
     opacity: 0;
-    transform: translate(-50%, 16px);
+    transform: translate(-50%, 1rem);
   }
 }
 
 .dialog {
   margin: auto;
-  max-width: min(480px, calc(100vw - 32px));
+  max-width: min(30rem, calc(100vw - 2rem));
   padding: 2rem;
   border: 1px solid var(--line);
   background: var(--paper);
@@ -575,7 +575,7 @@ select.input {
 
 .dialog h2 {
   font-family: var(--serif);
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 500;
   color: var(--forest);
   line-height: 1.15;
@@ -636,18 +636,18 @@ select.input {
   flex-direction: column;
   justify-content: center;
   padding: clamp(2rem, 6vw, 6rem);
-  max-width: 560px;
+  max-width: 35rem;
 }
 
 .loginLogo {
-  width: 120px;
+  width: 7.5rem;
   height: auto;
   margin-bottom: 3rem;
 }
 
 .loginTitle {
   font-family: var(--serif);
-  font-size: clamp(40px, 5vw, 60px);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
   font-weight: 500;
   line-height: 1;
   color: var(--forest);
@@ -672,7 +672,7 @@ select.input {
 
 .loginFoot {
   margin-top: 2.5rem;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--sage-soft);
 }
 
@@ -688,7 +688,7 @@ select.input {
   .loginPanel {
     max-width: none;
     justify-content: flex-start;
-    padding: 2rem 16px 3rem;
+    padding: 2rem 1rem 3rem;
   }
 
   .loginLogo {
@@ -704,7 +704,7 @@ select.input {
   z-index: 200;
   display: grid;
   place-items: center;
-  padding: 16px;
+  padding: 1rem;
   background: var(--glass);
   backdrop-filter: blur(22px) saturate(0.7);
   animation: fadeIn 0.6s var(--ease);
@@ -718,7 +718,7 @@ select.input {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  width: min(400px, 100%);
+  width: min(25rem, 100%);
   padding: 2.5rem 2rem;
   text-align: center;
   background: var(--paper);
@@ -728,7 +728,7 @@ select.input {
 
 .lockCard h2 {
   font-family: var(--serif);
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 500;
   color: var(--forest);
   line-height: 1.1;
@@ -736,12 +736,12 @@ select.input {
 
 .lockCard p {
   color: var(--sage);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .lockGlyph {
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   margin: 0 auto;
   fill: none;
   stroke: var(--gold);
@@ -764,7 +764,7 @@ select.input {
   align-items: center;
   gap: 1rem;
   height: var(--topbar);
-  padding: 0 clamp(16px, 2.5vw, 2rem);
+  padding: 0 clamp(1rem, 2.5vw, 2rem);
   background: var(--glass);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -780,7 +780,7 @@ select.input {
 }
 
 .brand img {
-  height: 30px;
+  height: 1.875rem;
   width: auto;
 }
 
@@ -798,7 +798,7 @@ select.input {
 
 .topbarNames {
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 1.1875rem;
   font-style: italic;
   color: var(--forest);
   white-space: nowrap;
@@ -813,7 +813,7 @@ select.input {
 }
 
 .consultant {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--sage);
   padding-right: 0.6rem;
   margin-right: 0.3rem;
@@ -822,7 +822,7 @@ select.input {
 
 .workspace {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 340px;
+  grid-template-columns: 13.125rem minmax(0, 1fr) 21.25rem;
   min-height: calc(100vh - var(--topbar));
 }
 
@@ -862,7 +862,7 @@ select.input {
 
 .railItem:hover:not(:disabled) {
   color: var(--forest);
-  transform: translateX(3px);
+  transform: translateX(0.1875rem);
 }
 
 .railItem:disabled {
@@ -872,13 +872,13 @@ select.input {
 
 .railFrame {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
 }
 
 .railTitle {
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 1.1875rem;
   line-height: 1.15;
 }
 
@@ -924,14 +924,14 @@ select.input {
 
 .stage {
   min-width: 0;
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(16px, 4vw, 4rem) 4rem;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem) 4rem;
   animation: stageIn 0.8s var(--ease) both;
 }
 
 @keyframes stageIn {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(1.125rem);
     clip-path: inset(0 0 8% 0);
   }
   to {
@@ -969,15 +969,15 @@ select.input {
 .ledgerBody::before {
   content: "";
   position: absolute;
-  inset: 6px;
+  inset: 0.375rem;
   border: 1px solid rgba(169, 138, 82, 0.4);
   pointer-events: none;
 }
 
 .ledgerCrest {
   display: block;
-  width: 58px;
-  height: 58px;
+  width: 3.625rem;
+  height: 3.625rem;
   margin: 0 auto 0.6rem;
   color: var(--gold);
 }
@@ -990,14 +990,14 @@ select.input {
   display: block;
   margin-top: 0.35rem;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 0.625rem;
   letter-spacing: 0.24em;
   color: var(--sage);
 }
 
 .ledgerTitle {
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 500;
   line-height: 1.1;
   color: var(--forest);
@@ -1005,7 +1005,7 @@ select.input {
 
 .ledgerEmpty {
   margin: 1.5rem 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--sage);
   font-style: italic;
 }
@@ -1027,13 +1027,13 @@ select.input {
 
 .ledgerIdx {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--gold);
 }
 
 .ledgerEventName {
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.2;
   color: var(--ink);
   min-width: 0;
@@ -1042,13 +1042,13 @@ select.input {
 .ledgerEventName small {
   display: block;
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: 0.7188rem;
   color: var(--sage);
 }
 
 .ledgerAmt {
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1061,12 +1061,12 @@ select.input {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.45rem 0;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .ledgerTotals dt small {
   display: block;
-  font-size: 11.5px;
+  font-size: 0.7188rem;
   color: var(--sage);
 }
 
@@ -1083,7 +1083,7 @@ select.input {
 
 .ledgerGrand > span:first-child {
   display: block;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1093,7 +1093,7 @@ select.input {
 .ledgerGrandFig {
   display: block;
   font-family: var(--serif);
-  font-size: 44px;
+  font-size: 2.75rem;
   font-weight: 500;
   line-height: 1.1;
   color: var(--forest);
@@ -1101,7 +1101,7 @@ select.input {
 }
 
 .ledgerGrand small {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--sage);
 }
 
@@ -1110,7 +1110,7 @@ select.input {
 /* ---------- Single-column studio: chapter line on top, folio drawer for the bill ---------- */
 .workspace {
   grid-template-columns: minmax(0, 1fr);
-  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
 }
 
 .rail {
@@ -1134,7 +1134,7 @@ select.input {
 .rail ol {
   flex-direction: row;
   gap: 0;
-  padding: 0 clamp(8px, 2vw, 1.5rem);
+  padding: 0 clamp(0.5rem, 2vw, 1.5rem);
 }
 
 .rail li {
@@ -1163,7 +1163,7 @@ select.input {
 
 .railShort {
   display: inline;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
@@ -1193,8 +1193,8 @@ select.input {
   align-items: center;
   gap: 1rem;
   width: 100%;
-  min-height: 68px;
-  padding: 0.6rem 16px calc(0.6rem + env(safe-area-inset-bottom));
+  min-height: 4.25rem;
+  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
   background: none;
   border: 0;
   cursor: pointer;
@@ -1203,7 +1203,7 @@ select.input {
 }
 
 .ledgerBarLabel {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1212,7 +1212,7 @@ select.input {
 
 .ledgerBarLabel small {
   display: block;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -1220,15 +1220,15 @@ select.input {
 
 .ledgerBarTotal {
   font-family: var(--serif);
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 500;
   color: var(--forest);
   font-variant-numeric: tabular-nums;
 }
 
 .ledgerChevron {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   fill: none;
   stroke: var(--forest);
   stroke-width: 1.5;
@@ -1241,9 +1241,9 @@ select.input {
 
 .ledgerBody {
   display: none;
-  max-height: calc(82vh - 70px);
+  max-height: calc(82vh - 4.375rem);
   overflow-y: auto;
-  padding: 0.5rem 16px 1.5rem;
+  padding: 0.5rem 1rem 1.5rem;
   border-top: 1px solid var(--line);
 }
 
@@ -1258,7 +1258,7 @@ select.input {
 
 @media (max-width: 760px) {
   .root {
-    --topbar: 56px;
+    --topbar: 3.5rem;
   }
 
   .topbar {
@@ -1267,7 +1267,7 @@ select.input {
   }
 
   .brand img {
-    height: 24px;
+    height: 1.5rem;
   }
 
   .topbarCenter {
@@ -1278,11 +1278,11 @@ select.input {
   }
 
   .topbarCenter .mono {
-    font-size: 9.5px;
+    font-size: 0.5938rem;
   }
 
   .topbarNames {
-    font-size: 15px;
+    font-size: 0.9375rem;
     max-width: 100%;
   }
 
@@ -1306,7 +1306,7 @@ select.input {
   }
 
   .ledgerGrandFig {
-    font-size: 36px;
+    font-size: 2.25rem;
   }
 }
 
@@ -1351,7 +1351,7 @@ select.input {
     position: relative;
     justify-content: center;
     gap: 0;
-    max-width: 1180px;
+    max-width: 73.75rem;
     margin: 0 auto;
   }
 
@@ -1404,7 +1404,7 @@ select.input {
 
   .railTitle {
     display: inline;
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 
   .railShort {
@@ -1412,7 +1412,7 @@ select.input {
   }
 
   .railFrame {
-    font-size: 10px;
+    font-size: 0.625rem;
   }
 
   .consultant {
@@ -1420,15 +1420,15 @@ select.input {
   }
 
   .stage {
-    padding-inline: clamp(24px, 5vw, 5rem);
+    padding-inline: clamp(1.5rem, 5vw, 5rem);
   }
 
   /* The folio: a floating seal that opens into a drawer. */
   .ledger {
     top: auto;
     left: auto;
-    right: 28px;
-    bottom: 28px;
+    right: 1.75rem;
+    bottom: 1.75rem;
     width: auto;
     max-height: none;
     background: transparent;
@@ -1439,21 +1439,21 @@ select.input {
   .ledgerBar {
     grid-template-columns: auto auto auto;
     gap: 1.1rem;
-    min-height: 64px;
+    min-height: 4rem;
     padding: 0.55rem 1.1rem 0.55rem 1.4rem;
     background: var(--paper);
     border: 1px solid var(--forest);
-    border-radius: 999px;
+    border-radius: 62.4375rem;
     box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px rgba(169, 138, 82, 0.5), 0 24px 50px -24px rgba(16, 48, 42, 0.55);
     transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
   }
 
   .ledgerBar:hover {
-    transform: translateY(-3px);
+    transform: translateY(-0.1875rem);
   }
 
   .ledgerBarTotal {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
 
   .ledgerChevron {
@@ -1466,10 +1466,10 @@ select.input {
 
   .ledgerBody {
     position: fixed;
-    top: calc(var(--topbar) + 12px);
-    right: 16px;
-    bottom: 104px;
-    width: min(420px, calc(100vw - 32px));
+    top: calc(var(--topbar) + 0.75rem);
+    right: 1rem;
+    bottom: 6.5rem;
+    width: min(26.25rem, calc(100vw - 2rem));
     max-height: none;
     margin: 0;
     padding: 2rem 1.6rem 1.75rem;
@@ -1479,7 +1479,7 @@ select.input {
     display: block !important;
     opacity: 0;
     visibility: hidden;
-    translate: 24px 0;
+    translate: 1.5rem 0;
     transition: opacity 0.5s var(--ease), translate 0.6s var(--ease), visibility 0s 0.6s;
     animation: none !important;
   }
@@ -1492,7 +1492,7 @@ select.input {
   }
 
   .workspace {
-    padding-bottom: 120px;
+    padding-bottom: 7.5rem;
   }
 }
 
@@ -1514,7 +1514,7 @@ select.input {
 }
 
 img.ledgerCrest {
-  width: 132px;
+  width: 8.25rem;
   height: auto;
   max-width: none;
   object-fit: contain;
@@ -1526,7 +1526,7 @@ img.ledgerCrest {
   min-width: 2.4rem;
   padding: 0;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 500;
   text-align: center;
   color: var(--forest);
@@ -1553,19 +1553,19 @@ img.ledgerCrest {
 .requiredNote {
   position: fixed;
   left: 50%;
-  bottom: max(20px, env(safe-area-inset-bottom));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
   z-index: 80;
   translate: -50% 0;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   width: max-content;
-  max-width: min(640px, calc(100vw - 32px));
-  padding: 14px 14px 14px 20px;
-  border-radius: 14px;
+  max-width: min(40rem, calc(100vw - 2rem));
+  padding: 0.875rem 0.875rem 0.875rem 1.25rem;
+  border-radius: 0.875rem;
   background: #10302a;
   color: #f4ecdc;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
   box-shadow: 0 18px 50px -18px rgba(16, 48, 42, 0.6);
   border: 1px solid rgba(201, 167, 104, 0.45);
@@ -1577,19 +1577,19 @@ img.ledgerCrest {
   flex: none;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   margin-left: auto;
   border-radius: 50%;
-  font-size: 18px;
+  font-size: 1.125rem;
   cursor: pointer;
   color: #f4ecdc;
   background: rgba(244, 236, 220, 0.1);
 }
 .requiredNote button:hover { background: rgba(244, 236, 220, 0.2); }
 .requiredNote button:focus-visible { outline: 2px solid #e2c988; outline-offset: 2px; }
-@keyframes requiredIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes requiredIn { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
 @media (max-width: 820px) {
-  .requiredNote { bottom: max(84px, env(safe-area-inset-bottom)); font-size: 13.5px; }
+  .requiredNote { bottom: max(5.25rem, env(safe-area-inset-bottom)); font-size: 0.8438rem; }
 }
 @media (prefers-reduced-motion: reduce) { .requiredNote { animation: none; } }

@@ -12,7 +12,7 @@
   overflow: visible;
   padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
   padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
-  scroll-margin-top: 80px;
+  scroll-margin-top: 5rem;
 }
 
 /* Ambient Liquid Dot Canvas Layer (interactive cursor ripple) */
@@ -41,7 +41,7 @@
 /* Anchor alias for smooth header/footer link navigation */
 .anchorOffset {
   position: absolute;
-  top: -80px;
+  top: -5rem;
   left: 0;
   width: 1px;
   height: 1px;
@@ -52,7 +52,7 @@
 /* Main Container — Expanded Editorial Canvas with Balanced Outer Margins */
 .container {
   width: 100%;
-  max-width: 1480px;
+  max-width: 92.5rem;
   margin: 0 auto;
   padding-left: clamp(1.5rem, 3.5vw, 3.5rem);
   padding-right: clamp(1.5rem, 3.5vw, 3.5rem);
@@ -66,7 +66,7 @@
    ───────────────────────────────────────────────────────────── */
 .twoColumnGrid {
   display: grid;
-  grid-template-columns: minmax(360px, 400px) 1fr;
+  grid-template-columns: minmax(22.5rem, 25rem) 1fr;
   gap: clamp(2.5rem, 4.5vw, 5rem);
   align-items: start;
   margin-bottom: clamp(2rem, 3vw, 2.75rem);
@@ -134,8 +134,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 3.2 / 3.9;
-  height: clamp(480px, 42vw, 560px);
-  border-radius: 4px;
+  height: clamp(30rem, 42vw, 35rem);
+  border-radius: 0.25rem;
   overflow: hidden;
   background-color: #121816;
   border: 1px solid rgba(9, 69, 62, 0.12);
@@ -166,7 +166,7 @@
 /* Delicate Viewfinder Corners HUD */
 .viewfinderHud {
   position: absolute;
-  inset: 16px;
+  inset: 1rem;
   pointer-events: none;
   z-index: 4;
 }
@@ -181,7 +181,7 @@
   opacity: 0;
   mix-blend-mode: soft-light;
   background: radial-gradient(
-    circle 260px at var(--glare-x, 50%) var(--glare-y, 40%),
+    circle 16.25rem at var(--glare-x, 50%) var(--glare-y, 40%),
     rgba(255, 248, 230, 0.75) 0%,
     rgba(245, 235, 210, 0.3) 45%,
     transparent 75%
@@ -193,8 +193,8 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 90px;
-  left: -120px;
+  width: 5.625rem;
+  left: -7.5rem;
   background: linear-gradient(
     90deg,
     transparent 0%,
@@ -211,8 +211,8 @@
 
 .vfCorner {
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   border-color: rgba(255, 255, 255, 0.85);
   border-style: solid;
   border-width: 0;
@@ -291,7 +291,7 @@
 
 .statDivider {
   width: 1px;
-  height: 36px;
+  height: 2.25rem;
   background-color: rgba(9, 69, 62, 0.14);
 }
 
@@ -458,8 +458,8 @@
 }
 
 .navCircleBtn {
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(9, 69, 62, 0.16);
@@ -473,8 +473,8 @@
 }
 
 .navCircleBtn svg {
-  width: 15px;
-  height: 15px;
+  width: 0.9375rem;
+  height: 0.9375rem;
 }
 
 .navCircleBtn:hover:not(:disabled) {
@@ -515,10 +515,10 @@
 /* Individual Evidence Card */
 .magazineCard {
   flex: 0 0 calc((100% - 2.5rem) / 3);
-  min-width: 260px;
-  max-width: 340px;
+  min-width: 16.25rem;
+  max-width: 21.25rem;
   background: #FAF7F2;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   padding: 1.35rem 1.25rem;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(9, 69, 62, 0.12);
@@ -531,7 +531,7 @@
 }
 
 .magazineCard:hover {
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem);
   border-color: rgba(9, 69, 62, 0.28);
   box-shadow: 0 12px 28px rgba(9, 69, 62, 0.08);
 }
@@ -552,7 +552,7 @@
   color: #0F4339;
   background: #E3ECE7;
   padding: 0.32rem 0.68rem;
-  border-radius: 9999px;
+  border-radius: 624.9375rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -570,7 +570,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1.30;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   overflow: hidden;
   background: #EFEAE0;
   display: flex;
@@ -584,7 +584,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -593,7 +593,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -649,8 +649,8 @@
 }
 
 .cardArrowBtn {
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   background: #E2E8E4;
   color: #1A3B32;
@@ -669,8 +669,8 @@
 }
 
 .cardArrowBtn svg {
-  width: 15px;
-  height: 15px;
+  width: 0.9375rem;
+  height: 0.9375rem;
 }
 
 .magazineCard:hover .cardArrowBtn {
@@ -714,7 +714,7 @@
 }
 
 .exploreEvidenceLink:hover .linkArrow {
-  transform: translateX(3px);
+  transform: translateX(0.1875rem);
 }
 
 /* Fine Editorial Hairline Divider */
@@ -747,7 +747,7 @@
 .quotePanel {
   background: transparent;
   border: none;
-  border-left: 3.5px solid #09453E;
+  border-left: 0.2188rem solid #09453E;
   border-radius: 0;
   padding: 0.5rem 0 0.5rem 1.75rem;
   box-shadow: none;
@@ -785,7 +785,7 @@
 .commissionPillBtn {
   background: #09453E;
   color: #FAF8F2;
-  border-radius: 9999px;
+  border-radius: 624.9375rem;
   padding: 0.55rem 0.55rem 0.55rem 1.9rem;
   font-family: var(--font-inter), sans-serif;
   font-size: 0.78rem;
@@ -821,7 +821,7 @@
 }
 
 .commissionPillBtn:hover .btnArrow {
-  transform: translateX(3px) rotate(-8deg);
+  transform: translateX(0.1875rem) rotate(-8deg);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -845,8 +845,8 @@
 .modalContainer {
   background: #FAF7F0;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 4px;
-  max-width: 780px;
+  border-radius: 0.25rem;
+  max-width: 48.75rem;
   width: 100%;
   max-height: calc(100dvh - 2rem);
   max-height: calc(100svh - 2rem);
@@ -884,7 +884,7 @@
   color: #09453E;
   background: rgba(9, 69, 62, 0.08);
   padding: 0.25rem 0.6rem;
-  border-radius: 4px;
+  border-radius: 0.25rem;
 }
 
 .modalYear {
@@ -919,16 +919,16 @@
   overscroll-behavior: contain;
   touch-action: pan-y;
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 17.5rem 1fr;
   gap: 1.75rem;
   padding: 1.75rem;
 }
 
 .modalMediaCol {
-  border-radius: 4px;
+  border-radius: 0.25rem;
   overflow: hidden;
   background: #EBE5D8;
-  height: 360px;
+  height: 22.5rem;
 }
 
 .modalImg {
@@ -1030,14 +1030,14 @@
   }
 
   .portraitWrap {
-    max-width: 480px;
+    max-width: 30rem;
     margin: 0 auto;
     width: 100%;
-    height: 480px;
+    height: 30rem;
   }
 
   .magazineCard {
-    min-width: 260px;
+    min-width: 16.25rem;
     flex: 0 0 calc((100% - 1.25rem) / 2);
   }
 
@@ -1046,7 +1046,7 @@
   }
 
   .modalMediaCol {
-    height: 240px;
+    height: 15rem;
   }
 }
 
@@ -1057,7 +1057,7 @@
 
   .modalContainer {
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1rem);
-    border-radius: 4px;
+    border-radius: 0.25rem;
   }
 
   .modalHeader {
@@ -1070,7 +1070,7 @@
   }
 
   .modalMediaCol {
-    height: clamp(180px, 26vh, 230px);
+    height: clamp(11.25rem, 26vh, 14.375rem);
   }
 
   .modalTitle {
@@ -1083,7 +1083,7 @@
 
   .portraitWrap {
     max-width: 100%;
-    height: 420px;
+    height: 26.25rem;
   }
 
   .statsPanel {
@@ -1101,11 +1101,11 @@
   }
 
   .statDivider {
-    height: 28px;
+    height: 1.75rem;
   }
 
   .magazineCard {
-    min-width: 240px;
+    min-width: 15rem;
     flex: 0 0 82%;
   }
 
@@ -1186,7 +1186,7 @@
   display: block;
   margin-top: 0.7rem;
   font-family: var(--font-inter), sans-serif;
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #8a7d76;
@@ -1201,8 +1201,8 @@
     width: auto;
     max-width: 100%;
     align-self: flex-start;
-    height: clamp(300px, calc(100vh - 21rem), 533px);
-    height: clamp(300px, calc(100svh - 21rem), 533px);
+    height: clamp(18.75rem, calc(100vh - 21rem), 33.3125rem);
+    height: clamp(18.75rem, calc(100svh - 21rem), 33.3125rem);
   }
 
   .portraitImg {
