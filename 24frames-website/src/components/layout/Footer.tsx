@@ -273,15 +273,6 @@ export default function Footer({ hideCommissionCta = false }: FooterProps) {
         </div>
 
         {/* ── 3. BOTTOM SUB-FOOTER LINE & CREST DIVIDER ── */}
-        <div className={styles.bottomCrestDivider} aria-hidden="true">
-          <span className={styles.bottomCrestLine} />
-          <div className={styles.bottomCrestCenter}>
-            <span className={styles.bottomStar}>✦</span>
-            <span className={styles.bottomCrestText}>PEOPLE · FILMS · LEGACIES</span>
-          </div>
-          <span className={styles.bottomCrestLine} />
-        </div>
-
         <div className={styles.bottomBar}>
           <p className={styles.copyright}>
             © {currentYear} 24 Frames Photography &amp; Cinema.

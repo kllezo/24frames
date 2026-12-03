@@ -205,8 +205,14 @@ export default function FounderRecognitionSection({
     track.addEventListener("focusout", resume);
     track.addEventListener("touchstart", onTouch, { passive: true });
 
-    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.2 });
-    io.observe(track);
+    // The loop only runs while the row is on screen — off screen it sleeps entirely.
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    }, { threshold: 0.2 });
 
     const step = (now: number) => {
       const dt = Math.min(0.25, (now - last) / 1000); // steady speed even when frames arrive slowly
@@ -226,9 +232,9 @@ export default function FounderRecognitionSection({
           applied = track.scrollLeft;
         }
       }
-      raf = requestAnimationFrame(step);
+      raf = visible ? requestAnimationFrame(step) : 0;
     };
-    raf = requestAnimationFrame(step);
+    io.observe(track);
 
     return () => {
       cancelAnimationFrame(raf);
