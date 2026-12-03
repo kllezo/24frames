@@ -55,7 +55,15 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  will-change: clip-path, transform;
+}
+/* Darken the photograph with a plain overlay instead of a CSS filter, which
+   forced the browser to repaint the whole image while it animated. */
+.photoCanvasWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 14, 12, 0.24);
+  pointer-events: none;
 }
 
 .canvasImg {
@@ -64,7 +72,6 @@
   object-fit: cover;
   object-position: center 8%;
   display: block;
-  filter: brightness(0.78) contrast(1.05) saturate(0.98);
   transform: scale(1.01);
 }
 

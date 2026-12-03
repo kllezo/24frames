@@ -98,7 +98,7 @@ export default function LiquidDotCanvas({
       const rect = parent.getBoundingClientRect();
       width = Math.round(rect.width);
       height = Math.round(rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25); // a full-section canvas at 2x was a ~28MB texture upload on first scroll-in; faint dots look the same at 1.25x
 
       canvas.width = width * dpr;
       canvas.height = height * dpr;

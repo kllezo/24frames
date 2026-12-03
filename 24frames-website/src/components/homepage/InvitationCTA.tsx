@@ -23,7 +23,7 @@ export default function InvitationCTA() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 76%",
-          once: true,
+          toggleActions: "play none none none", // plays once and stays; "once" would kill itself mid-refresh and crash a scrolled reload
         },
       });
 
@@ -31,8 +31,9 @@ export default function InvitationCTA() {
       if (photoFrameRef.current) {
         tl.fromTo(
           photoFrameRef.current,
-          { clipPath: "polygon(0 14%, 100% 0%, 100% 86%, 0 100%)", scale: 1.06, opacity: 0.8 },
-          { clipPath: "polygon(0 0%, 100% 0%, 100% 100%, 0 100%)", scale: 1.0, opacity: 1, duration: 1.35, ease: "power3.out" },
+          // Transform and opacity only — animating clip-path repainted the whole photo every frame.
+          { scale: 1.08, opacity: 0 },
+          { scale: 1.0, opacity: 1, duration: 1.4, ease: "power3.out", clearProps: "transform" },
           0
         );
       }

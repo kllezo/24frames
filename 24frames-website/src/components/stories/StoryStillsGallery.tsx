@@ -42,7 +42,7 @@ export default function StoryStillsGallery({ frames, storyTitle, editorial }: Pr
             scrollTrigger: {
               trigger: fig,
               start: "top 90%",
-              once: true,
+              toggleActions: "play none none none", // plays once and stays; "once" would kill itself mid-refresh and crash a scrolled reload
             },
           }
         );

@@ -294,7 +294,7 @@ export default function FounderRecognitionSection({
           scrollTrigger: {
             trigger: portraitWrapRef.current,
             start: isDedicatedRoute ? "top 95%" : "top 80%",
-            once: true,
+            toggleActions: "play none none none", // plays once and stays; "once" would kill itself mid-refresh and crash a scrolled reload
           },
         });
 
@@ -367,7 +367,7 @@ export default function FounderRecognitionSection({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: isDedicatedRoute ? "top 95%" : "top 72%",
-          once: true,
+          toggleActions: "play none none none", // plays once and stays; "once" would kill itself mid-refresh and crash a scrolled reload
         },
       });
 
@@ -486,17 +486,17 @@ export default function FounderRecognitionSection({
               <picture>
                 <source
                   type="image/avif"
-                  srcSet="/images/founder-portrait-mobile.avif 720w, /images/founder-portrait.avif 1200w"
+                  srcSet="/images/founder-portrait-v2-mobile.avif 720w, /images/founder-portrait-v2.avif 1200w"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
                 <source
                   type="image/webp"
-                  srcSet="/images/founder-portrait-mobile.webp 720w, /images/founder-portrait.webp 1200w"
+                  srcSet="/images/founder-portrait-v2-mobile.webp 720w, /images/founder-portrait-v2.webp 1200w"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
                 <img
                   ref={portraitImgRef}
-                  src="/images/founder-portrait.jpg"
+                  src="/images/founder-portrait-v2.jpg"
                   alt="Phani Gogireddy — Managing Director of 24 Frames Wedding Films"
                   className={styles.portraitImg}
                   loading="lazy"
