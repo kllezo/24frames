@@ -900,8 +900,8 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     chapterKicker: "RED SILK · IVORY AT DUSK · BLUE AFTER DARK",
     coverImage: "/images/stories/vidya-sagar-and-harshitha/cover.jpg",
     coverWebp: "/images/stories/vidya-sagar-and-harshitha/cover.webp",
-    coverPosition: "50% 45%",
-    coverCaption: "Vidya Sagar and Harshitha walking hand in hand under palms at dusk",
+    coverPosition: "50% 50%",
+    coverCaption: "Vidya Sagar and Harshitha before a carved golden doorway at night",
     narrativeOverview:
       "A wedding in red and gold silk, followed by a post-wedding session in ivory — a walk under palms at dusk and portraits beside a pool lit blue after dark.",
     curatorialStatement: [
