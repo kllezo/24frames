@@ -2109,3 +2109,23 @@
     letter-spacing: 0.1em;
   }
 }
+
+/* Cards in each step fade up one after another as the step appears. */
+.categoryGrid > *,
+.directionGrid > *,
+.servicesGrid > *,
+.celebrationGrid > * {
+  animation: cardFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.categoryGrid > :nth-child(2), .directionGrid > :nth-child(2), .servicesGrid > :nth-child(2), .celebrationGrid > :nth-child(2) { animation-delay: 0.08s; }
+.categoryGrid > :nth-child(3), .directionGrid > :nth-child(3), .servicesGrid > :nth-child(3), .celebrationGrid > :nth-child(3) { animation-delay: 0.16s; }
+.categoryGrid > :nth-child(4), .directionGrid > :nth-child(4), .servicesGrid > :nth-child(4), .celebrationGrid > :nth-child(4) { animation-delay: 0.24s; }
+.categoryGrid > :nth-child(5), .directionGrid > :nth-child(5), .servicesGrid > :nth-child(5), .celebrationGrid > :nth-child(5) { animation-delay: 0.32s; }
+.categoryGrid > :nth-child(n + 6), .directionGrid > :nth-child(n + 6), .servicesGrid > :nth-child(n + 6), .celebrationGrid > :nth-child(n + 6) { animation-delay: 0.4s; }
+@keyframes cardFadeUp {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .categoryGrid > *, .directionGrid > *, .servicesGrid > *, .celebrationGrid > * { animation: none; }
+}

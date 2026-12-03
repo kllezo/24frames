@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "The Vows", href: "/#vows" },
   { label: "The Collection", href: "/#collection" },
   { label: "Stories", href: "/stories" },
+  { label: "Our Story", href: "/our-story" },
   { label: "The Artist", href: "/#artist" },
 ];
 
@@ -256,7 +257,7 @@ export default function Navigation() {
           <ul className={styles.links}>
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className={styles.link}>
+                <a href={link.href} className={`${styles.link} ${pathname === link.href ? styles.linkActive : ""}`} aria-current={pathname === link.href ? "page" : undefined}>
                   {link.label}
                 </a>
               </li>

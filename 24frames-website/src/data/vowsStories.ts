@@ -49,8 +49,8 @@ export const VOWS_STORIES: VowsStory[] = [
     category: "Wedding & Post-Wedding",
     description: "Red silk for the wedding, ivory at dusk under the palms, and a pool lit blue after dark.",
     image: "/images/stories/vidya-sagar-and-harshitha/cover",
-    alt: "Vidya Sagar and Harshitha walking hand in hand under palms at dusk",
-    position: "50% 68%",
+    alt: "Vidya Sagar and Harshitha before a carved golden doorway at night",
+    position: "50% 55%",
   },
   {
     slug: "hrithika-abhishek",

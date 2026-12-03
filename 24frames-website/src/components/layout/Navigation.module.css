@@ -420,3 +420,8 @@
 }
 .mobileClose span:last-child { transform: rotate(-45deg); }
 .mobileClose:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* The page you are on, marked with a fine champagne underline. */
+.linkActive::after { transform: scaleX(1) !important; opacity: 1 !important; }
+.linkActive { color: #09453e; }
+.themeDark .linkActive { color: #fff; }

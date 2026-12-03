@@ -10,7 +10,8 @@ import { VOWS_STORIES } from "@/data/vowsStories";
    column on phones. Every cover is a portrait at 4:5 with its own crop
    position, so faces and composition survive at every width. */
 
-export default function VowsStories() {
+/** Renders stories [from, to) so a film can sit between rows. */
+export default function VowsStories({ from = 0, to = VOWS_STORIES.length }: { from?: number; to?: number }) {
   const list = useRef<HTMLOListElement>(null);
 
   /* Reveal each card once as it enters the screen — opacity and transform
@@ -46,7 +47,7 @@ export default function VowsStories() {
   return (
     <div className={s.wrap}>
       <ol className={s.grid} ref={list}>
-        {VOWS_STORIES.map((story, i) => (
+        {VOWS_STORIES.slice(from, to).map((story, j) => { const i = from + j; return (
           <li key={story.slug} className={s.card} data-reveal>
             <Link href={`/stories/${story.slug}`} className={s.link}>
               <figure className={s.media}>
@@ -89,7 +90,7 @@ export default function VowsStories() {
               </div>
             </Link>
           </li>
-        ))}
+        );})}
       </ol>
     </div>
   );

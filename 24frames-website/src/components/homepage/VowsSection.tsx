@@ -50,10 +50,10 @@ export default function VowsSection() {
           </nav>
         </div>
 
-        <VowsFilm film={FILM_HARISH} />
-
         <div id="stories-showcase" className={s.anchor} aria-hidden="true" />
-        <VowsStories />
+        <VowsStories from={0} to={2} />
+        <VowsFilm film={FILM_HARISH} />
+        <VowsStories from={2} />
       </div>
 
       <VowsFilm film={FILM_VINITHA} />
