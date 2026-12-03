@@ -245,18 +245,28 @@ export default function OurStory() {
         </div>
       </section>
 
-      {/* 7 — The legacy */}
+      {/* 7 — The legacy: three prints fanned on a forest-green table, the invitation beside them. */}
       <section className={s.legacy} data-header-theme="dark" aria-labelledby="os-legacy">
-        <div className={s.legacyMedia} data-depth="0.25">
-          <img src="/images/portfolio/hrithika-abhishek/cover.jpg" alt="" loading="lazy" />
+        <div className={s.prints} data-reveal aria-hidden="true">
+          {[
+            ["/images/stories/jaswanth-and-sai-swetha/cover", "50% 60%"],
+            ["/images/stories/bellam-srikonda/IMG_6339", "50% 22%"],
+            ["/images/stories/vidya-sagar-and-harshitha/cover", "50% 55%"],
+          ].map(([src, pos], i) => (
+            <span key={src} className={s.print} style={{ ["--i" as string]: i - 1 } as React.CSSProperties}>
+              <img src={`${src}.webp`} alt="" loading="lazy" decoding="async" style={{ objectPosition: pos }} />
+            </span>
+          ))}
         </div>
-        <div className={s.heroShade} aria-hidden="true" />
-        <div className={s.legacyInner}>
+        <div className={s.legacyText}>
           <p className={s.kickerLight} data-reveal>Chapter VI · The legacy continues</p>
           <h2 id="os-legacy" className={s.legacyTitle} data-reveal>The next chapter <em>is yours.</em></h2>
+          <p className={s.legacyLead} data-reveal>
+            Every story in our archive began with a single conversation. Tell us about your celebration — we&apos;ll take it from there.
+          </p>
           <div className={s.ctaRow} data-reveal>
-            <Link href="/stories" className={s.ctaGhost}>Explore the wedding stories</Link>
             <Link href="/inquire" className={s.cta}>Begin your commission <span aria-hidden="true">→</span></Link>
+            <Link href="/stories" className={s.ctaGhost}>Explore the wedding stories</Link>
           </div>
         </div>
       </section>
