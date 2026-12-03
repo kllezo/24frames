@@ -48,7 +48,7 @@ export const VOWS_STORIES: VowsStory[] = [
     names: "Vidya Sagar & Harshitha",
     category: "Wedding & Post-Wedding",
     description: "Red silk for the wedding, ivory at dusk under the palms, and a pool lit blue after dark.",
-    image: "/images/stories/vidya-sagar-and-harshitha/cover",
+    image: "/images/stories/vidya-sagar-and-harshitha/cover-v2",
     alt: "Vidya Sagar and Harshitha before a carved golden doorway at night",
     position: "50% 55%",
   },

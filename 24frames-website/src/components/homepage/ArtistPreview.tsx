@@ -104,17 +104,17 @@ export default function ArtistPreview() {
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet="/images/founder-portrait-mobile.avif 720w, /images/founder-portrait.avif 1200w"
+                    srcSet="/images/founder-portrait-v2-mobile.avif 720w, /images/founder-portrait-v2.avif 1200w"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <source
                     type="image/webp"
-                    srcSet="/images/founder-portrait-mobile.webp 720w, /images/founder-portrait.webp 1200w"
+                    srcSet="/images/founder-portrait-v2-mobile.webp 720w, /images/founder-portrait-v2.webp 1200w"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <img
                     ref={portraitImgRef}
-                    src="/images/founder-portrait.jpg"
+                    src="/images/founder-portrait-v2.jpg"
                     alt="Phani Gogireddy — Founder & Creative Director of 24 Frames Photography"
                     className={styles.portrait}
                     loading="lazy"

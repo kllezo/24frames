@@ -142,9 +142,9 @@ export default function OurStory() {
         <figure className={s.beginFigure} data-reveal data-mask>
           <div className={s.beginImg} data-depth="0.12">
             <picture>
-              <source type="image/avif" srcSet="/images/founder-portrait-mobile.avif 720w, /images/founder-portrait.avif 1200w" sizes="(max-width: 767px) 100vw, 40vw" />
-              <source type="image/webp" srcSet="/images/founder-portrait-mobile.webp 720w, /images/founder-portrait.webp 1200w" sizes="(max-width: 767px) 100vw, 40vw" />
-              <img src="/images/founder-portrait.jpg" alt="Phani Gogireddy, founder of 24 Frames" loading="lazy" />
+              <source type="image/avif" srcSet="/images/founder-portrait-v2-mobile.avif 720w, /images/founder-portrait-v2.avif 1200w" sizes="(max-width: 767px) 100vw, 40vw" />
+              <source type="image/webp" srcSet="/images/founder-portrait-v2-mobile.webp 720w, /images/founder-portrait-v2.webp 1200w" sizes="(max-width: 767px) 100vw, 40vw" />
+              <img src="/images/founder-portrait-v2.jpg" alt="Phani Gogireddy, founder of 24 Frames" loading="lazy" />
             </picture>
           </div>
           <figcaption>Phani Gogireddy</figcaption>
@@ -251,7 +251,7 @@ export default function OurStory() {
           {[
             ["/images/stories/jaswanth-and-sai-swetha/cover", "50% 60%"],
             ["/images/stories/bellam-srikonda/IMG_6339", "50% 22%"],
-            ["/images/stories/vidya-sagar-and-harshitha/cover", "50% 55%"],
+            ["/images/stories/vidya-sagar-and-harshitha/cover-v2", "50% 55%"],
           ].map(([src, pos], i) => (
             <span key={src} className={s.print} style={{ ["--i" as string]: i - 1 } as React.CSSProperties}>
               <img src={`${src}.webp`} alt="" loading="lazy" decoding="async" style={{ objectPosition: pos }} />

@@ -228,7 +228,7 @@ export default function TheCollection({ isDedicatedRoute = false }: TheCollectio
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 85%",
-              once: true,
+              toggleActions: "play none none none", // plays once and stays; "once" would kill itself mid-refresh and crash a scrolled reload
             },
           }
         );
@@ -239,7 +239,7 @@ export default function TheCollection({ isDedicatedRoute = false }: TheCollectio
           scrollTrigger: {
             trigger: showcaseRef.current,
             start: "top 85%",
-            once: true,
+            toggleActions: "play none none none", // plays once and stays; "once" would kill itself mid-refresh and crash a scrolled reload
           },
         });
 

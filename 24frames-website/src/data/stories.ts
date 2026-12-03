@@ -252,10 +252,10 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     venue: "Heritage Palace Grounds & Sacred Pavilion",
     year: "2025",
     chapterKicker: "THE SACRED & THE CELEBRATORY",
-    coverImage: "/images/stories/sirish-and-harshitha/IMG_6353.jpg",
-    coverWebp: "/images/stories/sirish-and-harshitha/IMG_6353.webp",
-    coverPosition: "center 22%",
-    coverCaption: "Sacred wedding portrait before Lord Venkateswara: దైవ సంకల్పంతో కలిసిన బంధం",
+    coverImage: "/images/stories/sirish-and-harshitha/IMG_6347.jpg",
+    coverWebp: "/images/stories/sirish-and-harshitha/IMG_6347.webp",
+    coverPosition: "center 40%",
+    coverCaption: "Sireesh and Harshitha walking beneath golden trees",
     narrativeOverview:
       "Anchored in the timeless sanctity of ancient Telugu Vedic customs and crowned by jubilant royal festivities, Sireesh and Harshitha's wedding moved from reverent temple devotion to an exhilarating confetti-lit celebration.",
     curatorialStatement: [
@@ -416,9 +416,9 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     venue: "Hyderabad Celebration Estate",
     year: "2025",
     chapterKicker: "RITUALS, REVELRY & RUNWAY",
-    coverImage: "/images/stories/hrithika-abhishek/IMG_6333.jpg",
-    coverWebp: "/images/stories/hrithika-abhishek/IMG_6333.webp",
-    coverPosition: "center 18%",
+    coverImage: "/images/stories/hrithika-abhishek/IMG_6333_cropped.jpg",
+    coverWebp: "/images/stories/hrithika-abhishek/IMG_6333_cropped.webp",
+    coverPosition: "center 25%",
     coverCaption: "Editorial harmony: Hrithika & Abhishek in bespoke lavender evening couture",
     narrativeOverview:
       "A luminous multi-chapter wedding capturing the contrast between ancient ceremonial grace and modern festival exuberance—from the sacred purifying droplets of Mangalasnanam to an electrified celestial Sangeet.",
@@ -898,8 +898,8 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     venue: "",
     year: "",
     chapterKicker: "RED SILK · IVORY AT DUSK · BLUE AFTER DARK",
-    coverImage: "/images/stories/vidya-sagar-and-harshitha/cover.jpg",
-    coverWebp: "/images/stories/vidya-sagar-and-harshitha/cover.webp",
+    coverImage: "/images/stories/vidya-sagar-and-harshitha/cover-v2.jpg",
+    coverWebp: "/images/stories/vidya-sagar-and-harshitha/cover-v2.webp",
     coverPosition: "50% 50%",
     coverCaption: "Vidya Sagar and Harshitha before a carved golden doorway at night",
     narrativeOverview:

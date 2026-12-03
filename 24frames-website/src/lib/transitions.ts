@@ -78,7 +78,7 @@ const STATIC_ROUTE_MAP: Record<string, RouteVisualMeta> = {
     },
   },
   "/#artist": {
-    image: "/images/founder-portrait.jpg",
+    image: "/images/founder-portrait-v2.jpg",
     title: "THE ARTIST & VISIONARY",
     subtitle: "Phani Gogireddy · Managing Director",
     focalPoint: "center 20%",

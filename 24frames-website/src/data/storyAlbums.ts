@@ -102,7 +102,7 @@ export const STORY_ALBUMS: Record<string, StoryAlbum> = {
       { src: "/images/stories/vidya-sagar-and-harshitha/album/album-03.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-03.webp", w: 1067, h: 1600 },
       { src: "/images/stories/vidya-sagar-and-harshitha/album/album-04.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-04.webp", w: 1067, h: 1600 },
       { src: "/images/stories/vidya-sagar-and-harshitha/album/album-05.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-05.webp", w: 1067, h: 1600 },
-      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-06.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-06.webp", w: 1067, h: 1600 },
+      { src: "/images/stories/vidya-sagar-and-harshitha/album/album-06-v2.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-06-v2.webp", w: 1067, h: 1600 },
       { src: "/images/stories/vidya-sagar-and-harshitha/album/album-07.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-07.webp", w: 1067, h: 1600 },
       { src: "/images/stories/vidya-sagar-and-harshitha/album/album-08.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-08.webp", w: 1067, h: 1600 },
       { src: "/images/stories/vidya-sagar-and-harshitha/album/album-09.jpg", webp: "/images/stories/vidya-sagar-and-harshitha/album/album-09.webp", w: 1067, h: 1600 },
