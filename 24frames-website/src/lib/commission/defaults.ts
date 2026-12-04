@@ -71,7 +71,7 @@ export const TIER_RENAMES: Record<string, string> = {
   "archival-180": "classic-60",
 };
 
-export const PRICING_REVISION = 5;
+export const PRICING_REVISION = 6;
 const REMOVED_PHOTOS = ["IMG_6275", "IMG_6277"];
 const REPLACEMENT_PHOTO = "/images/stories/karthik-and-gayathri/IMG_6326.jpg";
 const SERVICE_PRICES_2026: Record<string, number> = {
@@ -368,11 +368,9 @@ export const DEFAULT_STUDIO_CONFIG: StudioConfig = {
     { id: "haldi", label: "Haldi", typicalHours: 3, ritual: true },
     { id: "mehendi", label: "Mehendi", typicalHours: 4, ritual: false },
     { id: "sangeet", label: "Sangeet", typicalHours: 5, ritual: false },
-    { id: "cocktail", label: "Cocktail", typicalHours: 4, ritual: false },
     { id: "wedding", label: "Wedding", typicalHours: 8, ritual: true },
     { id: "reception", label: "Reception", typicalHours: 5, ritual: false },
-    { id: "pre-wedding", label: "Pre-wedding celebration", typicalHours: 6, ritual: false },
-    { id: "post-wedding", label: "Post-wedding celebration", typicalHours: 4, ritual: true },
+    { id: "pre-wedding", label: "Pre-wedding shoot", typicalHours: 6, ritual: false },
   ],
 
   postProduction: {
@@ -478,6 +476,15 @@ const SERVICE_NAMES: Record<string, { from: string[]; to: string }> = {
   "web-live-stream": { from: ["Web Live Stream"], to: "Web Live" },
 };
 
+/** Occasions no longer offered in the quote builder (removed once by revision 6). */
+const RETIRED_EVENT_TYPES = ["cocktail", "post-wedding"];
+
+/** Names for retired occasions, so quotations saved before they were removed still read well. */
+export const RETIRED_EVENT_LABELS: Record<string, string> = {
+  cocktail: "Cocktail",
+  "post-wedding": "Post-wedding celebration",
+};
+
 /** Roles the studio has retired from consultations; switched off once, an admin may switch them back on. */
 const RETIRED_SERVICES = ["creative-cinematography"];
 
@@ -533,6 +540,16 @@ export function reviseConfig(config: StudioConfig): StudioConfig {
       defaultDeliveryTierId: null,
       services: out.services.map((s) => (REMOVED_PHOTOS.some((r) => s.image?.includes(r)) ? { ...s, image: REPLACEMENT_PHOTO } : s)),
       proposal: REMOVED_PHOTOS.some((r) => out.proposal?.celebrationImage?.includes(r)) ? { ...out.proposal, celebrationImage: REPLACEMENT_PHOTO } : out.proposal,
+    };
+  }
+  // Revision 6 (Dec 2026): Cocktail and Post-wedding celebration leave the occasion list,
+  // and the pre-wedding occasion is a shoot — renamed only if it still has the default name.
+  if (rev < 6) {
+    out = {
+      ...out,
+      eventPresets: out.eventPresets
+        .filter((p) => !RETIRED_EVENT_TYPES.includes(p.id))
+        .map((p) => (p.id === "pre-wedding" && p.label === "Pre-wedding celebration" ? { ...p, label: "Pre-wedding shoot" } : p)),
     };
   }
   return rev < PRICING_REVISION ? { ...out, pricingRevision: PRICING_REVISION } : out;

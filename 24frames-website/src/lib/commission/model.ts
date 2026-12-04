@@ -1,6 +1,6 @@
 /* Draft factories and pure helpers for working with a commission. */
 
-import { TIER_RENAMES } from "./defaults";
+import { TIER_RENAMES, RETIRED_EVENT_LABELS } from "./defaults";
 import { CUSTOM_EVENT_TYPE } from "./defaults";
 import type {
   CelebrationEvent,
@@ -74,7 +74,7 @@ export function createEvent(type: string, config: StudioConfig, overrides: Parti
 
 export function eventTypeLabel(event: CelebrationEvent, config: StudioConfig): string {
   if (event.type === CUSTOM_EVENT_TYPE) return event.customType || "Custom event";
-  return config.eventPresets.find((p) => p.id === event.type)?.label ?? "Event";
+  return config.eventPresets.find((p) => p.id === event.type)?.label ?? RETIRED_EVENT_LABELS[event.type] ?? "Event";
 }
 
 export function eventDisplayName(event: CelebrationEvent, config: StudioConfig): string {
