@@ -1,0 +1,131 @@
+/* Deliverables editor on a desk quotation */
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  background: #fffaf2;
+  border: 1px solid rgba(12, 48, 40, 0.12);
+  border-radius: 1.125rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 500;
+  color: var(--forest-ink, #0c3028);
+}
+
+.sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.8125rem;
+  color: rgba(20, 30, 28, 0.62);
+}
+
+.list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(20, 30, 28, 0.82);
+}
+
+.list b {
+  color: var(--forest-ink, #0c3028);
+}
+
+.rows {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(10.625rem, 0.42fr) 1fr auto;
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.rowTitle,
+.rowDetail {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--forest-ink, #0c3028);
+  background: #fff;
+  border: 1px solid rgba(12, 48, 40, 0.18);
+  border-radius: 0.625rem;
+}
+
+.rowTitle {
+  font-weight: 600;
+}
+
+.rowDetail {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.rowTitle:focus,
+.rowDetail:focus {
+  outline: 2px solid rgba(22, 75, 64, 0.35);
+  outline-offset: 1px;
+}
+
+.rowRemove {
+  height: 2.375rem;
+  padding: 0 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a2e22;
+  background: transparent;
+  border: 1px solid rgba(122, 46, 34, 0.28);
+  border-radius: 62.4375rem;
+  cursor: pointer;
+}
+
+.rowRemove:hover {
+  color: #fff;
+  background: #7a2e22;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: rgba(20, 30, 28, 0.55);
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .rowRemove {
+    justify-self: start;
+  }
+}

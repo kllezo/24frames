@@ -1,0 +1,175 @@
+/* ============================================================
+   24 FRAMES — AS SEEN IN (EDITORIAL MEDIA LOGO STRIP)
+   Warm Ivory Palette · Refined Continuous Horizontal Marquee
+   ============================================================ */
+
+.section {
+  position: relative;
+  width: 100%;
+  background-color: #FAF7F0;
+  padding-top: clamp(1rem, 2vw, 2.25rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
+  border-top: none;
+  border-bottom: 1px solid rgba(9, 69, 62, 0.08);
+  overflow: hidden;
+  z-index: 3;
+}
+
+.container {
+  max-width: 87.5rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3.5vw, 3rem);
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.kickerRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 37.5rem;
+}
+
+.ruleLine {
+  flex: 1;
+  height: 1px;
+  background: rgba(9, 69, 62, 0.15);
+}
+
+.title {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(0.75rem, 0.9vw, 0.875rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #09453E;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(0.75rem, 0.9vw, 0.85rem);
+  color: #6A7770;
+  margin: 0;
+  max-width: 33.75rem;
+  line-height: 1.5;
+}
+
+/* ── Seamless Marquee Track ── */
+.marqueeWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 2%,
+    black 98%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 2%,
+    black 98%,
+    transparent 100%
+  );
+}
+
+.marqueeTrack {
+  display: flex;
+  align-items: center;
+  gap: clamp(3rem, 5vw, 5.5rem);
+  width: max-content;
+  animation: scrollMarquee 42s linear infinite paused;
+  padding: 0.75rem 0;
+}
+
+.section[data-live] .marqueeTrack {
+  animation-play-state: running;
+}
+
+.section[data-live] .marqueeWrapper:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.logoItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: clamp(5rem, 9.6vw, 6.75rem);
+  padding: 0 clamp(1rem, 2vw, 2rem);
+  filter: grayscale(100%) opacity(0.78);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.logoItem:hover {
+  filter: grayscale(0%) opacity(1);
+  transform: scale(1.06);
+}
+
+.logoPicture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.logoImg {
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+}
+
+.logoImg.ultrawide {
+  height: clamp(2.25rem, 4.4vw, 3rem);
+}
+
+.logoImg.wide {
+  height: clamp(3.5rem, 6.4vw, 4.375rem);
+}
+
+.logoImg.compact {
+  height: clamp(4rem, 7.2vw, 4.75rem);
+}
+
+.logoImg.square {
+  height: clamp(4.5rem, 8vw, 5.25rem);
+}
+
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Accessibility: Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .marqueeWrapper {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

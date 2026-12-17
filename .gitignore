@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+*/node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Next.js build outputs
+.next/
+*/.next/
+out/
+*/out/
+build/
+*/build/
+
+# Debug and logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS & Environment
+.DS_Store
+*.DS_Store
+.env*
+*/.env*
+.vercel
+
+# TypeScript cache
+*.tsbuildinfo
+next-env.d.ts
+*/next-env.d.ts
+
+# Large screen recording media captures (>25MB)
+*.mov
+screen recodring
+screen recording*
+
+# Antigravity tooling
+.last-skill-routing.json
+
+# Personal photos and reference media — kept on disk, never in the repo
+# (the repo was slimmed on 2026-12-17 so Hostinger can clone it in time).
+/photos saved/
+/magzines/
+/24frames hero image/
+/hero-top100/
+/hero-finalists.jpg
+/24 FRAMES LOGO.jpg
+/camera shutter frames inspo.png
+/hero parallax.png
+/mandapp.png
+/phani gogireddy*.jpg
+/transistion*.png
+/trasistion*.png
+/Prem&Ravali*.pdf
+24frames-website/public/images/curated/

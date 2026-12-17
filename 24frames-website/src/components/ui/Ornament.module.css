@@ -1,0 +1,76 @@
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  width: min(var(--content-width, 73.75rem), calc(100% - 2 * var(--gutter, 1.5rem)));
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto;
+  pointer-events: none;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  max-width: 26.25rem;
+  background: linear-gradient(90deg, transparent, rgba(200, 168, 78, 0.65));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.line:last-child {
+  background: linear-gradient(90deg, rgba(200, 168, 78, 0.65), transparent);
+  transform-origin: left center;
+}
+
+.diamond {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid rgba(200, 168, 78, 0.9);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.label {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #09453e;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.9s 0.3s ease;
+}
+
+.shown .line {
+  transform: scaleX(1);
+}
+
+.shown .diamond {
+  transform: rotate(45deg) scale(1);
+}
+
+.shown .label {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .diamond,
+  .label {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ornament {
+    gap: 0.7rem;
+  }
+
+  .label {
+    font-size: 1.3rem;
+  }
+}

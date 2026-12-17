@@ -1,0 +1,189 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   24 FRAMES — CAMERA SHUTTER TRANSITION
+   Strictly ONE unified transition: Photorealistic Multi-Blade Camera Iris
+   Orchestrated natively via GSAP Timeline
+   Black Shutter Only — Zero Fake Image Zooms — Zero Visual Disconnects
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Global Fullscreen Overlay Container ─────────────────────────────── */
+.overlayRoot {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  display: none;
+  overflow: hidden;
+  background: transparent;
+  will-change: opacity;
+}
+
+.overlayRootActive {
+  display: block !important;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* ── Solid Pure Black Optical Shutter Backdrop ────────────────────────── */
+.shutterBackdrop {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  will-change: opacity;
+}
+
+
+
+/* ── Accessible Reduced Motion Fallback (WCAG AAA 120ms Quick Fade) ───── */
+.reducedMotionOverlay {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* ── Pure Neutral Optical Vignette ───────────────────────────────────── */
+.vignetteOverlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.78) 70%,
+    #000000 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* ── Viewfinder HUD Framing Brackets [   ] ───────────────────────────── */
+.hudCorners {
+  position: absolute;
+  inset: clamp(1.5rem, 5vw, 4rem);
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.cornerBracket {
+  position: absolute;
+  width: clamp(1.5rem, 3.5vw, 2.25rem);
+  height: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-color: rgba(250, 248, 242, 0.82);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+}
+
+.cornerTL {
+  top: 0;
+  left: 0;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.cornerTR {
+  top: 0;
+  right: 0;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.cornerBL {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.cornerBR {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* ── Precision Camera Autofocus Reticle (Travels to Destination) ─── */
+.focusReticleRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(20rem, 85vh, 53.125rem);
+  height: clamp(20rem, 85vh, 53.125rem);
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@media (max-width: 820px) {
+  .focusReticleRing {
+    width: 8.125rem;
+    height: 8.125rem;
+  }
+}
+
+.reticleSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* A light glow; the ring only moves by transform, so this rasterises once. */
+  filter: drop-shadow(0 0 8px rgba(200, 168, 78, 0.4));
+}
+
+.reticleAssembly {
+  transform-origin: 25rem 25rem;
+  will-change: transform;
+}
+
+.reticleOuterGroup {
+  transform-origin: 25rem 25rem;
+  will-change: transform;
+}
+
+.reticleInnerGroup {
+  transform-origin: 25rem 25rem;
+  will-change: transform;
+}
+
+/* ── Concentric Shutter Mechanism Guide Rings ────────────────────────── */
+.guideRingsSvg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(23.75rem, 60vw, 50rem);
+  height: clamp(23.75rem, 60vw, 50rem);
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* ── 8-Blade Mechanical Camera Aperture SVG Diaphragm ────────────────── */
+.shutterSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  /* Optimized: Removed expensive per-frame SVG composite drop-shadow filter */
+}
+
+.bladeActuator {
+  will-change: transform;
+}
