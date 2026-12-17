@@ -97,22 +97,20 @@ export default function OurStory() {
 
   return (
     <main ref={root} className={s.page}>
-      {/* 1 — Opening */}
+      {/* 1 — Opening: a half-height green title band, so the founder is in view straight away. */}
       <section className={s.hero} data-header-theme="dark" aria-labelledby="os-title">
-        <div className={s.heroMedia} data-depth="0.35">
-          <picture>
-            <source type="image/avif" srcSet="/images/portfolio/karthik-falaknama/cover-wf-mobile.avif 720w, /images/portfolio/karthik-falaknama/cover-wf.avif 1920w" sizes="100vw" />
-            <source type="image/webp" srcSet="/images/portfolio/karthik-falaknama/cover-wf-mobile.webp 720w, /images/portfolio/karthik-falaknama/cover-wf.webp 1920w" sizes="100vw" />
-            <img src="/images/portfolio/karthik-falaknama/cover-wf.jpg" alt="" fetchPriority="high" />
-          </picture>
-        </div>
-        <div className={s.heroShade} aria-hidden="true" />
         <div className={s.heroInner}>
-          <p className={s.heroKicker}>Our story · 24 Frames</p>
+          <div className={s.heroBrand}>
+            <picture>
+              <source type="image/avif" srcSet="/images/logo-light-mobile.avif" />
+              <img src="/images/logo-light-mobile.webp" alt="24 Frames" className={s.heroLogo} width={720} height={155} fetchPriority="high" />
+            </picture>
+            <p className={s.heroKicker}>Our story</p>
+          </div>
           <h1 id="os-title" className={s.heroTitle}>
             {HEADLINE.map((w, i) => (
               <span key={i} className={s.word}>
-                <span style={{ animationDelay: `${0.25 + i * 0.12}s` }}>{w}</span>
+                <span style={{ animationDelay: `${0.2 + i * 0.1}s` }}>{w}</span>
               </span>
             ))}
           </h1>
@@ -121,7 +119,6 @@ export default function OurStory() {
             this is how 24 Frames came to be.
           </p>
         </div>
-        <span className={s.scrollCue} aria-hidden="true"><i /></span>
       </section>
 
       {/* 2 — The beginning */}
@@ -144,10 +141,9 @@ export default function OurStory() {
             <picture>
               <source type="image/avif" srcSet="/images/founder-portrait-v2-mobile.avif 720w, /images/founder-portrait-v2.avif 1200w" sizes="(max-width: 767px) 100vw, 40vw" />
               <source type="image/webp" srcSet="/images/founder-portrait-v2-mobile.webp 720w, /images/founder-portrait-v2.webp 1200w" sizes="(max-width: 767px) 100vw, 40vw" />
-              <img src="/images/founder-portrait-v2.jpg" alt="Phani Gogireddy, founder of 24 Frames" loading="lazy" />
+              <img src="/images/founder-portrait-v2.jpg" alt="Phani Gogireddy, founder of 24 Frames" fetchPriority="high" />
             </picture>
           </div>
-          <figcaption>Phani Gogireddy</figcaption>
         </figure>
       </section>
 

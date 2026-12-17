@@ -57,42 +57,61 @@
   color: var(--body);
 }
 
-/* ── 1 · Opening ── */
-.hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; isolation: isolate; overflow: clip; }
-.heroMedia { position: absolute; inset: -8% 0; z-index: -2; }
-.heroMedia img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; animation: kenburns 14s ease-out both; }
-@keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
-.heroShade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 18, 15, 0.35) 0%, rgba(8, 18, 15, 0.15) 35%, rgba(8, 18, 15, 0.82) 100%); }
-.heroInner { width: 100%; max-width: 77.5rem; margin: 0 auto; padding: 0 clamp(1.25rem, 3.5vw, 3rem) clamp(5rem, 12vh, 8rem); }
-.heroKicker { margin: 0 0 1.5rem; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #e2c988; animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
-.heroTitle { margin: 0; font-family: var(--font-headline, "Cormorant Garamond", serif); font-weight: 500; font-size: clamp(3rem, 8vw, 7.5rem); line-height: 0.98; letter-spacing: -0.02em; max-width: 14ch; }
+/* ── 1 · Opening: a half-height green band — logo, title and lead — so the
+   founder below is already in view on the first screen. ── */
+.hero {
+  position: relative;
+  min-height: 50svh;
+  display: grid;
+  align-items: end;
+  color: #fff;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(60% 120% at 88% 0%, rgba(214, 184, 120, 0.16), transparent 62%),
+    linear-gradient(165deg, #0b5249 0%, var(--green) 45%, #0b322c 100%);
+}
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(214, 184, 120, 0.6), transparent); }
+.heroInner {
+  width: 100%;
+  max-width: 77.5rem;
+  margin: 0 auto;
+  padding: clamp(6.5rem, 14vh, 8rem) clamp(1.25rem, 3.5vw, 3rem) clamp(2rem, 5vh, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "brand brand" "title lead";
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: clamp(1.25rem, 3vh, 2rem);
+  align-items: end;
+}
+.heroBrand { grid-area: brand; display: flex; align-items: center; gap: 1.25rem; animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+.heroLogo { display: block; width: clamp(9rem, 13vw, 12rem); height: auto; }
+.heroKicker { margin: 0; padding-left: 1.25rem; border-left: 1px solid rgba(214, 184, 120, 0.55); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #e2c988; }
+.heroTitle { grid-area: title; margin: 0; font-family: var(--font-headline, "Cormorant Garamond", serif); font-weight: 500; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -0.02em; max-width: 16ch; }
 .word { display: inline-block; overflow: hidden; vertical-align: top; margin-right: 0.22em; padding-bottom: 0.08em; }
 .word > span { display: inline-block; animation: wordUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .word:last-child > span { font-style: italic; color: #f1dfb6; }
 @keyframes wordUp { from { transform: translateY(110%) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
-.heroLead { margin: 1.75rem 0 0; max-width: 36rem; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.7; color: rgba(255, 255, 255, 0.86); animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1s both; }
-.scrollCue { position: absolute; left: 50%; bottom: 1.5rem; width: 1px; height: 3.5rem; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
-.scrollCue i { position: absolute; inset: 0; background: #e2c988; animation: cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-@keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.heroLead { grid-area: lead; margin: 0; max-width: 30rem; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.7; color: rgba(255, 255, 255, 0.86); animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
 
-/* ── 2 · Beginning ── */
+/* ── 2 · Beginning: sits right under the band; the portrait is sized to the
+   remaining half of the screen so the founder shows without scrolling. ── */
 .beginning {
   max-width: 77.5rem;
   margin: 0 auto;
-  padding: clamp(6rem, 12vw, 10rem) clamp(1.25rem, 3.5vw, 3rem);
+  padding: clamp(2.5rem, 5vh, 3.5rem) clamp(1.25rem, 3.5vw, 3rem) clamp(5rem, 9vw, 8rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(3rem, 7vw, 7rem);
-  align-items: center;
+  align-items: start;
 }
 .sign { margin: 2rem 0 0; font-family: var(--font-cursive, var(--font-allura), Allura, cursive); font-size: 2.4rem; color: var(--green); line-height: 1; }
 .sign span { display: block; margin-top: 0.6rem; font-family: var(--font-body, Inter, sans-serif); font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase; color: #8a6f45; }
 .beginFigure { position: relative; margin: 0; }
-.beginImg { aspect-ratio: 4 / 5; overflow: hidden; background: #e9e1d3; }
+.beginImg { height: clamp(18rem, calc(50svh - 4rem), 34rem); aspect-ratio: 4 / 5; overflow: hidden; background: #e9e1d3; }
 .beginImg img, .shotImg img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .beginFigure::after { content: ""; position: absolute; inset: 1rem -1rem -1rem 1rem; border: 1px solid rgba(180, 147, 90, 0.55); z-index: -1; }
-.beginFigure figcaption { margin-top: 1.4rem; font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase; color: #8a6f45; }
 
 /* ── 3 · Vision ── */
 .vision {
@@ -133,17 +152,16 @@
 .inaugHead .kicker { grid-column: 1 / -1; margin-bottom: 0; }
 .inaugHead .h2 { margin: 0; }
 .inaugHead .body { margin: 0; }
-.gallery { max-width: 87.5rem; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); grid-auto-flow: dense; }
-/* Rows are built so photographs keep their own shape: a 3:2 frame across
-   eight columns stands exactly as tall as a 3:4 frame across four. */
-.shot { margin: 0; grid-column: span 4; }
-.shot:nth-child(1) { grid-column: span 8; }
-.shot:nth-child(3) { grid-column: span 5; }
-.shot:nth-child(4) { grid-column: span 7; margin-top: clamp(3rem, 7vw, 6rem); }
-.shot:nth-child(6) { grid-column: span 8; }
+/* Every photograph in the gallery shares one row height, so tops and
+   bottoms run in straight lines. Rows: wide · tall · wide (twice), then
+   three wides. */
+.gallery { max-width: 87.5rem; margin: 0 auto; display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 1.75rem); row-gap: clamp(1.5rem, 3vw, 2.5rem); }
+.shot { margin: 0; grid-column: span 12; min-width: 0; }
+.shot.tall { grid-column: span 6; }
+.shot:nth-child(n + 7) { grid-column: span 10; }
 .shotImg { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: #e7dfcf; box-shadow: 0 1.75rem 3.5rem -2.5rem rgba(20, 23, 19, 0.5); }
-.tall .shotImg { aspect-ratio: 3 / 4; }
-.shot figcaption { display: flex; gap: 0.75rem; align-items: baseline; padding-top: 0.8rem; font-family: var(--font-headline, "Cormorant Garamond", serif); font-size: 1.1rem; color: var(--ink); }
+.shot .shotImg { aspect-ratio: auto; height: clamp(12rem, 25vw, 23rem); }
+.shot figcaption { display: flex; gap: 0.75rem; align-items: baseline; padding-top: 0.8rem; font-family: var(--font-headline, "Cormorant Garamond", serif); font-size: 1.1rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .shot figcaption span { font-family: var(--font-mono, "Space Mono", monospace); font-size: 0.6875rem; color: var(--gold); }
 @media (hover: hover) and (pointer: fine) {
   .shot .shotImg img { transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -219,25 +237,28 @@
   .beginFigure { max-width: 32rem; }
   .principles { grid-template-columns: minmax(0, 1fr); }
   .inaugHead { grid-template-columns: minmax(0, 1fr); }
-  .shot:nth-child(n) { grid-column: span 6; margin-top: 0; }
+  .heroInner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "title" "lead"; }
+  .beginFigure { order: -1; }
+  .beginImg { height: clamp(16rem, calc(50svh - 5rem), 30rem); }
 }
 
 /* ── Phones: one column, timeline on the left. ── */
 @media (max-width: 767px) {
   .gallery { grid-template-columns: minmax(0, 1fr); }
   .shot:nth-child(n) { grid-column: auto; }
+  .shot .shotImg { height: auto; aspect-ratio: 3 / 2; }
+  .shot.tall .shotImg { aspect-ratio: 4 / 5; }
   .timelineTrack, .dot { left: 0.4rem; }
   .timeline li { grid-template-columns: minmax(0, 1fr); }
   .left .milestone, .right .milestone { grid-column: 1; text-align: left; padding: 0 0 0 2.25rem; }
   .milestone p { margin: 0; }
   .beginFigure::after { inset: 0.6rem -0.6rem -0.6rem 0.6rem; }
-  .heroInner { padding-bottom: 6rem; }
   .prints { height: 17rem; }
   .print { width: 8.25rem; padding: 0.45rem 0.45rem 1.6rem; translate: calc(-50% + var(--i) * 56%) calc(-50% + var(--i) * var(--i) * 5%); rotate: calc(var(--i) * 6deg); }
   .legacy .kickerLight::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroMedia img, .word > span, .heroKicker, .heroLead, .scrollCue i { animation: none; }
+  .word > span, .heroBrand, .heroLead { animation: none; }
   .page [data-reveal], .page [data-mask] img { transition: none; }
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DisciplineVideo, DisciplineGalleryImage } from "@/data/disciplines";
@@ -151,81 +150,43 @@ export default function DisciplineInteractiveMedia({
   const featuredVideo = videos && videos.length > 0 ? videos[0] : null;
   const secondaryVideos = videos && videos.length > 1 ? videos.slice(1) : [];
 
-  // Split gallery items for the two staggered editorial columns
-  const leftGallery = gallery
-    .map((item, originalIndex) => ({ item, originalIndex }))
-    .filter((_, idx) => idx % 2 === 0);
-
-  const rightGallery = gallery
-    .map((item, originalIndex) => ({ item, originalIndex }))
-    .filter((_, idx) => idx % 2 !== 0);
-
-  const renderGalleryCard = (item: DisciplineGalleryImage, originalIndex: number) => {
-    const isLandscape = item.aspect === "landscape" || item.aspect === "panoramic";
-
-    return (
-      <article
-        key={item.id}
-        className={styles.galleryCard}
-        onClick={() => setActiveImageIndex(originalIndex)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setActiveImageIndex(originalIndex);
-          }
-        }}
-        aria-label={`View full frame: ${item.title}`}
-      >
-        <div
-          className={`${styles.galleryImgWrap} ${
-            isLandscape ? styles.aspectLandscape : styles.aspectPortrait
-          }`}
-        >
-          <picture>
-            {item.webp && <source srcSet={item.webp} type="image/webp" />}
-            <img
-              src={item.image}
-              alt={item.title}
-              className={styles.galleryImg}
-              loading="lazy"
-            />
-          </picture>
-          <div className={styles.cardGradient} />
-          <span className={styles.framePill}>
-            FRAME {String(originalIndex + 1).padStart(2, "0")}
-          </span>
-          <span className={styles.expandPill} aria-hidden="true">
-            EXPAND ↗
-          </span>
-        </div>
-
-        <div className={styles.cardMeta}>
-          <h3 className={styles.cardTitle}>{item.title}</h3>
-          <p className={styles.cardCaption}>{item.caption}</p>
-
-          <div className={styles.cardFooter}>
-            {item.location && (
-              <span className={styles.cardLocation}>
-                {item.location} {item.year ? `· ${item.year}` : ""}
-              </span>
-            )}
-
-            {item.storySlug && (
-              <Link
-                href={`/stories/${item.storySlug}`}
-                className={styles.storyLink}
-                onClick={(e) => e.stopPropagation()}
-              >
-                Step Inside Story →
-              </Link>
-            )}
-          </div>
-        </div>
-      </article>
-    );
-  };
+  const renderGalleryCard = (item: DisciplineGalleryImage, originalIndex: number) => (
+    <article
+      key={item.id}
+      className={styles.galleryCard}
+      onClick={() => setActiveImageIndex(originalIndex)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setActiveImageIndex(originalIndex);
+        }
+      }}
+      aria-label={`View full frame: ${item.title}`}
+    >
+      <div className={styles.galleryImgWrap}>
+        <picture>
+          {item.webp && <source srcSet={item.webp} type="image/webp" />}
+          <img
+            src={item.image}
+            alt={`${item.title} — ${item.caption}`}
+            className={styles.galleryImg}
+            style={item.focus ? { objectPosition: item.focus } : undefined}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <span className={styles.expandPill} aria-hidden="true">
+          EXPAND ↗
+        </span>
+      </div>
+      <p className={styles.cardLine}>
+        <b>{item.title}</b>
+        <span>{item.caption}</span>
+      </p>
+    </article>
+  );
 
   const disciplineKey = shortTitle.toLowerCase();
   const customMidQuote = midGalleryQuote?.text;
@@ -249,63 +210,26 @@ export default function DisciplineInteractiveMedia({
 
   return (
     <>
-      {/* ── PHOTOGRAPHIC GALLERY (CONTINUOUS STAGGERED EDITORIAL RHYTHM) ── */}
-      <section
-        ref={containerRef}
-        className={styles.gallerySection}
-        aria-label={`${shortTitle} Photographic Record`}
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <div className={styles.sectionMeta}>
-              <span className={styles.sectionChapter}>PHOTOGRAPHIC RECORD</span>
-              <span className={styles.sectionBadge}>VERIFIED MASTER FRAMES</span>
-            </div>
-            <h2 className={styles.sectionTitle}>
-              {shortTitle} Photographic Gallery
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              Continuous staggered editorial composition. When one image appears on the left, the next begins beside it on the right with natural medium-format proportions.
-            </p>
-          </div>
-
-          {/* ── DESKTOP & TABLET: TWO-COLUMN STAGGERED EDITORIAL VIEW ── */}
-          <div className={styles.desktopStaggeredView}>
-            {/* Left Column (Starts at 0) */}
-            <div className={styles.staggerColLeft}>
-              {leftGallery.map(({ item, originalIndex }, idx) => (
-                <div key={item.id} className={styles.itemSlot}>
-                  {renderGalleryCard(item, originalIndex)}
-                  {/* Subtle second thought midway if available */}
-                  {idx === 1 && editorialThoughts[1] && renderEditorialThought(editorialThoughts[1], "left")}
-                </div>
-              ))}
+      {/* ── PHOTOGRAPHIC GALLERY — one even grid, every frame on the same line ── */}
+      {gallery.length > 0 && (
+        <section
+          ref={containerRef}
+          className={styles.gallerySection}
+          aria-label={`${shortTitle} gallery`}
+        >
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>{shortTitle} gallery</h2>
             </div>
 
-            {/* Right Column (Starts at vertical midpoint of Left Column) */}
-            <div className={styles.staggerColRight}>
-              {/* Single opening handwritten thought in whitespace margin */}
-              {editorialThoughts[0] && renderEditorialThought(editorialThoughts[0], "right")}
-
-              {rightGallery.map(({ item, originalIndex }) => (
-                <div key={item.id} className={styles.itemSlot}>
-                  {renderGalleryCard(item, originalIndex)}
-                </div>
-              ))}
+            <div className={styles.galleryGrid}>
+              {gallery.map((item, index) => renderGalleryCard(item, index))}
             </div>
-          </div>
 
-          {/* ── MOBILE: BALANCED SINGLE-COLUMN SEQUENTIAL VIEW ── */}
-          <div className={styles.mobileSequentialView}>
-            {gallery.map((item, index) => (
-              <div key={item.id} className={styles.mobileSlot}>
-                {renderGalleryCard(item, index)}
-                {index === 1 && editorialThoughts[0] && renderEditorialThought(editorialThoughts[0], "center")}
-              </div>
-            ))}
+            {editorialThoughts[0] && renderEditorialThought(editorialThoughts[0], "center")}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── FEATURED CINEMATIC MASTERPIECE (WHERE AVAILABLE) ── */}
       {featuredVideo && (
@@ -576,14 +500,6 @@ export default function DisciplineInteractiveMedia({
               <p className={styles.modalImageCaption}>
                 {gallery[activeImageIndex].caption}
               </p>
-              {gallery[activeImageIndex].storySlug && (
-                <Link
-                  href={`/stories/${gallery[activeImageIndex].storySlug}`}
-                  className={styles.modalStoryBtn}
-                >
-                  Step Inside Story →
-                </Link>
-              )}
             </div>
           </div>
         </div>

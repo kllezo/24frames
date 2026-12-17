@@ -9,6 +9,8 @@ export interface DisciplineGalleryImage {
   caption: string;
   aspect: "landscape" | "portrait" | "panoramic";
   storySlug?: string;
+  /** CSS object-position for the even 4:5 gallery crop. */
+  focus?: string;
 }
 
 export interface DisciplineVideo {
@@ -56,6 +58,8 @@ export interface DisciplineItem {
   heroFocus?: string;
   /** Full films on YouTube, embedded on the discipline page. */
   films?: { youtubeId: string; title: string; caption: string }[];
+  /** When set, the page opens on this YouTube film instead of a photograph. */
+  heroYoutubeId?: string;
   href: string;
   metadata: DisciplineMetadata;
   gallery: DisciplineGalleryImage[];
@@ -97,59 +101,57 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     },
     gallery: [
       {
-        id: "w-01",
-        title: "Sireesh & Harshitha — The Royal Muhurtham",
-        client: "Sireesh & Harshitha",
-        location: "Palace Grounds, Hyderabad",
-        year: "2024",
-        image: "/images/portfolio/sireesh-harshitha/cover-wf.jpg",
-        webp: "/images/portfolio/sireesh-harshitha/cover-wf.webp",
-        caption: "Sacred Telugu wedding rituals documented in natural dawn light at the heritage pavilion.",
-        aspect: "portrait",
-        storySlug: "sirish-and-harshitha"
-      },
-      {
-        id: "w-03",
-        title: "Karthik & Gayathri — Classical Temple Grandeur",
-        client: "Karthik & Gayathri",
-        location: "Glasshouse Conservatory, Hyderabad",
-        year: "2024",
-        image: "/images/portfolio/karthik-gayathri/cover-wf.jpg",
-        webp: "/images/portfolio/karthik-gayathri/cover-wf.webp",
-        caption: "Fine-art South Indian wedding coverage featuring classical temple silk and heritage florals.",
-        aspect: "portrait",
-        storySlug: "karthik-and-gayathri"
-      },
-      {
-        id: "w-05",
-        title: "Hrithika & Abhishek — Golden Hour Reflections",
-        client: "Hrithika & Abhishek",
-        location: "Hyderabad Estate Grounds",
-        year: "2024",
-        image: "/images/stories/hrithika-abhishek/IMG_6334-wf.jpg",
-        webp: "/images/stories/hrithika-abhishek/IMG_6334-wf.webp",
-        caption: "Candid laughter and sacred firelight reflections amidst heritage stone pillars.",
-        aspect: "landscape",
-        storySlug: "hrithika-abhishek"
-      },
-      {
-        id: "w-07",
-        title: "Generational Vedic Muhurtham & Sacred Blessings",
-        client: "Royal Vedic Commission",
-        location: "Heritage Palace Grounds",
-        year: "2024",
-        image: "/images/stories/karthik-and-gayathri/IMG_6326-wf.jpg",
-        caption: "Akshata blessings showered under the sacred mandapam in natural architectural dawn light.",
+        id: "w-pellikuthuru",
+        title: "Pellikuthuru",
+        client: "Vinitha & Vivekananda",
+        image: "/images/disciplines/weddings/occasions/pellikuthuru.jpg",
+        webp: "/images/disciplines/weddings/occasions/pellikuthuru.webp",
+        caption: "The bride's first ritual",
         aspect: "portrait"
       },
       {
-        id: "w-08",
-        title: "Sacred Floral Muhurtham Rites & Devotion",
-        client: "Traditional Telugu Union",
-        location: "Pavilion Mandapam",
-        year: "2024",
-        image: "/images/disciplines/weddings/IMG_6274-wf.jpg",
-        caption: "Deep devotion and sacred mantras preserved with cinema-grade optical precision.",
+        id: "w-haldi",
+        title: "Haldi",
+        client: "Nishanth & Sanzena",
+        image: "/images/disciplines/weddings/occasions/haldi.jpg",
+        webp: "/images/disciplines/weddings/occasions/haldi.webp",
+        caption: "Turmeric, laughter and family",
+        aspect: "portrait"
+      },
+      {
+        id: "w-mehendi",
+        title: "Mehendi",
+        client: "Vinitha & Vivekananda",
+        image: "/images/disciplines/weddings/occasions/mehendi.jpg",
+        webp: "/images/disciplines/weddings/occasions/mehendi.webp",
+        caption: "Henna, and the stories in it",
+        aspect: "portrait"
+      },
+      {
+        id: "w-sangeet",
+        title: "Sangeet",
+        client: "Nishanth & Sanzena",
+        image: "/images/disciplines/weddings/occasions/sangeet.jpg",
+        webp: "/images/disciplines/weddings/occasions/sangeet.webp",
+        caption: "An evening of music and dance",
+        aspect: "portrait"
+      },
+      {
+        id: "w-wedding",
+        title: "Wedding",
+        client: "Nishanth & Sanzena",
+        image: "/images/disciplines/weddings/occasions/wedding.jpg",
+        webp: "/images/disciplines/weddings/occasions/wedding.webp",
+        caption: "The muhurtham, and a lifetime after",
+        aspect: "portrait"
+      },
+      {
+        id: "w-reception",
+        title: "Reception",
+        client: "Vinitha & Vivekananda",
+        image: "/images/disciplines/weddings/occasions/reception.jpg",
+        webp: "/images/disciplines/weddings/occasions/reception.webp",
+        caption: "The celebration, all together",
         aspect: "portrait"
       }
     ],
@@ -206,42 +208,34 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     gallery: [
       {
         id: "c-04",
-        title: "VIP Luminary Milestone & Stage Presence",
+        title: "At the podium",
         client: "Celebrity Reception Gathering",
-        location: "VIP Enclave",
-        year: "2024",
         image: "/images/disciplines/celebrities/IMG_6474-wf.jpg",
-        caption: "Quiet dignity and warm engagement captured between high-profile dignitaries and hosts.",
+        caption: "A milestone, spoken aloud",
         aspect: "portrait"
       },
       {
         id: "c-05",
-        title: "Celebrity Family Milestone & Quiet Poise",
+        title: "Grace",
         client: "Distinguished Family Portrait",
-        location: "Private Presidential Suite",
-        year: "2024",
         image: "/images/disciplines/celebrities/IMG_6476-wf.jpg",
-        caption: "Generational family warmth documented with respectful restraint and archival clarity.",
+        caption: "A greeting in green silk",
         aspect: "portrait"
       },
       {
         id: "c-06",
-        title: "Classical Bridal Couture & Temple Adornment",
+        title: "In black",
         client: "High-Profile Bridal Commission",
-        location: "Heritage Suite",
-        year: "2024",
         image: "/images/disciplines/celebrities/IMG_6278-wf.jpg",
-        caption: "Medium-format bridal study highlighting handwoven gold silks and traditional uncut gemstone heritage.",
+        caption: "A quiet, assured portrait",
         aspect: "portrait"
       },
       {
         id: "c-07",
-        title: "Nuanced Chiaroscuro Lighting & Character Study",
+        title: "Warmth",
         client: "Cinema Luminary Portraiture",
-        location: "24 Frames Production Stage",
-        year: "2024",
         image: "/images/disciplines/celebrities/IMG_6468-wf.jpg",
-        caption: "Rich directional lighting revealing nuanced emotional sensitivity and cinematic framing.",
+        caption: "A smile between takes",
         aspect: "portrait"
       }
     ],
@@ -297,72 +291,58 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     gallery: [
       {
         id: "e-01",
-        title: "Monumental Ballroom Scenography & Light",
+        title: "The drummer",
         client: "Royal Reception Gala",
-        location: "GMR Arena Grand Ballroom, Hyderabad",
-        year: "2024",
         image: "/images/disciplines/events/IMG_6487-wf.jpg",
-        caption: "Monumental floral arches, crystal chandelier arrays, and tiered architectural lighting illuminating the grand ballroom.",
+        caption: "Rhythm under the lights",
         aspect: "portrait"
       },
       {
         id: "e-02",
-        title: "Grand Cultural Gala Stage Performance",
+        title: "Live in concert",
         client: "Live Sangeet & Orchestral Evening",
-        location: "Grand Ballroom Stage",
-        year: "2024",
         image: "/images/disciplines/events/IMG_6492-wf.jpg",
-        caption: "Electric stage energy and live choreography documented with multi-track musical synchronization.",
+        caption: "A voice that filled the hall",
         aspect: "portrait"
       },
       {
         id: "e-03",
-        title: "Architectural Floral Canopy & Lighting Symmetry",
+        title: "On the mic",
         client: "Grand Reception Gala",
-        location: "Shamshabad Estate",
-        year: "2024",
         image: "/images/disciplines/events/IMG_6486-wf.jpg",
-        caption: "Bespoke scenic backdrop installations and cascading florals illuminated by master theatrical fixtures.",
+        caption: "A performer, mid-verse",
         aspect: "portrait"
       },
       {
         id: "e-04",
-        title: "Sangeet Dance Energy & Spectacle",
+        title: "Centre stage",
         client: "Celebration Gala Evening",
-        location: "Main Stage Pavilion",
-        year: "2024",
         image: "/images/disciplines/events/IMG_6490-wf.jpg",
-        caption: "High-octane celebratory movement and joyous familial engagement captured from prime optical angles.",
+        caption: "One voice, one spotlight",
         aspect: "portrait"
       },
       {
         id: "e-05",
-        title: "Fashion Gala Runway Walk & Stage Presence",
+        title: "The stage",
         client: "Fashion & Cultural Gala Feature · Anusha",
-        location: "Gala Stage Runway",
-        year: "2024",
         image: "/images/disciplines/events/IMG_6485-wf.jpg",
-        caption: "High-fashion cultural gala runway walk documented with full-length poise under master stage illumination.",
+        caption: "Light, smoke and movement",
         aspect: "landscape"
       },
       {
         id: "e-06",
-        title: "Live Stage Performance & Orchestration",
+        title: "The beat",
         client: "Cultural Evening Gala",
-        location: "Theatrical Pavilion Stage",
-        year: "2024",
         image: "/images/disciplines/events/IMG_6491.jpg",
-        caption: "Dynamic rhythm and dramatic key lighting captured during live musical and dance performances.",
+        caption: "A dhol and a crowd in step",
         aspect: "portrait"
       },
       {
         id: "e-07",
-        title: "Evening Celebration Glow & Scenography",
+        title: "The award",
         client: "Grand Reception Evening",
-        location: "Estate Grounds",
-        year: "2024",
         image: "/images/disciplines/events/IMG_6482.jpg",
-        caption: "Ambient dusk illumination highlighting illuminated floral towers and guest reception pathways.",
+        caption: "A win, said into the mic",
         aspect: "portrait"
       }
     ],
@@ -418,72 +398,58 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     gallery: [
       {
         id: "f-01",
-        title: "High-Fashion Bridal Couture & Zari Weave",
+        title: "In the saddle",
         client: "Haute Couture Lookbook",
-        location: "Heritage Suite, Hyderabad",
-        year: "2024",
         image: "/images/disciplines/fashion/IMG_6288-wf.jpg",
-        caption: "Tactile study of hand-embellished metallic threadwork, pure silk draping, and sculptural bridal silhouettes.",
+        caption: "Couture, on horseback",
         aspect: "portrait"
       },
       {
         id: "f-02",
-        title: "Couture Silhouette in Natural Directional Light",
+        title: "Heirloom gold",
         client: "Designer Lookbook Spread",
-        location: "Courtyard Arcade",
-        year: "2024",
         image: "/images/disciplines/fashion/IMG_6285-wf.jpg",
-        caption: "Soft directional morning daylight capturing pure textile texture, metallic sheen, and architectural lines.",
+        caption: "Temple jewellery, worn with ease",
         aspect: "portrait"
       },
       {
         id: "f-03",
-        title: "Tactile Embroidery & Handwoven Silk Study",
+        title: "By the window",
         client: "Archival Textile Campaign",
-        location: "Sound Stage",
-        year: "2024",
         image: "/images/disciplines/fashion/IMG_6280-wf.jpg",
-        caption: "Macro optical focus preserving intricate gold zardozi motifs and artisanal heritage weaving.",
+        caption: "Soft light on silk",
         aspect: "portrait"
       },
       {
         id: "f-04",
-        title: "Architectural Draping & Heritage Jewelry",
+        title: "Silk and stone",
         client: "Fine Bridal Adornment",
-        location: "Palace Pavilion",
-        year: "2024",
         image: "/images/disciplines/fashion/IMG_6321.jpg",
-        caption: "Modern compositional geometry paired with classical temple jewelry and pure Kanjeevaram silk.",
+        caption: "A bridal look in blush",
         aspect: "portrait"
       },
       {
         id: "f-05",
-        title: "Chiaroscuro Veil & Textural Depth",
+        title: "Detail",
         client: "Bridal Editorial Campaign",
-        location: "Editorial Suite",
-        year: "2024",
         image: "/images/disciplines/fashion/IMG_6286-wf.jpg",
-        caption: "Dramatic chiaroscuro shadow-play rendering delicate veil embroidery and reflective diamond detailing.",
+        caption: "Hands, gold and shadow",
         aspect: "portrait"
       },
       {
         id: "f-06",
-        title: "Modern Editorial Composition & Poise",
+        title: "The lotus",
         client: "Contemporary Couture Feature",
-        location: "Conservatory Grounds",
-        year: "2024",
         image: "/images/disciplines/fashion/IMG_6279-wf.jpg",
-        caption: "Minimalist editorial framing honoring authentic model poise, unhurried posture, and clean lines.",
+        caption: "Jewellery in morning light",
         aspect: "portrait"
       },
       {
         id: "f-07",
-        title: "Heirloom Adornment & Diamond Detail",
+        title: "Heirloom",
         client: "High-Jewelry Editorial Spread",
-        location: "24 Frames Archive",
-        year: "2024",
         image: "/images/disciplines/fashion/be3a19a9-179c-42a3-b47e-6b9fa7fb2ee8-wf.JPG",
-        caption: "Optical macro clarity capturing uncut emeralds, heritage choker geometry, and fine artisanal setting.",
+        caption: "Diamonds, up close",
         aspect: "portrait"
       }
     ],
@@ -517,14 +483,30 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
       {
         youtubeId: "2EICGi0eENA",
         title: "Bellamkonda Sai Sreenivas & Kavya Reddy",
-        caption: "Grand reception — a luxury celebration",
+        caption: "A grand reception",
+      },
+      {
+        youtubeId: "ASLHqobh4xs",
+        title: "Manoj & Snigdha",
+        caption: "A wedding story",
+      },
+      {
+        youtubeId: "mOK3Abk1meg",
+        title: "Deekshitha & Rohith Varma",
+        caption: "Two hearts, one love story",
       },
       {
         youtubeId: "N7DYak71gu0",
         title: "Dileep & Alekhya",
-        caption: "A grand housewarming ceremony",
+        caption: "A grand housewarming",
+      },
+      {
+        youtubeId: "zOXP_UHtc-M",
+        title: "Sree Vidyanikethan Annual Day",
+        caption: "With Dr. M. Mohan Babu & Manchu Manoj",
       },
     ],
+    heroYoutubeId: "2EICGi0eENA",
     count: "50+ Anamorphic Films",
     tagline: "2.39:1 Anamorphic motion pictures paired with orchestral audio scores.",
     heroDescription:
@@ -548,100 +530,7 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
       archiveVolume: "50+ Theatrical Widescreen Wedding Films",
       primaryLocations: ["Hyderabad", "Dubai", "Goa", "Bengaluru", "Chennai"]
     },
-    videos: [
-      {
-        id: "vid-01",
-        title: "A Grand Housewarming Ceremony | Celebrating Dileep & Alekhya’s New Beginning",
-        client: "Dileep & Alekhya",
-        embedUrl: "https://www.youtube-nocookie.com/embed/N7DYak71gu0",
-        poster: "https://i.ytimg.com/vi/N7DYak71gu0/hqdefault.jpg",
-        duration: "03:42",
-        description:
-          "A grand housewarming ceremony and celebration of new beginnings, filmed with architectural elegance, familial joy, and radiant festive light."
-      },
-      {
-        id: "vid-02",
-        title: "Manoj X Snigdha | Wedding Story | 24Frames Wedding Films",
-        client: "Manoj & Snigdha",
-        embedUrl: "https://www.youtube-nocookie.com/embed/ASLHqobh4xs",
-        poster: "https://i.ytimg.com/vi/ASLHqobh4xs/hqdefault.jpg",
-        duration: "04:15",
-        description:
-          "The unfolding wedding chapter of Manoj & Snigdha. Documented with tender intimacy, sacred Telugu traditions, and rich cinematic color science."
-      },
-      {
-        id: "vid-03",
-        title: "రెండు హృదయాలు కలిసిన ఒక అందమైన ప్రేమకథ | Deekshitha & Rohith Varma",
-        client: "Deekshitha & Rohith Varma",
-        embedUrl: "https://www.youtube-nocookie.com/embed/mOK3Abk1meg",
-        poster: "https://i.ytimg.com/vi/mOK3Abk1meg/hqdefault.jpg",
-        duration: "03:50",
-        description:
-          "Two hearts united in a beautiful love story — cinematic wedding film captured with rich emotion, timeless framing, and celebratory grace."
-      },
-      {
-        id: "vid-04",
-        title: "SREE VIDYANIKETHAN INTERNATIONAL SCHOOL | ANNUAL DAY 2020 | MANCHU MOHANBABU | MANOJ MANCHU",
-        client: "Dr. M. Mohan Babu & Manchu Manoj / Sree Vidyanikethan",
-        embedUrl: "https://www.youtube-nocookie.com/embed/zOXP_UHtc-M",
-        poster: "https://i.ytimg.com/vi/zOXP_UHtc-M/hqdefault.jpg",
-        duration: "05:10",
-        description:
-          "Monumental annual day celebration featuring iconic Telugu cinema legend Dr. M. Mohan Babu and actor Manchu Manoj, captured with multi-camera scale."
-      }
-    ],
-    gallery: [
-      {
-        id: "film-still-05",
-        title: "Chiaroscuro Character Lighting",
-        client: "Tollywood Character Study",
-        location: "24 Frames, Hyderabad",
-        year: "2024",
-        image: "/images/disciplines/cinema/IMG_6319-wf.jpg",
-        caption: "Sculptural portrait lighting highlighting emotional poise and deep textured shadows.",
-        aspect: "portrait"
-      },
-      {
-        id: "film-still-04",
-        title: "Architectural Silhouette Through Triple Arches",
-        client: "Widescreen Feature Commission",
-        location: "Palace Courtyard",
-        year: "2024",
-        image: "/images/disciplines/cinema/IMG_6289-wf.jpg",
-        caption: "Dramatic sunset silhouette portrait composed through heritage palace arches.",
-        aspect: "portrait"
-      },
-      {
-        id: "film-still-03",
-        title: "Dynamic Camera Movement & Cinematic Focus",
-        client: "Production Unit",
-        location: "Heritage Pavilion",
-        year: "2024",
-        image: "/images/disciplines/cinema/IMG_6469-wf.jpg",
-        caption: "Precision camera dolly track capturing emotional human expressions with organic lens flares.",
-        aspect: "landscape"
-      },
-      {
-        id: "film-still-02",
-        title: "Anamorphic Scope & Compositional Geometry",
-        client: "24 Frames Production",
-        location: "Location Set",
-        year: "2024",
-        image: "/images/disciplines/cinema/IMG_6467.jpg",
-        caption: "True 2.39:1 widescreen frame composed on cinema prime optics.",
-        aspect: "landscape"
-      },
-      {
-        id: "film-still-01",
-        title: "Theatrical Cinema Scenography & Volumetric Contrast",
-        client: "Feature Cinema Unit",
-        location: "Hyderabad Sound Stage",
-        year: "2024",
-        image: "/images/disciplines/cinema/IMG_6471.jpg",
-        caption: "Widescreen anamorphic cinema frame demonstrating volumetric key lighting and dimensional contrast.",
-        aspect: "landscape"
-      }
-    ],
+    gallery: [],
     quotes: [
       {
         text: "Twenty-four living frames per second, holding what memory alone forgets.",

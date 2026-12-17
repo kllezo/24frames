@@ -50,6 +50,8 @@ export default async function DisciplineDetailPage({ params }: PageProps) {
     .map((relSlug) => DISCIPLINES_DATA[relSlug])
     .filter(Boolean);
 
+  const films = (discipline.films ?? []).filter((f) => f.youtubeId !== discipline.heroYoutubeId);
+
   const curatorialQuote = discipline.quotes?.find((q) => q.placement === "curatorial");
   const midGalleryQuote = discipline.quotes?.find((q) => q.placement === "mid-gallery");
   const preRelatedQuote = discipline.quotes?.find((q) => q.placement === "pre-related");
@@ -87,7 +89,18 @@ export default async function DisciplineDetailPage({ params }: PageProps) {
             <h1 className={styles.heroTitle}>{discipline.title}</h1>
             <p className={styles.heroTagline}>{discipline.tagline}</p>
 
-            {/* Monumental Hero Photograph Canvas (Bespoke per-discipline editorial aspect & framing) */}
+            {/* Cinema opens on its lead film; every other practice on a photograph. */}
+            {discipline.heroYoutubeId ? (
+              <div className={styles.heroFilm}>
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${discipline.heroYoutubeId}?rel=0&modestbranding=1`}
+                  title={`${discipline.films?.find((f) => f.youtubeId === discipline.heroYoutubeId)?.title ?? discipline.title} — 24 Frames film`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+            ) : (
             <div
               className={`${styles.heroCanvas} ${styles[`${slug}HeroCanvas`] || ""}`}
             >
@@ -183,6 +196,7 @@ export default async function DisciplineDetailPage({ params }: PageProps) {
                 </span>
               </div>
             </div>
+            )}
 
             {/* Archival Specification Grid */}
             <div className={styles.specGrid}>
@@ -245,7 +259,7 @@ export default async function DisciplineDetailPage({ params }: PageProps) {
         </section>
 
         {/* ── Full films on YouTube ── */}
-        {discipline.films && discipline.films.length > 0 && (
+        {films.length > 0 && (
           <section className={styles.filmsSection} aria-label="Full films">
             <div className={styles.container}>
               <div className={styles.filmsHead}>
@@ -255,7 +269,7 @@ export default async function DisciplineDetailPage({ params }: PageProps) {
                 </h2>
               </div>
               <div className={styles.filmsGrid}>
-                {discipline.films.map((f) => (
+                {films.map((f) => (
                   <figure key={f.youtubeId} className={styles.film}>
                     <div className={styles.filmFrame}>
                       <iframe
