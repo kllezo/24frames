@@ -542,8 +542,8 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
       "Audio is recorded on 32-bit float wireless systems, ensuring sacred Vedic mantras, emotional parental toasts, and delicate acoustic performances are preserved with pristine clarity.",
       "Color grading is performed in DaVinci Resolve using our proprietary custom 24F film emulsion look, honoring organic skin tones while lending timeless celluloid warmth."
     ],
-    heroImage: "/images/disciplines/cinema/IMG_6319-wf.jpg",
-    heroFocus: "50% 96%",
+    heroImage: "/images/disciplines/cinema/IMG_6469-wf.jpg",
+    heroFocus: "50% 50%",
     heroAspect: "cinematic",
     href: "/disciplines/cinema",
     metadata: {

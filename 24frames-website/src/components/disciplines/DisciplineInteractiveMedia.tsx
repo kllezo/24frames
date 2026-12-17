@@ -150,10 +150,24 @@ export default function DisciplineInteractiveMedia({
   const featuredVideo = videos && videos.length > 0 ? videos[0] : null;
   const secondaryVideos = videos && videos.length > 1 ? videos.slice(1) : [];
 
+  /* Editorial mosaic: blocks of five — one feature frame beside four smaller
+     ones, the feature alternating sides; a short final block shares the
+     row evenly. */
+  const tileClass = (i: number) => {
+    // A single frame left over would sit alone: lay the last six out as two rows of three.
+    if (gallery.length >= 6 && gallery.length % 5 === 1 && i >= gallery.length - 6) return styles.tail3;
+    const block = Math.floor(i / 5);
+    const pos = i % 5;
+    const left = gallery.length - block * 5;
+    if (left < 5) return styles[`tail${Math.min(left, 4)}`];
+    if (pos === 0) return block % 2 ? styles.featureRight : styles.featureLeft;
+    return styles.tileSmall;
+  };
+
   const renderGalleryCard = (item: DisciplineGalleryImage, originalIndex: number) => (
     <article
       key={item.id}
-      className={styles.galleryCard}
+      className={`${styles.galleryCard} ${tileClass(originalIndex) ?? ""}`}
       onClick={() => setActiveImageIndex(originalIndex)}
       role="button"
       tabIndex={0}

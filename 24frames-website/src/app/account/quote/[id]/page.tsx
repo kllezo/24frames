@@ -40,6 +40,7 @@ export default async function ClientQuotePage({ params }: { params: Promise<{ id
         manager,
         unshared: view.unshared,
         deliverables: q.deliverables ?? null,
+        coupleShoot: q.coupleShoot ?? null,
       }}
     />
   );

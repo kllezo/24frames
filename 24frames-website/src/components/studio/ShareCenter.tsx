@@ -11,13 +11,14 @@
      sends the document; logged as "accepted by WhatsApp".
    ============================================================ */
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./proposal.module.css";
 import base from "./studio.module.css";
 import ProposalPreview, { downloadBlob, useProposalPdf } from "./ProposalPreview";
 import { buildWhatsAppMessage, toWhatsAppDigits, whatsAppLink } from "@/lib/commission/message";
 import { formatTimestamp } from "@/lib/commission/format";
 import type { CommissionRecord, ShareActivity } from "@/lib/commission/types";
+import type { CoupleShoot, Deliverable } from "@/lib/commission/deliverables";
 
 const STATUS_LABEL: Record<ShareActivity["status"], string> = {
   completed: "Done",
@@ -34,18 +35,43 @@ const CHANNEL_LABEL: Record<ShareActivity["channel"], string> = {
   message_copied: "Message copied",
 };
 
+interface DeskState {
+  status: string;
+  finalPrice: number | null;
+  deliverables: Deliverable[] | null;
+  coupleShoot: CoupleShoot | null;
+  updatedAt: string;
+}
+
 export default function ShareCenter({ record }: { record: CommissionRecord }) {
   const config = record.configSnapshot;
+  // The desk may have agreed a price or tailored the deliverables / couple shoot since — share the latest.
+  const [desk, setDesk] = useState<DeskState | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/studio/commissions/${record.id}/desk`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { desk?: DeskState | null } | null) => {
+        if (live && d?.desk) setDesk(d.desk);
+      })
+      .catch(() => null);
+    return () => {
+      live = false;
+    };
+  }, [record.id]);
   const input = useMemo(
     () => ({
       draft: record.draft,
       quote: record.quote,
       config,
       reference: record.reference,
-      issuedAt: record.createdAt,
+      issuedAt: desk?.updatedAt ?? record.createdAt,
       consultant: record.consultant,
+      finalPrice: desk?.finalPrice ?? null,
+      deliverables: desk?.deliverables ?? null,
+      coupleShoot: desk?.coupleShoot ?? null,
     }),
-    [record, config],
+    [record, config, desk],
   );
   const { state, render } = useProposalPdf(input);
   const [activity, setActivity] = useState<ShareActivity[]>(record.activity);
@@ -54,7 +80,7 @@ export default function ShareCenter({ record }: { record: CommissionRecord }) {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [linking, setLinking] = useState(false);
 
-  const message = buildWhatsAppMessage(record.draft, record.quote, config, record.reference);
+  const message = buildWhatsAppMessage(record.draft, record.quote, config, record.reference, desk?.finalPrice ?? null);
   const coupleDigits = toWhatsAppDigits(recipient);
   const canNativeShare =
     typeof navigator !== "undefined" &&

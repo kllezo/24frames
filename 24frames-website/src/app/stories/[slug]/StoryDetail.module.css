@@ -592,7 +592,7 @@
   background: var(--color-surface, #FFFFFF);
   border-top: 1px solid var(--color-border, #E4DED2);
   border-bottom: 1px solid var(--color-border, #E4DED2);
-  padding: clamp(3.75rem, 7.5vw, 6.25rem) 0;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
 }
 
 .storyNavGrid {

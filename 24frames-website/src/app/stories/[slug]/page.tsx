@@ -215,9 +215,9 @@ export default async function StoryDetailPage({ params }: PageProps) {
                   aria-label={`Previous story: ${prevStory.title}`}
                 >
                   <picture className={styles.navCover} aria-hidden="true">
-                    <source type="image/webp" srcSet={prevStory.coverWebp} />
+                    <source type="image/webp" srcSet={`/images/stories/${prevStory.slug}/nav.webp`} />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={prevStory.coverImage} alt="" loading="lazy" decoding="async" style={{ objectPosition: prevStory.coverPosition }} />
+                    <img src={`/images/stories/${prevStory.slug}/nav.jpg`} alt="" loading="lazy" decoding="async" />
                   </picture>
                   <span className={styles.navShade} aria-hidden="true" />
                   <span className={styles.navDirection}>← Previous Story</span>
@@ -233,9 +233,9 @@ export default async function StoryDetailPage({ params }: PageProps) {
                   aria-label={`Next story: ${nextStory.title}`}
                 >
                   <picture className={styles.navCover} aria-hidden="true">
-                    <source type="image/webp" srcSet={nextStory.coverWebp} />
+                    <source type="image/webp" srcSet={`/images/stories/${nextStory.slug}/nav.webp`} />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={nextStory.coverImage} alt="" loading="lazy" decoding="async" style={{ objectPosition: nextStory.coverPosition }} />
+                    <img src={`/images/stories/${nextStory.slug}/nav.jpg`} alt="" loading="lazy" decoding="async" />
                   </picture>
                   <span className={styles.navShade} aria-hidden="true" />
                   <span className={styles.navDirection}>Next Story →</span>

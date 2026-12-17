@@ -1081,3 +1081,17 @@
   font-size: 0.7812rem !important;
   color: rgba(20, 30, 28, 0.62) !important;
 }
+
+.cardNoticeActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.7rem;
+}
+
+.cardPriceWas {
+  font-size: 1rem;
+  color: var(--sage, #7a8a80);
+  text-decoration-thickness: 1px;
+}

@@ -445,18 +445,18 @@ export default function TheCollection({ isDedicatedRoute = false }: TheCollectio
                             <>
                               <source
                                 type="image/avif"
-                                srcSet="/images/disciplines/cinema/IMG_6319-wf.avif 1400w"
+                                srcSet="/images/disciplines/cinema/IMG_6289-wf.avif 1400w"
                                 sizes="(max-width: 768px) 100vw, 33vw"
                               />
                               <source
                                 type="image/webp"
-                                srcSet="/images/disciplines/cinema/IMG_6319-wf.webp 1400w"
+                                srcSet="/images/disciplines/cinema/IMG_6289-wf.webp 1400w"
                                 sizes="(max-width: 768px) 100vw, 33vw"
                               />
                             </>
                           )}
                           <img
-                            src="/images/disciplines/cinema/IMG_6319-wf.jpg"
+                            src="/images/disciplines/cinema/IMG_6289-wf.jpg"
                             alt={discipline.title}
                             className={styles.cinemaFullImg}
                             loading="lazy"
@@ -469,11 +469,11 @@ export default function TheCollection({ isDedicatedRoute = false }: TheCollectio
                           {!hasError && (
                             <source
                               type="image/webp"
-                              srcSet="/images/disciplines/cinema/IMG_6319-bottom-30-wf.webp"
+                              srcSet="/images/disciplines/cinema/IMG_6289-wf.webp"
                             />
                           )}
                           <img
-                            src={hasError ? discipline.fallbackImage : "/images/disciplines/cinema/IMG_6319-bottom-30-wf.jpg"}
+                            src={hasError ? discipline.fallbackImage : "/images/disciplines/cinema/IMG_6289-wf.jpg"}
                             alt={discipline.title}
                             className={styles.cinemaCropImg}
                             loading="lazy"

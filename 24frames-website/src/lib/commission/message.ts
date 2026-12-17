@@ -11,6 +11,7 @@ export function buildWhatsAppMessage(
   quote: CommissionQuote,
   config: StudioConfig,
   reference: string | null,
+  finalPrice: number | null = null,
 ): string {
   const names = coupleNames(draft.couple);
   const date = weddingDateLabel(draft.couple, formatDateLong);
@@ -55,7 +56,12 @@ export function buildWhatsAppMessage(
   L.push(`Post-production: ${formatINR(pp.finalFee)}${pp.overridden ? " (adjusted)" : ""}`);
   for (const c of quote.charges) L.push(`${c.label}: ${formatINR(c.amount)}`);
   if (quote.tax) L.push(`${quote.tax.label} (${quote.tax.ratePercent}%): ${formatINR(quote.tax.amount)}`);
-  L.push(`*Estimated total: ${formatINR(quote.grandTotal)}*`);
+  if (finalPrice && finalPrice > 0 && finalPrice !== quote.grandTotal) {
+    L.push(`Estimated total: ~${formatINR(quote.grandTotal)}~`);
+    L.push(`*${finalPrice < quote.grandTotal ? "Discounted price" : "Agreed price"}: ${formatINR(finalPrice)}*`);
+  } else {
+    L.push(`*Estimated total: ${formatINR(quote.grandTotal)}*`);
+  }
   if (quote.illustrative) L.push(`_Illustrative pricing — to be confirmed by 24 Frames._`);
   L.push("");
   L.push(config.proposal.closingMessage);

@@ -49,8 +49,10 @@ async function clientFor(record: CommissionRecord, manager: PortalAccount | null
   }
   const phone = digits(c.phone);
   if (phone.length >= 6) {
+    // The same phone is the same couple — unless the quote carries a different real email.
     const found = (await listClients()).find((a) => digits(a.phone) === phone);
-    if (found) return found;
+    const placeholder = found?.email.endsWith("@no-email.invalid") ?? false;
+    if (found && (!realEmail || placeholder)) return found;
   }
   // No email on the quote (or it belongs to a team member): a placeholder
   // address that can never receive mail or be used to sign in.

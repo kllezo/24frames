@@ -7,7 +7,7 @@
   position: relative;
   width: 100%;
   background-color: #FAF7F0;
-  padding: clamp(5.5rem, 9.5vw, 9rem) 0;
+  padding: clamp(5.5rem, 9.5vw, 9rem) 0 clamp(3rem, 5vw, 4.5rem);
   scroll-margin-top: 6.25rem;
   border-top: 1px solid rgba(9, 69, 62, 0.08);
 }
@@ -155,7 +155,7 @@
 /* ── 2X HERO EXHIBITION CENTERPIECE SPREAD (FRAME 07) ── */
 .centerpieceSpread {
   width: 100%;
-  margin: clamp(3.5rem, 6.5vw, 6rem) 0;
+  margin: clamp(3.5rem, 6.5vw, 6rem) 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -661,3 +661,6 @@
 /* The couple's film, in place of the centerpiece still */
 .filmFrameWrap { aspect-ratio: 16 / 9; height: auto; background: #000; cursor: default; }
 .filmIframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+/* Frames after the centerpiece keep their breathing room */
+.centerpieceSpread + .desktopStaggeredView { margin-top: clamp(3.5rem, 6.5vw, 6rem); }

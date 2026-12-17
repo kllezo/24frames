@@ -232,6 +232,7 @@ function QuoteCard({
               {dlNotice.note && <span> — “{dlNotice.note}”</span>}
             </p>
             <p className={px.cardNoticeFine}>Your quotation PDF has been updated with the changes.</p>
+            <div className={px.cardNoticeActions}>
             {ready && (
               <button
                 type="button"
@@ -246,6 +247,7 @@ function QuoteCard({
               </button>
             )}
             <button type="button" className={base.btnText} onClick={markSeen}>Got it</button>
+            </div>
           </div>
         )}
       </div>
@@ -254,7 +256,7 @@ function QuoteCard({
         {ready ? (
           <p className={px.cardPrice}>
             {q.finalPrice !== null && q.finalPrice < q.quote.grandTotal && (
-              <s className={px.cardNoticeFine}>{formatINR(q.quote.grandTotal)}</s>
+              <s className={px.cardPriceWas}>{formatINR(q.quote.grandTotal)}</s>
             )}
             {formatINR(q.finalPrice ?? q.quote.grandTotal)}
             <small>{q.finalPrice !== null && q.finalPrice < q.quote.grandTotal ? "Your discounted price" : "Your quotation"}</small>
