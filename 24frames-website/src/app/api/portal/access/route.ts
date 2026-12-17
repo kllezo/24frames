@@ -13,7 +13,7 @@ async function withAccount(a: StaffAccess) {
   return {
     ...a,
     account: acc
-      ? { name: acc.name, phone: acc.phone, createdAt: acc.createdAt, lastLoginAt: acc.lastLoginAt, role: acc.role }
+      ? { id: acc.id, name: acc.name, phone: acc.phone, createdAt: acc.createdAt, lastLoginAt: acc.lastLoginAt, role: acc.role }
       : null,
   };
 }

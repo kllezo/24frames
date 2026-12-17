@@ -31,6 +31,36 @@ function ClientProposal({ config, draft, quote, go, consultant, portal }: StageP
   async function send() {
     setBusy(true);
     setError(null);
+    if (portal!.staff) {
+      // The desk's copy of the quotation is updated in place — no duplicate is created.
+      try {
+        const res = await fetch(`/api/portal/quotes/${portal!.quoteId}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "revise", draft }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { error?: string; issues?: { message: string }[] };
+        if (res.ok) {
+          try {
+            sessionStorage.removeItem(`tf-desk-quote-${portal!.quoteId}`);
+          } catch {
+            /* storage unavailable */
+          }
+          window.location.assign(`/desk?q=${portal!.quoteId}&revised=1`);
+          return;
+        }
+        if (res.status === 401) {
+          window.location.assign("/desk/login");
+          return;
+        }
+        setError([data.error ?? `Could not save (${res.status}).`, ...(data.issues?.map((i) => i.message) ?? [])].join(" "));
+      } catch {
+        setError("The server could not be reached. Nothing was changed — please try again.");
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     try {
       const res = await fetch(`/api/portal/quotes/${portal!.quoteId}`, {
         method: "POST",
@@ -84,7 +114,16 @@ function ClientProposal({ config, draft, quote, go, consultant, portal }: StageP
               <ul>{messages.map((m) => <li key={m}>{m}</li>)}</ul>
             </div>
           ) : null}
-          {portal!.editable ? (
+          {portal!.staff ? (
+            <>
+              <button className={`${base.btnPrimaryLg} ${styles.submitBtn}`} onClick={send} disabled={busy || messages.length > 0}>
+                {busy ? "Saving…" : "Save to the desk quotation"}
+              </button>
+              <p className={st.muted}>
+                Updates {portal!.reference} in place. If the estimate changes, the quotation returns to sales to be priced and sent again.
+              </p>
+            </>
+          ) : portal!.editable ? (
             <button className={`${base.btnPrimaryLg} ${styles.submitBtn}`} onClick={send} disabled={busy || messages.length > 0}>
               {busy ? "Sending…" : alreadySent ? `Send my changes to ${portal!.manager?.name.split(" ")[0] ?? "24 Frames"}` : "Send to 24 Frames"}
             </button>

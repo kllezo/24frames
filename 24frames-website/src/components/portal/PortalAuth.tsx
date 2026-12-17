@@ -7,7 +7,7 @@ import base from "../studio/studio.module.css";
 import qx from "../studio/quotes/quotes.module.css";
 import px from "./portal.module.css";
 
-type Mode = "login" | "signup" | "setup" | "activate";
+type Mode = "login" | "signup" | "setup" | "activate" | "recover";
 
 /* One sign-in surface for the whole portal.
    · clients: sign in or create an account to compose their quotation
@@ -82,12 +82,14 @@ export default function PortalAuth({
       signup: { kicker: "Begin your commission", title: <>Every frame begins <em>with a conversation.</em></>, cta: "Create my account" },
       setup: { kicker: "", title: null, cta: "" },
       activate: { kicker: "", title: null, cta: "" },
+      recover: { kicker: "", title: null, cta: "" },
     },
     staff: {
       login: { kicker: "The team desk", title: <>Every quotation, <em>in one place.</em></>, cta: "Enter the desk" },
       signup: { kicker: "", title: null, cta: "" },
       setup: { kicker: "First visit", title: <>Set up the <em>founder account.</em></>, cta: "Create founder account" },
       activate: { kicker: "Authorised by the founder", title: <>Activate your <em>desk access.</em></>, cta: "Activate my access" },
+      recover: { kicker: "Founder account", title: <>Reset with the <em>access PIN.</em></>, cta: "Set new password" },
     },
   }[audience][mode];
 
@@ -154,6 +156,12 @@ export default function PortalAuth({
             </button>
           </div>
         )}
+        {mode === "recover" && (
+          <p className={qx.fine}>
+            For the founder account: your email, the access PIN and a new password.{" "}
+            <button type="button" className={base.btnText} onClick={() => setMode("login")}>Back to sign-in</button>
+          </p>
+        )}
         {mode === "activate" && (
           <p className={qx.fine}>Use the exact email the founder authorised. Unauthorised emails can&apos;t get in.</p>
         )}
@@ -192,10 +200,28 @@ export default function PortalAuth({
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             required
           />
-          <span>{mode === "login" ? "Password" : "Choose a password"}</span>
+          <span>{mode === "login" ? "Password" : mode === "recover" ? "New password" : "Choose a password"}</span>
         </label>
         {mode !== "login" && <p className={qx.fine}>At least 8 characters, with letters and a number.</p>}
-        {mode === "setup" && (
+        {mode === "login" && (
+          <details className={px.forgot}>
+            <summary>Forgot your password?</summary>
+            {audience === "client" ? (
+              <p>
+                Message us and your relationship manager will send you a secure reset link.{" "}
+                <a href="https://wa.me/919160656734?text=Hi%2024%20Frames%2C%20I%20need%20a%20password%20reset%20link%20for%20my%20account." target="_blank" rel="noreferrer">
+                  Ask on WhatsApp
+                </a>
+              </p>
+            ) : (
+              <p>
+                Team members: ask the founder for a reset link — it&apos;s on the Access page of the desk. Founder:{" "}
+                <button type="button" className={base.btnText} onClick={() => setMode("recover")}>reset with the access PIN</button>.
+              </p>
+            )}
+          </details>
+        )}
+        {(mode === "setup" || mode === "recover") && (
           <label className={cx.lux}>
             <input type="password" inputMode="numeric" value={f.pin} onChange={set("pin")} placeholder=" " maxLength={32} autoComplete="off" required />
             <span>Access PIN</span>

@@ -40,7 +40,7 @@ export default function CommissionStudio({
   const [config, setConfig] = useState(initialConfig);
   const { state, quote, actions } = useStudioStore(
     config,
-    portal ? { storageKey: `tf-portal-quote-${portal.quoteId}`, initialDraft: portal.initialDraft } : {},
+    portal ? { storageKey: `${portal.staff ? "tf-desk-quote" : "tf-portal-quote"}-${portal.quoteId}`, initialDraft: portal.initialDraft } : {},
   );
   const [confirmReset, setConfirmReset] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -145,7 +145,14 @@ export default function CommissionStudio({
           )}
           {names && <span className={styles.topbarNames}>{names}</span>}
         </div>
-        {portal ? (
+        {portal?.staff ? (
+          <nav className={styles.topbarActions} aria-label="Desk">
+            <span className={styles.consultant}>Editing for {portal.clientName}</span>
+            <a className={styles.btnGhost} href={`/desk?q=${portal.quoteId}`} data-no-transition>
+              Back to the desk
+            </a>
+          </nav>
+        ) : portal ? (
           <nav className={styles.topbarActions} aria-label="Your account">
             <PortalSync portal={portal} draft={state.draft} />
             <a className={styles.btnGhost} href="/account" data-no-transition>
@@ -188,7 +195,7 @@ export default function CommissionStudio({
         )}
       </header>
 
-      {portal && !portal.editable && <LockBar portal={portal} />}
+      {portal && !portal.staff && !portal.editable && <LockBar portal={portal} />}
 
       {storageIssue && (
         <div className={styles.banner} role="alert">

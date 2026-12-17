@@ -173,7 +173,7 @@ export interface DeskNotification {
   id: string;
   to: string;
   at: string;
-  kind: "rm_changed" | "lead_assigned" | "lead_removed" | "booking" | "target" | "price_link" | "enquiry" | "deliverables";
+  kind: "rm_changed" | "lead_assigned" | "lead_removed" | "booking" | "target" | "price_link" | "enquiry" | "deliverables" | "quote_sent";
   text: string;
   quoteId?: string | null;
   clientId?: string | null;

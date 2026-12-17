@@ -18,7 +18,7 @@ const clientKey = (r: Request) =>
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Body = {
-  action?: "login" | "signup" | "setup" | "activate";
+  action?: "login" | "signup" | "setup" | "activate" | "recover";
   location?: string;
   email?: string;
   password?: string;
@@ -136,6 +136,20 @@ export async function POST(request: Request) {
       attempts.delete(key);
       const account = await createAccount({ role: "owner", name, email, phone: (b.phone ?? "").trim(), superadmin: true, passwordHash: await hashPassword(password), createdBy: null });
       return signedIn(account, 201);
+    }
+
+    /* The founder forgot their password: the server's access PIN proves it's them. */
+    if (b?.action === "recover") {
+      const pin = process.env.STUDIO_PIN;
+      if (!pin || pin.length < 4) return json({ error: "PIN recovery needs STUDIO_PIN to be configured." }, 503);
+      if (!safeEqual((b.pin ?? "").trim(), pin)) return fail("That access PIN isn't right.");
+      const account = EMAIL.test(email) ? await findAccountByEmail(email) : null;
+      if (!account || account.role !== "owner" || !account.active) return fail("That email isn't a founder account.");
+      const problem = passwordProblem(password);
+      if (problem) return json({ error: problem }, 422);
+      attempts.delete(key);
+      const updated = (await updateAccount(account.id, { passwordHash: await hashPassword(password), lastLoginAt: new Date().toISOString() })) ?? account;
+      return signedIn(updated);
     }
 
     /* A team member whose email the superadmin has authorised sets their own password. */

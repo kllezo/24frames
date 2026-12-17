@@ -12,6 +12,7 @@ import { DEFAULT_COUPLE_SHOOT, DEFAULT_DELIVERABLES, MAX_DELIVERABLES, type Coup
 import CommissionSheet from "../studio/CommissionSheet";
 import DeskTop from "./DeskTop";
 import { downloadBlob, useProposalPdf } from "../studio/ProposalPreview";
+import { SITE_URL } from "@/lib/site";
 import { formatDateLong, formatINR, formatTimeRange, plural } from "@/lib/commission/format";
 import { coupleNames, eventDisplayName, weddingDateLabel } from "@/lib/commission/model";
 import { planningTitles } from "@/lib/commission/planning";
@@ -76,7 +77,7 @@ const ACTION_LABEL: Record<string, string> = {
   created: "Started the quotation",
   saved: "Saved",
   submitted: "Sent it to 24 Frames",
-  revised: "Revised the selections",
+  revised: "Changed the selections",
   priced: "Set the price",
   sent_for_approval: "Sent to the founder for approval",
   approved: "Approved",
@@ -342,12 +343,17 @@ export function Detail({
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [wantPdf, setWantPdf] = useState(false);
+  const [revisedJustNow] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const sp = new URLSearchParams(window.location.search);
+    return sp.get("revised") === "1" && sp.get("q") === q.id;
+  });
   const numeric = Math.round(Number(price.replace(/[^\d.]/g, "")) || 0);
   const delta = numeric - estimate;
   const pct = estimate ? (delta / estimate) * 100 : 0;
   const editingPrice = q.status === "submitted" || q.status === "rejected";
-  // The founder can revise the price at any stage until the booking is confirmed.
-  const founderRevise = me.role === "owner" && !q.lost && ["pending_approval", "approved", "sent"].includes(q.status);
+  // Sales and the founder can revise the price at any stage until the booking is confirmed.
+  const founderRevise = !q.lost && ["pending_approval", "approved", "sent"].includes(q.status);
   const savedPrice = q.finalPrice ?? estimate;
   const typing = (editingPrice || founderRevise) && numeric > 0 && numeric !== savedPrice;
   const { state } = useProposalPdf(
@@ -427,6 +433,14 @@ export function Detail({
       <ManagerRow q={q} me={me} staff={staff} onDone={onReload} />
       <Outcome q={q} busy={busy} act={act} />
       <Brief q={q} config={config} />
+      {!q.lost && q.status !== "draft" && q.status !== "accepted" && (
+        <div className={px.actions}>
+          <a className={base.btnSecondary} href={`/desk/quote/${q.id}/edit`} data-no-transition>
+            Edit selections — occasions, crew, delivery
+          </a>
+          {revisedJustNow && <span className={px.ok}>Selections saved to this quotation.</span>}
+        </div>
+      )}
       <Consultations q={q} busy={busy} act={act} />
 
       {/* Price & decision */}
@@ -474,7 +488,7 @@ export function Detail({
               </span>
             </div>
             <label className={px.field}>
-              <span>Note for the founder</span>
+              <span>Note (the founder sees it on the desk)</span>
               <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What you agreed with the client, and why this price." />
             </label>
             <label className={px.check}>
@@ -485,14 +499,30 @@ export function Detail({
               <button className={base.btnSecondary} disabled={busy} onClick={() => act("price", { finalPrice: numeric, note }, "Price saved.")}>
                 Save price
               </button>
+              {me.role !== "owner" && (
+                <button
+                  className={base.btnSecondary}
+                  disabled={busy || numeric <= 0}
+                  onClick={() => act("send_for_approval", { finalPrice: numeric, note }, "Sent to the founder for a second look.")}
+                >
+                  Ask the founder first
+                </button>
+              )}
               <button
                 className={base.btnPrimary}
                 disabled={busy || !confirmed || numeric <= 0}
-                onClick={() => act("send_for_approval", { finalPrice: numeric, note }, "Sent to the founder.")}
+                onClick={() =>
+                  act(
+                    "send_to_client",
+                    { finalPrice: numeric === estimate ? null : numeric, note },
+                    "Sent — the client can see the quotation and PDF now, and the founder has been notified.",
+                  )
+                }
               >
-                Send to founder for approval
+                Send to client
               </button>
             </div>
+            {!confirmed && <p className={qx.fine}>Tick the confirmation above to send it to the client.</p>}
           </>
         )}
 
@@ -548,7 +578,18 @@ export function Detail({
                 </div>
               </>
             ) : (
-              <p className={qx.fine}>With the founder for approval.</p>
+              <>
+                <p className={qx.fine}>With the founder for a second look — you don&apos;t have to wait.</p>
+                <div className={px.actions}>
+                  <button
+                    className={base.btnPrimary}
+                    disabled={busy}
+                    onClick={() => act("send_to_client", { finalPrice: q.finalPrice, note: "" }, "Sent — the client can see the quotation and PDF now, and the founder has been notified.")}
+                  >
+                    Send to client now
+                  </button>
+                </div>
+              </>
             )}
           </>
         )}
@@ -561,8 +602,8 @@ export function Detail({
 
         {q.status === "approved" && (
           <div className={px.actions}>
-            <button className={base.btnPrimary} disabled={busy} onClick={() => act("forward", { note: "" }, "Shared with the client.")}>
-              Share with the client
+            <button className={base.btnPrimary} disabled={busy} onClick={() => act("send_to_client", { finalPrice: q.finalPrice, note: "" }, "Sent — the client can see the quotation and PDF now.")}>
+              Send to client
             </button>
           </div>
         )}
@@ -582,6 +623,20 @@ export function Detail({
           </div>
         )}
 
+        {q.status === "sent" && wa && (
+          <div className={px.actions}>
+            <a
+              className={base.btnSecondary}
+              href={`https://wa.me/${wa.length === 10 ? `91${wa}` : wa}?text=${encodeURIComponent(
+                `Hi ${coupleNames(c, q.clientName)}, your 24 Frames quotation (${q.reference}) is ready — ${formatINR(q.finalPrice ?? estimate)}. View it and download the PDF here: ${SITE_URL}/account`,
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Tell the client on WhatsApp
+            </a>
+          </div>
+        )}
         <div className={px.actions}>
           <button
             className={base.btnGhost}
@@ -601,6 +656,18 @@ export function Detail({
 
       {q.status !== "draft" && !q.lost && <DeliverablesEditor q={q} busy={busy} act={act} />}
       {q.status !== "draft" && !q.lost && <CoupleShootEditor q={q} busy={busy} act={act} />}
+      {q.status !== "draft" && (
+        <div className={px.actions}>
+          <button
+            className={base.btnPrimary}
+            onClick={() => (state.status === "ready" ? downloadBlob(state.blob, state.filename) : setWantPdf(true))}
+            disabled={state.status === "rendering"}
+          >
+            {state.status === "rendering" ? "Preparing the new PDF…" : state.status === "ready" ? "Download the new PDF" : "Prepare the PDF"}
+          </button>
+          <span className={qx.fine}>With the latest price, deliverables and couple shoot.</span>
+        </div>
+      )}
 
       <section className={px.sheet}>
         <CommissionSheet config={config} draft={q.draft} quote={q.quote} reference={q.reference} />

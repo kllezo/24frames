@@ -324,7 +324,7 @@ export async function listAccounts(): Promise<PortalAccount[]> {
 
 /* ---------------- documents (notifications, follow-ups, links, settings) ---------------- */
 
-export type DocKind = "notification" | "followup" | "pricelink" | "settings";
+export type DocKind = "notification" | "followup" | "pricelink" | "settings" | "reset";
 
 export async function listDocs<T>(kind: DocKind): Promise<T[]> {
   if (pgEnabled()) {

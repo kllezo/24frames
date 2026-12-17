@@ -1,5 +1,7 @@
 "use client";
 
+import ResetLinkButton from "./ResetLinkButton";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import cx from "../studio/cinema.module.css";
 import base from "../studio/studio.module.css";
@@ -10,7 +12,7 @@ import { formatDateLong } from "@/lib/commission/format";
 import type { PublicAccount, StaffAccess } from "@/lib/portal/types";
 
 type Entry = StaffAccess & {
-  account: { name: string; phone: string; createdAt: string; lastLoginAt: string | null; role: string } | null;
+  account: { id: string; name: string; phone: string; createdAt: string; lastLoginAt: string | null; role: string } | null;
 };
 
 const when = (iso: string | null) => (iso ? formatDateLong(iso.slice(0, 10)) : "—");
@@ -143,7 +145,10 @@ export default function AccessManager({ me }: { me: PublicAccount }) {
                     </td>
                     <td>
                       {e.active ? (
-                        <button className={base.btnGhost} onClick={() => setActive(e, false)}>Revoke</button>
+                        <>
+                          <button className={base.btnGhost} onClick={() => setActive(e, false)}>Revoke</button>
+                          {e.account && e.account.role !== "owner" && <ResetLinkButton accountId={e.account.id} name={e.account.name} phone={e.account.phone} />}
+                        </>
                       ) : (
                         <button className={base.btnSecondary} onClick={() => setActive(e, true)}>Restore</button>
                       )}

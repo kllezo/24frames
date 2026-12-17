@@ -1,5 +1,7 @@
 "use client";
 
+import ResetLinkButton from "./ResetLinkButton";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import cx from "../studio/cinema.module.css";
 import base from "../studio/studio.module.css";
@@ -344,6 +346,7 @@ function ClientDrawer({
               )}
               {client.location && <> · {client.location}</>} · RM {client.managerName ?? "not assigned"}
             </p>
+            {(me.role === "owner" || client.managerId === me.id) && <ResetLinkButton accountId={client.id} name={client.name} phone={client.phone} />}
           </div>
           <button className={ix.closeBtn} onClick={onClose}>
             Close

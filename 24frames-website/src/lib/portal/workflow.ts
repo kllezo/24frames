@@ -1,7 +1,7 @@
 /* The quotation journey as one pure function, so every route applies
    exactly the same rules:
      client   save · submit · share_update · accept
-     sales    price · send_for_approval · forward · assign · log_consultation · seen
+     sales    price · send_to_client · send_for_approval (optional) · forward · log_consultation · seen
      owner    everything sales can do, plus approve · reject            */
 
 import type { CoupleShoot, Deliverable } from "@/lib/commission/deliverables";
@@ -25,6 +25,8 @@ export type QuoteAction =
   | { type: "accept" }
   | { type: "price"; finalPrice: number | null; note: string }
   | { type: "send_for_approval"; finalPrice: number | null; note: string }
+  | { type: "send_to_client"; finalPrice: number | null; note: string }
+  | { type: "revise"; draft: CommissionDraft; quote: CommissionQuote; configVersion: number }
   | { type: "approve"; comment: string }
   | { type: "reject"; comment: string }
   | { type: "forward"; note: string }
@@ -85,6 +87,12 @@ export function applyAction(
     ...q.history,
     { at: now, by: by.name, role: by.role, ...entry },
   ];
+  // A client notice keeps earlier changes they haven't read yet.
+  const notice = (text: string) => {
+    const prev = q.deliverablesUpdate && !q.deliverablesUpdate.seenByClient ? q.deliverablesUpdate.note : "";
+    const parts = [...prev.split(" · ").filter((p) => p && p !== text && !(p.startsWith("Your price is now") && text.startsWith("Your price is now"))), text];
+    return { at: now, by: by.name, note: parts.join(" · ").slice(-600), seenByClient: false };
+  };
   const cleanPrice = (p: number | null) => (p === null ? null : Math.round(Math.min(Math.max(p, 0), MAX_PRICE)));
 
   if (isClient && q.clientId !== by.id) return new Error("This quotation belongs to another account.");
@@ -149,23 +157,22 @@ export function applyAction(
     }
     case "price": {
       if (!isStaff) return new Error("Only the 24 Frames team can set the price.");
-      // Sales price the quotation while it's with them; the founder can revise it at any stage until it's booked.
+      // Sales and the founder can revise the price at any stage until it's booked.
       const founder = by.role === "owner";
-      const open = founder ? ["submitted", "rejected", "pending_approval", "approved", "sent"] : ["submitted", "rejected"];
-      if (!open.includes(q.status) || q.lost) {
-        return new Error(founder ? "The price can't be changed once the booking is confirmed." : "The price can be changed while the quotation is with sales.");
-      }
+      const open = ["submitted", "rejected", "pending_approval", "approved", "sent"];
+      if (q.lost) return new Error("This enquiry was marked lost — revive it first.");
+      if (!open.includes(q.status)) return new Error("The price can't be changed once the booking is confirmed.");
       const price = cleanPrice(action.finalPrice);
       const withClient = q.status === "sent";
       const shown = price ?? q.quote.grandTotal;
       return {
         ...q,
         finalPrice: price,
-        salesNote: founder && q.status !== "submitted" && q.status !== "rejected" ? q.salesNote : action.note.slice(0, 2000),
+        salesNote: q.status !== "submitted" && q.status !== "rejected" ? q.salesNote : action.note.slice(0, 2000),
         salesOwner: founder ? q.salesOwner ?? by.name : by.name,
         // A quotation the client already has tells them the price changed.
         deliverablesUpdate: withClient
-          ? { at: now, by: by.name, note: `Your price is now ₹${shown.toLocaleString("en-IN")}.`, seenByClient: false }
+          ? notice(`Your price is now ₹${shown.toLocaleString("en-IN")}.`)
           : q.deliverablesUpdate,
         history: log({ action: "priced", price: shown, note: action.note.slice(0, 500) || undefined }),
         updatedAt: now,
@@ -186,6 +193,64 @@ export function applyAction(
         decidedBy: null,
         decidedAt: null,
         history: log({ action: "sent_for_approval", price: price ?? q.quote.grandTotal, note: action.note.slice(0, 500) || undefined }),
+        updatedAt: now,
+      };
+    }
+    case "revise": {
+      // The team changes the selections (occasions, crew, delivery) from the desk.
+      if (!isStaff) return new Error("Only the 24 Frames team edits selections from the desk.");
+      if (q.lost) return new Error("This enquiry was marked lost — revive it first.");
+      if (q.status === "draft") return new Error("The client is still composing this quotation.");
+      if (q.status === "accepted") return new Error("This booking is confirmed — its selections can't be changed here.");
+      if (sameSelections(q.draft, action.draft)) return q;
+      const priceChanged = action.quote.grandTotal !== q.quote.grandTotal;
+      // A new estimate needs a fresh price: the quotation returns to sales.
+      const back = priceChanged && q.status !== "submitted";
+      return {
+        ...q,
+        draft: action.draft,
+        quote: action.quote,
+        configVersion: action.configVersion,
+        status: back ? "submitted" : q.status,
+        finalPrice: priceChanged ? null : q.finalPrice,
+        founderComment: back ? "" : q.founderComment,
+        decidedBy: back ? null : q.decidedBy,
+        decidedAt: back ? null : q.decidedAt,
+        revision: (q.revision ?? 0) + 1,
+        sharedRevision: (q.revision ?? 0) + 1,
+        attention: null,
+        history: log({
+          action: "revised",
+          price: action.quote.grandTotal,
+          note: back ? "Selections changed on the desk — back with sales to price and send again." : "Selections changed on the desk.",
+        }),
+        updatedAt: now,
+      };
+    }
+    case "send_to_client": {
+      // Sales send the quotation straight to the client; the founder is notified, not asked.
+      if (!isStaff) return new Error("Only the 24 Frames team can send the quotation.");
+      if (q.lost) return new Error("This enquiry was marked lost — revive it first.");
+      if (!["submitted", "rejected", "pending_approval", "approved"].includes(q.status)) {
+        return new Error(q.status === "sent" ? "The client already has this quotation." : "This quotation can't be sent right now.");
+      }
+      const price = cleanPrice(action.finalPrice);
+      const shown = price ?? q.quote.grandTotal;
+      const note = action.note.slice(0, 2000);
+      return {
+        ...q,
+        status: "sent",
+        finalPrice: price,
+        salesNote: note || q.salesNote,
+        salesOwner: q.salesOwner ?? by.name,
+        attention: null,
+        deliverablesUpdate: {
+          at: now,
+          by: by.name,
+          note: `Your quotation is ready — ₹${shown.toLocaleString("en-IN")}.`,
+          seenByClient: false,
+        },
+        history: log({ action: "forwarded", price: shown, note: note.slice(0, 500) || undefined }),
         updatedAt: now,
       };
     }
@@ -359,7 +424,7 @@ export function applyAction(
       return {
         ...q,
         deliverables: action.items,
-        deliverablesUpdate: { at: now, by: by.name, note, seenByClient: false },
+        deliverablesUpdate: notice(note || "The deliverables in your quotation were updated."),
         history: log({ action: "deliverables", note: note || (action.items ? "Deliverables tailored for this couple." : "Deliverables reset to the standard list.") }),
         updatedAt: now,
       };
@@ -372,7 +437,7 @@ export function applyAction(
       return {
         ...q,
         coupleShoot: action.shoot,
-        deliverablesUpdate: { at: now, by: by.name, note: note || "The couple photoshoot in your quotation was updated.", seenByClient: false },
+        deliverablesUpdate: notice(note || "The couple photoshoot in your quotation was updated."),
         history: log({ action: "couple_shoot", note: note || (action.shoot ? "Couple shoot tailored for this couple." : "Couple shoot reset to the standard offer.") }),
         updatedAt: now,
       };

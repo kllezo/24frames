@@ -31,4 +31,6 @@ export interface PortalInfo {
   deliverables?: Deliverable[] | null;
   /** The couple shoot the team tailored for this couple (null = the standard offer). */
   coupleShoot?: CoupleShoot | null;
+  /** A team member editing the selections from the desk (no client autosave). */
+  staff?: boolean;
 }

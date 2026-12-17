@@ -1,12 +1,15 @@
 import { getConfig } from "@/lib/studio/server/repository";
 import { validateDraftForSubmit } from "@/lib/commission/validation";
 import { randomUUID } from "node:crypto";
-import { getAccount, getQuote, listAccounts, managerCard, mutateQuote } from "@/lib/portal/store";
+import { getAccount, getQuote, listAccounts, managerCard, mutateQuote, updateAccount } from "@/lib/portal/store";
+import { pickManager } from "@/lib/portal/leads";
 import { cleanCoupleShoot, cleanDeliverables } from "@/lib/commission/deliverables";
 import { body, deskAllowed, json, leadVisible, portalError, requireRole, sameOrigin } from "@/lib/portal/guard";
 import { configFor } from "@/lib/portal/pricing";
 import { notify } from "@/lib/portal/notify";
 import { prepareClientDraft } from "@/lib/portal/drafts";
+import { normaliseDraft } from "@/lib/commission/model";
+import { quoteCommission } from "@/lib/commission/pricing";
 import { applyAction, type QuoteAction } from "@/lib/portal/workflow";
 import { CONSULT_LABEL, LOST_LABEL, PRODUCTION_LABEL, forClient, type ConsultMode, type LostReason, type PortalAccount, type PortalQuote, type ProductionStatus } from "@/lib/portal/types";
 import type { CommissionDraft } from "@/lib/commission/types";
@@ -61,7 +64,21 @@ export async function POST(request: Request, ctx: Ctx) {
 
   try {
     let action: QuoteAction;
-    if (b.action === "save" || b.action === "submit") {
+    if (b.action === "revise") {
+      if (me.role === "client") return json({ error: "Not allowed." }, 403);
+      if (!b.draft || typeof b.draft !== "object") return json({ error: "Missing selections." }, 400);
+      const cur = await getQuote(id);
+      if (!cur || !leadVisible(me, cur.managerId)) return json({ error: "Quotation not found." }, 404);
+      // Price with the couple's own rate card, exactly as they would see it.
+      const client = await getAccount(cur.clientId);
+      const config = configFor((await getConfig()).config, client ?? me);
+      // Keeps any consultant price adjustments made in the quote builder.
+      const draft = { ...normaliseDraft(b.draft, config), updatedAt: new Date().toISOString() };
+      const quote = quoteCommission(draft, config);
+      const issues = validateDraftForSubmit(draft, config);
+      if (issues.length) return json({ error: "Please complete the quotation.", issues }, 422);
+      action = { type: "revise", draft, quote, configVersion: config.version };
+    } else if (b.action === "save" || b.action === "submit") {
       if (!b.draft || typeof b.draft !== "object") return json({ error: "Missing selections." }, 400);
       const config = configFor((await getConfig()).config, me);
       const { draft, quote } = prepareClientDraft(b.draft, config);
@@ -70,7 +87,7 @@ export async function POST(request: Request, ctx: Ctx) {
         if (issues.length) return json({ error: "Please complete your quotation.", issues }, 422);
       }
       action = { type: b.action, draft, quote, configVersion: config.version };
-    } else if (b.action === "price" || b.action === "send_for_approval") {
+    } else if (b.action === "price" || b.action === "send_for_approval" || b.action === "send_to_client") {
       const p = b.finalPrice;
       if (p !== null && p !== undefined && (typeof p !== "number" || !Number.isFinite(p) || p < 0)) {
         return json({ error: "Enter a valid price." }, 422);
@@ -152,6 +169,26 @@ export async function POST(request: Request, ctx: Ctx) {
     });
     if (result === null) return json({ error: "Quotation not found." }, 404);
     if (result instanceof Error) return json({ error: result.message }, 409);
+    let current: PortalQuote = result;
+    if (action.type === "submit") {
+      // A client with no relationship manager yet gets one, so the quotation never waits unseen.
+      if (!current.managerId) {
+        const client = await getAccount(current.clientId);
+        const m = client?.managerId ? await getAccount(client.managerId) : await pickManager();
+        if (m && m.active && m.role !== "client") {
+          if (client && !client.managerId) await updateAccount(client.id, { managerId: m.id });
+          const assigned = await mutateQuote(id, (q) => ({ ...q, managerId: m.id, managerName: m.name }));
+          if (assigned && !(assigned instanceof Error)) current = assigned;
+        }
+      }
+      const owners = (await listAccounts()).filter((a) => a.role === "owner" && a.active).map((a) => a.id);
+      await notify(
+        [...new Set([...owners, current.managerId])],
+        "quote_sent",
+        `${current.clientName} sent a new quotation (${current.reference})${current.managerName ? ` — with ${current.managerName}` : ""}.`,
+        { quoteId: current.id, clientId: current.clientId },
+      );
+    }
     if (action.type === "accept" || action.type === "confirm_booking") {
       // A confirmed booking reaches the relationship manager and the founder (even when no manager is assigned).
       const owners = (await listAccounts()).filter((a) => a.role === "owner" && a.active).map((a) => a.id);
@@ -160,19 +197,39 @@ export async function POST(request: Request, ctx: Ctx) {
         clientId: result.clientId,
       });
     }
+    const owners = (await listAccounts()).filter((a) => a.role === "owner" && a.active).map((a) => a.id);
+    const team = [...new Set([...owners, result.managerId])].filter((id): id is string => !!id && id !== me.id);
+    if (action.type === "send_to_client" || action.type === "forward") {
+      const shown = result.finalPrice ?? result.quote.grandTotal;
+      await notify(team, "quote_sent", `${me.name} sent ${result.clientName}'s quotation (${result.reference}) to the client at ₹${shown.toLocaleString("en-IN")}.`, {
+        quoteId: result.id,
+        clientId: result.clientId,
+      });
+    }
+    if (action.type === "send_for_approval") {
+      await notify(owners.filter((id) => id !== me.id), "quote_sent", `${me.name} asked for your approval on ${result.clientName}'s quotation (${result.reference}).`, {
+        quoteId: result.id,
+        clientId: result.clientId,
+      });
+    }
     const changed =
-      action.type === "deliverables" ? "the deliverables" : action.type === "couple_shoot" ? "the couple shoot" : action.type === "price" && me.role === "owner" ? "the price" : null;
+      action.type === "deliverables"
+        ? "the deliverables"
+        : action.type === "couple_shoot"
+          ? "the couple shoot"
+          : action.type === "price" && (me.role === "owner" || !["submitted", "rejected"].includes(result.status))
+            ? "the price"
+            : null;
     if (changed) {
       // The founder and the relationship manager hear about it on the desk; the client sees it on their quotation.
-      const owners = (await listAccounts()).filter((a) => a.role === "owner" && a.active).map((a) => a.id);
       await notify(
-        [...new Set([...owners, result.managerId])].filter((id): id is string => !!id && id !== me.id),
+        team,
         "deliverables",
         `${me.name} updated ${changed} on ${result.clientName}'s quotation (${result.reference}) — the PDF now reflects it.`,
         { quoteId: result.id, clientId: result.clientId },
       );
     }
-    return json({ quote: await view(result, me) });
+    return json({ quote: await view(current, me) });
   } catch (err) {
     return portalError(err);
   }
