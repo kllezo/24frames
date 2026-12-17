@@ -1,9 +1,10 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import { body, deskAllowed, json, portalError, sameOrigin } from "@/lib/portal/guard";
-import { createAccount, findAccountByEmail, listClients, listStaff, putDoc, updateAccount } from "@/lib/portal/store";
+import { body, json, portalError, sameOrigin } from "@/lib/portal/guard";
+import { pickManager } from "@/lib/portal/leads";
+import { createAccount, findAccountByEmail, listStaff, putDoc, updateAccount } from "@/lib/portal/store";
 import { hashPassword } from "@/lib/portal/password";
 import { notify } from "@/lib/portal/notify";
-import type { EnquiryBrief, FollowUp, PortalAccount } from "@/lib/portal/types";
+import type { EnquiryBrief, FollowUp } from "@/lib/portal/types";
 
 /* The website enquiry form → a new lead on the studio desk.
    The couple becomes a client record (they set a password if they later
@@ -30,18 +31,6 @@ function summarise(name: string, e: Omit<EnquiryBrief, "summary" | "at">) {
   ].filter(Boolean);
   const likes = [e.directions.length ? `drawn to ${e.directions.join(", ")}` : "", e.services.length ? `asked for ${e.services.join(", ")}` : ""].filter(Boolean);
   return `${parts.join(" · ")}.${likes.length ? ` They are ${likes.join(" and ")}.` : ""}${e.notes ? ` Notes: “${e.notes}”` : ""}`;
-}
-
-/** The active salesperson with the fewest leads (founder if nobody else). */
-async function pickManager(): Promise<PortalAccount | null> {
-  const staff: PortalAccount[] = [];
-  for (const s of await listStaff()) if (s.active && (await deskAllowed(s))) staff.push(s);
-  const sales = staff.filter((s) => s.role === "sales");
-  const pool = sales.length ? sales : staff;
-  if (!pool.length) return null;
-  const clients = await listClients();
-  const load = (id: string) => clients.filter((c) => c.managerId === id).length;
-  return [...pool].sort((a, b) => load(a.id) - load(b.id) || a.createdAt.localeCompare(b.createdAt))[0];
 }
 
 export async function POST(request: Request) {

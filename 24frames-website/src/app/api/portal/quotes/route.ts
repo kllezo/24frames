@@ -6,6 +6,7 @@ import { json, leadVisible, portalError, requireRole, sameOrigin } from "@/lib/p
 import { configFor } from "@/lib/portal/pricing";
 import { prepareClientDraft } from "@/lib/portal/drafts";
 import { forClient, type PortalQuote } from "@/lib/portal/types";
+import { syncStudioCommissions } from "@/lib/portal/leads";
 
 export async function GET() {
   const me = await requireRole();
@@ -15,7 +16,10 @@ export async function GET() {
       const manager = await managerCard(me.managerId);
       return json({ quotes: (await listQuotesForClient(me.id)).map((q) => forClient(q, manager)) });
     }
-    return json({ quotes: (await listAllQuotes()).filter((q) => leadVisible(me, q.managerId)) });
+    const before = await listAllQuotes();
+    await syncStudioCommissions(new Set(before.map((q) => q.id)));
+    const all = await listAllQuotes();
+    return json({ quotes: all.filter((q) => leadVisible(me, q.managerId)) });
   } catch (err) {
     return portalError(err);
   }

@@ -5,6 +5,7 @@ import { validateDraftForSubmit } from "@/lib/commission/validation";
 import { normaliseDraft } from "@/lib/commission/model";
 import { quoteCommission } from "@/lib/commission/pricing";
 import type { CommissionDraft } from "@/lib/commission/types";
+import { fileCommissionOnDesk } from "@/lib/portal/leads";
 
 export async function GET(request: Request) {
   const session = await requireAdmin();
@@ -49,6 +50,9 @@ export async function POST(request: Request) {
       );
     }
     const record = await createCommission({ draft, quote, config, consultant: session.consultant });
+    // The team works from the desk: every submitted quotation lands there too.
+    // A desk hiccup never loses the submission — the desk picks it up on its next load.
+    await fileCommissionOnDesk(record).catch((err) => console.error("[studio] quotation not filed on the desk", err));
     return noStore(NextResponse.json({ record }, { status: 201 }));
   } catch (err) {
     return storageError(err);
