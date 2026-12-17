@@ -76,7 +76,7 @@ export default function StoryAlbum({ album, couple }: { album: Album; couple: st
         <span className={s.rule} aria-hidden="true" />
         <p className={s.intro}>{album.intro}</p>
         <p className={s.count}>
-          {total} plates{album.film ? " · one film" : ""}
+          {total} plates{album.film || album.youtube ? " · one film" : ""}
         </p>
       </header>
 
@@ -109,6 +109,7 @@ export default function StoryAlbum({ album, couple }: { album: Album; couple: st
           </div>
         ))}
       </div>
+
 
       {open !== null && (
         <div className={s.viewer} role="dialog" aria-modal="true" aria-label={`${plate(open + 1)} of ${total}`} onClick={close}>

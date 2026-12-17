@@ -2,7 +2,7 @@ import { getConfig } from "@/lib/studio/server/repository";
 import { validateDraftForSubmit } from "@/lib/commission/validation";
 import { randomUUID } from "node:crypto";
 import { getAccount, getQuote, listAccounts, managerCard, mutateQuote } from "@/lib/portal/store";
-import { cleanDeliverables } from "@/lib/commission/deliverables";
+import { cleanCoupleShoot, cleanDeliverables } from "@/lib/commission/deliverables";
 import { body, deskAllowed, json, leadVisible, portalError, requireRole, sameOrigin } from "@/lib/portal/guard";
 import { configFor } from "@/lib/portal/pricing";
 import { notify } from "@/lib/portal/notify";
@@ -55,6 +55,7 @@ export async function POST(request: Request, ctx: Ctx) {
     dueDate?: string | null;
     amount?: number;
     deliverables?: unknown;
+    shoot?: unknown;
   }>(request);
   if (!b?.action) return json({ error: "Missing action." }, 400);
 
@@ -128,6 +129,8 @@ export async function POST(request: Request, ctx: Ctx) {
       action = { type: "record_payment", id: randomUUID(), amount, note: String(b.note ?? ""), at };
     } else if (b.action === "deliverables") {
       action = { type: "deliverables", items: cleanDeliverables(b.deliverables), note: String(b.note ?? "") };
+    } else if (b.action === "couple_shoot") {
+      action = { type: "couple_shoot", shoot: cleanCoupleShoot(b.shoot), note: String(b.note ?? "") };
     } else if (b.action === "deliverables_seen") {
       action = { type: "deliverables_seen" };
     } else {
@@ -157,13 +160,15 @@ export async function POST(request: Request, ctx: Ctx) {
         clientId: result.clientId,
       });
     }
-    if (action.type === "deliverables") {
+    const changed =
+      action.type === "deliverables" ? "the deliverables" : action.type === "couple_shoot" ? "the couple shoot" : action.type === "price" && me.role === "owner" ? "the price" : null;
+    if (changed) {
       // The founder and the relationship manager hear about it on the desk; the client sees it on their quotation.
       const owners = (await listAccounts()).filter((a) => a.role === "owner" && a.active).map((a) => a.id);
       await notify(
-        [...owners, result.managerId].filter((id) => id !== me.id),
+        [...new Set([...owners, result.managerId])].filter((id): id is string => !!id && id !== me.id),
         "deliverables",
-        `${me.name} updated the deliverables on ${result.clientName}'s quotation (${result.reference}) — the PDF now reflects them.`,
+        `${me.name} updated ${changed} on ${result.clientName}'s quotation (${result.reference}) — the PDF now reflects it.`,
         { quoteId: result.id, clientId: result.clientId },
       );
     }

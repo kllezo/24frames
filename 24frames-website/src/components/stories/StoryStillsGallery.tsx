@@ -13,9 +13,11 @@ interface Props {
   frames: StoryFrame[];
   storyTitle: string;
   editorial?: StoryGalleryEditorial;
+  /** The couple's YouTube film — shown in place of the centerpiece still. */
+  film?: { id: string; title: string } | null;
 }
 
-export default function StoryStillsGallery({ frames, storyTitle, editorial }: Props) {
+export default function StoryStillsGallery({ frames, storyTitle, editorial, film }: Props) {
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const galleryRef = useRef<HTMLElement>(null);
 
@@ -164,6 +166,29 @@ export default function StoryStillsGallery({ frames, storyTitle, editorial }: Pr
 
   const renderCenterpieceCard = (frame: StoryFrame, originalIndex: number) => {
     const isLandscape = frame.aspect === "landscape";
+
+    if (film) {
+      return (
+        <figure key={`film-${film.id}`} className={`${styles.frameFigure} ${styles.centerpieceFigure}`}>
+          <div className={`${styles.imageFrameWrap} ${styles.centerpieceFrameWrap} ${styles.filmFrameWrap}`}>
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${film.id}?rel=0&playsinline=1&modestbranding=1`}
+              title={film.title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className={styles.filmIframe}
+            />
+          </div>
+          <figcaption className={`${styles.captionBlock} ${styles.centerpieceCaptionBlock}`}>
+            <div className={styles.centerpieceCaptionMeta}>
+              <span className={styles.centerpieceBadgeTag}>THE FILM</span>
+              <span className={styles.captionText}>{film.title}</span>
+            </div>
+          </figcaption>
+        </figure>
+      );
+    }
 
     return (
       <figure

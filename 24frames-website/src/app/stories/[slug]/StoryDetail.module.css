@@ -608,21 +608,48 @@
 }
 
 .navCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(15rem, 26vw, 21rem);
   padding: 2rem;
-  background: var(--color-bg, #FAF8F2);
-  border: 1px solid var(--color-border, #E4DED2);
+  background: #0E241F;
   border-radius: 0.25rem;
   text-decoration: none;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navCover {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.navCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(10, 22, 19, 0.82) 0%, rgba(10, 22, 19, 0.35) 45%, rgba(10, 22, 19, 0.05) 100%);
 }
 
 .navCard:hover {
-  background: #FFFFFF;
-  border-color: var(--color-accent, #164B40);
   transform: translateY(-0.1875rem);
-  box-shadow: 0 12px 30px rgba(22, 75, 64, 0.08);
+  box-shadow: 0 14px 34px rgba(14, 36, 31, 0.22);
+}
+
+.navCard:hover .navCover img {
+  transform: scale(1.04);
 }
 
 .navCardRight {
@@ -635,23 +662,28 @@
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-accent, #164B40);
+  color: #E2C988;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .navTitle {
   font-family: var(--font-cinema);
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
   letter-spacing: 0.03em;
-  color: var(--color-text-primary, #20231F);
+  color: #FAF8F2;
   margin: 0 0 0.35rem 0;
 }
 
 .navMeta {
   font-family: var(--font-body);
   font-size: 0.85rem;
-  color: var(--color-text-secondary, #77766E);
+  color: rgba(250, 248, 242, 0.82);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navCard, .navCover img { transition: none; }
+  .navCard:hover .navCover img { transform: none; }
 }
 
 /* ── Restrained Inquiry CTA ───────────────────────────────────── */

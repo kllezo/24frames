@@ -39,6 +39,7 @@ const ACTION: Record<string, string> = {
   production: "moved production for",
   payment: "recorded a payment from",
   deliverables: "updated the deliverables for",
+  couple_shoot: "updated the couple shoot for",
   reopened: "reopened",
   assigned: "reassigned",
 };

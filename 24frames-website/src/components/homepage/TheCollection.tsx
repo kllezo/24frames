@@ -69,10 +69,11 @@ export const COLLECTION_DISCIPLINES: CollectionDiscipline[] = [
     tagline: "High-octane Sangeet stages, milestone anniversaries, and national events.",
     heroDescription:
       "Capturing the electric choreography, live orchestral music, and grand architectural ambiance of premier celebration venues.",
-    image: "/images/disciplines/events/IMG_6485-wf.jpg",
-    fallbackImage: "/images/disciplines/events/IMG_6487-wf.jpg",
+    image: "/images/disciplines/events/pt-event-02-wf.jpg",
+    webpImage: "/images/disciplines/events/pt-event-02-wf.webp",
+    fallbackImage: "/images/disciplines/events/pt-event-01-wf.jpg",
     href: "/disciplines/events",
-    objectPosition: "48% 45%",
+    objectPosition: "50% 40%",
   },
   {
     id: "fashion",
@@ -99,11 +100,11 @@ export const COLLECTION_DISCIPLINES: CollectionDiscipline[] = [
     tagline: "2.39:1 Anamorphic motion pictures paired with orchestral audio scores.",
     heroDescription:
       "Shot with dedicated cinema crews on ARRI and Sony FX cinema lines. Edited as theatrical-grade wedding features.",
-    image: "/images/disciplines/cinema/IMG_6319-bottom-30-wf.jpg",
-    webpImage: "/images/disciplines/cinema/IMG_6319-bottom-30-wf.webp",
+    image: "/images/disciplines/cinema/IMG_6289-wf.jpg",
+    webpImage: "/images/disciplines/cinema/IMG_6289-wf.webp",
     fallbackImage: "/images/disciplines/cinema/IMG_6467.jpg",
     href: "/disciplines/cinema",
-    objectPosition: "53% center",
+    objectPosition: "50% 55%",
   },
 ];
 

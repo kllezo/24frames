@@ -100,10 +100,6 @@ export default function OurStory() {
       <section className={s.hero} data-header-theme="dark" aria-labelledby="os-title">
         <div className={s.heroInner}>
           <div className={s.heroBrand}>
-            <picture>
-              <source type="image/avif" srcSet="/images/logo-light-mobile.avif" />
-              <img src="/images/logo-light-mobile.webp" alt="24 Frames" className={s.heroLogo} width={720} height={155} fetchPriority="high" />
-            </picture>
             <p className={s.heroKicker}>Our story</p>
           </div>
           <h1 id="os-title" className={s.heroTitle}>
@@ -244,9 +240,9 @@ export default function OurStory() {
       <section className={s.legacy} data-header-theme="dark" aria-labelledby="os-legacy">
         <div className={s.prints} data-reveal aria-hidden="true">
           {[
-            ["/images/stories/jaswanth-and-sai-swetha/cover-wf", "50% 60%"],
-            ["/images/stories/bellam-srikonda/IMG_6339-wf", "50% 22%"],
-            ["/images/stories/vidya-sagar-and-harshitha/cover-v2-wf", "50% 55%"],
+            ["/images/stories/vinitha-and-vivekananda/cover", "50% 35%"],
+            ["/images/stories/bellam-srikonda/cover-hd", "50% 30%"],
+            ["/images/stories/nishanth-and-sanzena/cover", "50% 35%"],
           ].map(([src, pos], i) => (
             <span key={src} className={s.print} style={{ ["--i" as string]: i - 1 } as React.CSSProperties}>
               <img src={`${src}.webp`} alt="" loading="lazy" decoding="async" style={{ objectPosition: pos }} />

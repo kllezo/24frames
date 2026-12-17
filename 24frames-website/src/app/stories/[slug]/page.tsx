@@ -201,6 +201,7 @@ export default async function StoryDetailPage({ params }: PageProps) {
           frames={story.frames}
           storyTitle={story.title}
           editorial={story.galleryEditorial}
+          film={STORY_ALBUMS[slug]?.youtube ?? null}
         />
 
         {/* ── Story Navigation (Prev / Next) ───────────────────── */}
@@ -213,6 +214,12 @@ export default async function StoryDetailPage({ params }: PageProps) {
                   className={styles.navCard}
                   aria-label={`Previous story: ${prevStory.title}`}
                 >
+                  <picture className={styles.navCover} aria-hidden="true">
+                    <source type="image/webp" srcSet={prevStory.coverWebp} />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={prevStory.coverImage} alt="" loading="lazy" decoding="async" style={{ objectPosition: prevStory.coverPosition }} />
+                  </picture>
+                  <span className={styles.navShade} aria-hidden="true" />
                   <span className={styles.navDirection}>← Previous Story</span>
                   <h3 className={styles.navTitle}>{prevStory.title}</h3>
                   <span className={styles.navMeta}>{prevStory.subtitle}</span>
@@ -225,6 +232,12 @@ export default async function StoryDetailPage({ params }: PageProps) {
                   className={`${styles.navCard} ${styles.navCardRight}`}
                   aria-label={`Next story: ${nextStory.title}`}
                 >
+                  <picture className={styles.navCover} aria-hidden="true">
+                    <source type="image/webp" srcSet={nextStory.coverWebp} />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={nextStory.coverImage} alt="" loading="lazy" decoding="async" style={{ objectPosition: nextStory.coverPosition }} />
+                  </picture>
+                  <span className={styles.navShade} aria-hidden="true" />
                   <span className={styles.navDirection}>Next Story →</span>
                   <h3 className={styles.navTitle}>{nextStory.title}</h3>
                   <span className={styles.navMeta}>{nextStory.subtitle}</span>

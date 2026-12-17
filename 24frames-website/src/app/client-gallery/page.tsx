@@ -97,8 +97,8 @@ const SECTIONS_DATA: GallerySuiteSection[] = [
       "Spatial sound design & original orchestral score playback",
       "Dedicated TV casting & offline cinema downloads",
     ],
-    primaryImage: "/videos/portfolio/vinitha-vivekananda/poster.jpg",
-    primaryImageAlt: "Vinitha and Vivekananda master 4K theatrical wedding film screening",
+    primaryImage: "/videos/portfolio/little-story-turns-one/poster.jpg",
+    primaryImageAlt: "A Little Story Turns One — a first-birthday film by 24 Frames",
     primaryAspect: "16 / 9",
     primaryFit: "cover",
     secondaryImage: "/images/disciplines/cinema/IMG_6471.jpg",
@@ -309,8 +309,8 @@ export default function ClientGalleryPage() {
                           {isPlayingCinemaVideo ? (
                             <div className={styles.videoPlayerContainer}>
                               <iframe
-                                src="https://www.youtube-nocookie.com/embed/LNtlLgfT5uY?autoplay=1&rel=0&playsinline=1&modestbranding=1"
-                                title="Vinitha & Vivekananda Wedding Film"
+                                src="https://www.youtube-nocookie.com/embed/F4-Ey4IMQoA?autoplay=1&rel=0&playsinline=1&modestbranding=1"
+                                title="A Little Story Turns One — 24 Frames"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowFullScreen
                                 className={styles.cinemaVideoIframe}
@@ -336,22 +336,22 @@ export default function ClientGalleryPage() {
                                   setIsPlayingCinemaVideo(true);
                                 }
                               }}
-                              aria-label="Play Vinitha & Vivekananda Wedding Film in 4K"
+                              aria-label="Play the film A Little Story Turns One"
                             >
                               <picture>
                                 <source
                                   type="image/avif"
-                                  srcSet="/videos/portfolio/vinitha-vivekananda/poster-mobile.avif 720w, /videos/portfolio/vinitha-vivekananda/poster.avif 1920w"
+                                  srcSet="/videos/portfolio/little-story-turns-one/poster-mobile.avif 720w, /videos/portfolio/little-story-turns-one/poster.avif 1920w"
                                   sizes="(max-width: 768px) 100vw, 580px"
                                 />
                                 <source
                                   type="image/webp"
-                                  srcSet="/videos/portfolio/vinitha-vivekananda/poster-mobile.webp 720w, /videos/portfolio/vinitha-vivekananda/poster.webp 1920w"
+                                  srcSet="/videos/portfolio/little-story-turns-one/poster-mobile.webp 720w, /videos/portfolio/little-story-turns-one/poster.webp 1920w"
                                   sizes="(max-width: 768px) 100vw, 580px"
                                 />
                                 <img
-                                  src="/videos/portfolio/vinitha-vivekananda/poster.jpg"
-                                  alt="Vinitha & Vivekananda Master 4K Theatrical Wedding Film"
+                                  src="/videos/portfolio/little-story-turns-one/poster.jpg"
+                                  alt="A Little Story Turns One — a first-birthday film by 24 Frames"
                                   className={styles.primaryImg}
                                   style={{ objectFit: "cover" }}
                                   loading="lazy"
@@ -364,7 +364,7 @@ export default function ClientGalleryPage() {
                                 <button
                                   type="button"
                                   className={styles.playButtonCircle}
-                                  aria-label="Play wedding film"
+                                  aria-label="Play film"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     setIsPlayingCinemaVideo(true);

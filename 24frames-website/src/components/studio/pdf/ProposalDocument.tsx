@@ -14,7 +14,7 @@ import { Document, Image, Page, Svg, Path, Text, View } from "@react-pdf/rendere
 import type { Style } from "@react-pdf/types";
 import { coupleNames, eventDisplayName } from "@/lib/commission/model";
 import type { CelebrationEvent, CommissionDraft, CommissionQuote, StudioConfig } from "@/lib/commission/types";
-import { DEFAULT_DELIVERABLES, type Deliverable } from "@/lib/commission/deliverables";
+import { DEFAULT_COUPLE_SHOOT, DEFAULT_DELIVERABLES, type CoupleShoot, type Deliverable } from "@/lib/commission/deliverables";
 import { cameraBreakdown, crewTotals } from "@/lib/commission/crew";
 
 export interface ProposalInput {
@@ -29,6 +29,8 @@ export interface ProposalInput {
   finalPrice?: number | null;
   /** Deliverables tailored by the sales team; the studio standard when absent. */
   deliverables?: Deliverable[] | null;
+  /** The "Couple Photoshoot" block tailored by the team; the studio standard when absent. */
+  coupleShoot?: CoupleShoot | null;
 }
 
 /* Page geometry and palette taken from the reference proposal. */
@@ -155,7 +157,8 @@ function ScopeGrid({ list }: { list: ScopeBlock[] }) {
   );
 }
 
-export default function ProposalDocument({ draft, quote, config, reference, issuedAt, origin, finalPrice, deliverables }: ProposalInput) {
+export default function ProposalDocument({ draft, quote, config, reference, issuedAt, origin, finalPrice, deliverables, coupleShoot }: ProposalInput) {
+  const shoot = coupleShoot ?? DEFAULT_COUPLE_SHOOT;
   const c = draft.couple;
   const names = coupleNames(c);
   const img = (p: string) => (p.startsWith("http") ? p : `${origin}${p}`);
@@ -309,20 +312,20 @@ export default function ProposalDocument({ draft, quote, config, reference, issu
               <Text style={body}>{extrasNote}</Text>
             </View>
           ) : null}
-          <Text style={{ fontFamily: SERIF, fontSize: 20, color: C.forest, marginBottom: 8 }}>Couple Photoshoot</Text>
-          <Text style={body}>
-            Get 30-50 photos as <Text style={{ fontFamily: SANS_BOLD, fontSize: 13 }}>complimentary</Text> at any one location of your choice
-          </Text>
-          <Text style={[body, { marginBottom: 12 }]}>& a complimentary reel</Text>
-          <Text style={{ fontFamily: SANS_BOLD, fontSize: 11, marginBottom: 8 }}>NOTE:</Text>
-          <Bullets
-            size={10.6}
-            gap={2}
-            items={[
-              "Any location fees for pre or post-wedding photoshoots, as well as costume and makeup artist charges, must be covered by the client.",
-              "Transportation is not included in the couple shoot.",
-            ]}
-          />
+          <Text style={{ fontFamily: SERIF, fontSize: 20, color: C.forest, marginBottom: 8 }}>{shoot.title}</Text>
+          {shoot.offer.map((line, i) => (
+            <Text key={i} style={[body, i === shoot.offer.length - 1 ? { marginBottom: 12 } : {}]}>
+              {line.split(/(complimentary)/i).map((part, j) =>
+                /^complimentary$/i.test(part) ? <Text key={j} style={{ fontFamily: SANS_BOLD, fontSize: 13 }}>{part}</Text> : part,
+              )}
+            </Text>
+          ))}
+          {shoot.notes.length > 0 && (
+            <>
+              <Text style={{ fontFamily: SANS_BOLD, fontSize: 11, marginBottom: 8 }}>NOTE:</Text>
+              <Bullets size={10.6} gap={2} items={shoot.notes} />
+            </>
+          )}
         </View>
       </Page>
 
@@ -360,10 +363,15 @@ export default function ProposalDocument({ draft, quote, config, reference, issu
         </Text>
         {discounted ? <Text style={{ fontFamily: SANS_BOLD, fontSize: 14.5 }}>Discounted price : {lakh(discounted)}</Text> : null}
         {crew.operators > 0 ? (
-          <Text style={{ fontSize: 11.5, marginTop: 10, color: C.forest }}>
-            Crew: <Text style={{ fontFamily: SANS_BOLD }}>{crew.cameras} cameras</Text> ({cameraBreakdown(crew)}) ·{" "}
-            <Text style={{ fontFamily: SANS_BOLD }}>{crew.operators} camera operators</Text> across {crew.events} event{crew.events === 1 ? "" : "s"}
-          </Text>
+          <View style={{ marginTop: 18, paddingVertical: 12, paddingHorizontal: 16, borderLeftWidth: 3, borderLeftColor: C.forest, backgroundColor: "#f1efe6" }}>
+            <Text style={{ fontSize: 8.5, letterSpacing: 2, color: C.forest, marginBottom: 5 }}>YOUR CREW</Text>
+            <Text style={{ fontFamily: SERIF, fontSize: 26, color: C.forest, lineHeight: 1.1 }}>
+              {crew.cameras} cameras · {crew.operators} camera operators
+            </Text>
+            <Text style={{ fontSize: 11.5, marginTop: 5, color: C.forest }}>
+              {cameraBreakdown(crew)} · across {crew.events} event{crew.events === 1 ? "" : "s"}
+            </Text>
+          </View>
         ) : null}
         {quote.illustrative ? (
           <Text style={{ fontSize: 7.5, color: "#8a6a2e", marginTop: 4, letterSpacing: 1 }}>ILLUSTRATIVE PRICING — NOT FINAL RATES</Text>

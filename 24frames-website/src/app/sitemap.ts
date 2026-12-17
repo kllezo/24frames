@@ -61,8 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "sirish-and-harshitha",
     "hrithika-abhishek",
     "karthik-and-gayathri",
-    "jaswanth-and-sai-swetha",
-    "vidya-sagar-and-harshitha",
     "vinitha-and-vivekananda",
     "nishanth-and-sanzena",
   ].map((slug) => ({

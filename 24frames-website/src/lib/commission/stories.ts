@@ -501,7 +501,7 @@ const OCCASION_IMAGES: Record<EventKey, string> = {
   mehendi: "/images/disciplines/fashion/IMG_6279-wf.jpg",
   sangeet: "/images/stories/sirish-and-harshitha/IMG_6349-wf.jpg",
   cocktail: "/images/stories/bellam-srikonda/IMG_6344-wf.jpg",
-  wedding: "/images/disciplines/weddings/IMG_6290-wf.jpg",
+  wedding: "/images/stories/hrithika-abhishek/pt-frame-08.jpg",
   reception: "/images/portfolio/bellamkonda-kavya-reception/cover-wf.jpg",
   "pre-wedding": "/images/stories/sirish-and-harshitha/IMG_6347-wf.jpg",
   "post-wedding": "/images/portfolio/hrithika-abhishek/cover.jpg",

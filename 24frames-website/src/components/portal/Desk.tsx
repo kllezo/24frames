@@ -8,7 +8,7 @@ import px from "./portal.module.css";
 import ix from "./insights.module.css";
 import sx from "./deskStages.module.css";
 import dx from "./deliverables.module.css";
-import { DEFAULT_DELIVERABLES, MAX_DELIVERABLES, type Deliverable } from "@/lib/commission/deliverables";
+import { DEFAULT_COUPLE_SHOOT, DEFAULT_DELIVERABLES, MAX_DELIVERABLES, type CoupleShoot, type Deliverable } from "@/lib/commission/deliverables";
 import CommissionSheet from "../studio/CommissionSheet";
 import DeskTop from "./DeskTop";
 import { downloadBlob, useProposalPdf } from "../studio/ProposalPreview";
@@ -95,6 +95,7 @@ const ACTION_LABEL: Record<string, string> = {
   production: "Moved production to",
   payment: "Recorded a payment",
   deliverables: "Updated the deliverables",
+  couple_shoot: "Updated the couple shoot",
 };
 
 /* The studio desk: sales review online quotations, set the final price,
@@ -345,8 +346,12 @@ export function Detail({
   const delta = numeric - estimate;
   const pct = estimate ? (delta / estimate) * 100 : 0;
   const editingPrice = q.status === "submitted" || q.status === "rejected";
+  // The founder can revise the price at any stage until the booking is confirmed.
+  const founderRevise = me.role === "owner" && !q.lost && ["pending_approval", "approved", "sent"].includes(q.status);
+  const savedPrice = q.finalPrice ?? estimate;
+  const typing = (editingPrice || founderRevise) && numeric > 0 && numeric !== savedPrice;
   const { state } = useProposalPdf(
-    wantPdf ? { draft: q.draft, quote: q.quote, config, reference: q.reference, issuedAt: q.updatedAt, consultant: q.salesOwner ?? me.name, finalPrice: q.finalPrice, deliverables: q.deliverables ?? null } : null,
+    wantPdf ? { draft: q.draft, quote: q.quote, config, reference: q.reference, issuedAt: q.updatedAt, consultant: q.salesOwner ?? me.name, finalPrice: q.finalPrice, deliverables: q.deliverables ?? null, coupleShoot: q.coupleShoot ?? null } : null,
   );
 
   async function act(action: string, extra: Record<string, unknown> = {}, ok = "Saved.") {
@@ -361,6 +366,9 @@ export function Detail({
     setBusy(false);
     if (res?.ok && data.quote) {
       onChange(data.quote);
+      setPrice(String(data.quote.finalPrice ?? data.quote.quote.grandTotal));
+      // Every saved change re-composes the quotation PDF, ready to download.
+      setWantPdf(true);
       setMsg({ kind: "ok", text: ok });
     } else setMsg({ kind: "err", text: data.error ?? "That didn't go through. Please try again." });
   }
@@ -429,8 +437,14 @@ export function Detail({
             <span className={px.priceValue}>{formatINR(estimate)}</span>
           </div>
           <div>
-            <span className={px.priceLabel}>Final price</span>
-            <span className={px.priceValue}>{formatINR(q.finalPrice ?? estimate)}</span>
+            <span className={px.priceLabel}>Final price{typing ? " · not saved yet" : ""}</span>
+            <span className={px.priceValue}>{formatINR(typing ? numeric : savedPrice)}</span>
+            {(typing ? numeric : savedPrice) !== estimate && (
+              <span className={qx.fine}>
+                {(typing ? numeric : savedPrice) < estimate ? "Discount " : "Above estimate "}
+                {formatINR(Math.abs((typing ? numeric : savedPrice) - estimate))} ({(((typing ? numeric : savedPrice) - estimate) / (estimate || 1) * 100).toFixed(1)}%)
+              </span>
+            )}
           </div>
         </div>
 
@@ -477,6 +491,35 @@ export function Detail({
                 onClick={() => act("send_for_approval", { finalPrice: numeric, note }, "Sent to the founder.")}
               >
                 Send to founder for approval
+              </button>
+            </div>
+          </>
+        )}
+
+        {founderRevise && (
+          <>
+            <label className={px.field}>
+              <span>Revise the price (₹){q.status === "sent" ? " — the client sees the new price and PDF straight away" : ""}</span>
+              <input inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} />
+            </label>
+            <div className={px.nudges}>
+              {[-0.1, -0.05, 0.05, 0.1].map((f) => (
+                <button key={f} type="button" className={px.nudge} onClick={() => nudge(f)}>
+                  {f > 0 ? "+" : "−"}
+                  {Math.abs(f * 100)}%
+                </button>
+              ))}
+              <button type="button" className={px.nudge} onClick={() => setPrice(String(estimate))}>
+                Reset to estimate
+              </button>
+            </div>
+            <div className={px.actions}>
+              <button
+                className={base.btnSecondary}
+                disabled={busy || numeric <= 0 || numeric === savedPrice}
+                onClick={() => act("price", { finalPrice: numeric === estimate ? null : numeric, note: "" }, q.status === "sent" ? "Price updated — the client's quotation and PDF now show it." : "Price updated.")}
+              >
+                Save new price
               </button>
             </div>
           </>
@@ -545,8 +588,9 @@ export function Detail({
             onClick={() => (state.status === "ready" ? downloadBlob(state.blob, state.filename) : setWantPdf(true))}
             disabled={state.status === "rendering"}
           >
-            {state.status === "rendering" ? "Preparing PDF…" : state.status === "ready" ? "Download quotation PDF" : "Prepare quotation PDF"}
+            {state.status === "rendering" ? "Preparing the latest PDF…" : state.status === "ready" ? "Download latest PDF" : "Prepare quotation PDF"}
           </button>
+          {state.status === "ready" && <span className={qx.fine}>Includes the price, deliverables and couple shoot as saved.</span>}
         </div>
         {msg && (
           <p className={msg.kind === "ok" ? px.ok : qx.error} role="status">
@@ -556,6 +600,7 @@ export function Detail({
       </section>
 
       {q.status !== "draft" && !q.lost && <DeliverablesEditor q={q} busy={busy} act={act} />}
+      {q.status !== "draft" && !q.lost && <CoupleShootEditor q={q} busy={busy} act={act} />}
 
       <section className={px.sheet}>
         <CommissionSheet config={config} draft={q.draft} quote={q.quote} reference={q.reference} />
@@ -953,6 +998,98 @@ function DeliverablesEditor({
               onClick={async () => {
                 const same = JSON.stringify(rows) === JSON.stringify(DEFAULT_DELIVERABLES);
                 await act("deliverables", { deliverables: same ? null : rows, note }, "Deliverables saved — the PDF is updated, and the founder and client are notified.");
+                setOpen(false);
+                setNote("");
+              }}
+            >
+              Save &amp; notify
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+/* The "Couple Photoshoot" block on the proposal's Grand Wedding page —
+   the standard offer, which the team can tailor per couple. */
+function CoupleShootEditor({
+  q,
+  busy,
+  act,
+}: {
+  q: PortalQuote;
+  busy: boolean;
+  act: (action: string, extra?: Record<string, unknown>, ok?: string) => Promise<void>;
+}) {
+  const saved: CoupleShoot = q.coupleShoot ?? DEFAULT_COUPLE_SHOOT;
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState(saved.title);
+  const [offer, setOffer] = useState(saved.offer.join("\n"));
+  const [notes, setNotes] = useState(saved.notes.join("\n"));
+  const [note, setNote] = useState("");
+  const split = (s: string) => s.split("\n").map((l) => l.trim()).filter(Boolean);
+  const reset = (s: CoupleShoot) => {
+    setTitle(s.title);
+    setOffer(s.offer.join("\n"));
+    setNotes(s.notes.join("\n"));
+  };
+
+  return (
+    <section className={dx.panel} aria-labelledby={`cs-${q.id}`}>
+      <div className={dx.head}>
+        <div>
+          <h3 id={`cs-${q.id}`} className={dx.title}>Couple photoshoot</h3>
+          <p className={dx.sub}>{q.coupleShoot ? "Tailored for this couple" : "The standard offer"} · printed on the PDF&apos;s Grand Wedding page</p>
+        </div>
+        {!open && (
+          <button type="button" className={base.btnSecondary} onClick={() => { reset(saved); setOpen(true); }}>
+            Edit couple shoot
+          </button>
+        )}
+      </div>
+
+      {!open ? (
+        <div className={dx.list}>
+          <p><b>{saved.title}</b></p>
+          {saved.offer.map((l, i) => <p key={i}>{l}</p>)}
+          {saved.notes.length > 0 && (
+            <ul>
+              {saved.notes.map((l, i) => <li key={i}>{l}</li>)}
+            </ul>
+          )}
+        </div>
+      ) : (
+        <>
+          <label className={px.field}>
+            <span>Heading</span>
+            <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} />
+          </label>
+          <label className={px.field}>
+            <span>What the couple gets (one line per paragraph)</span>
+            <textarea rows={3} value={offer} onChange={(e) => setOffer(e.target.value)} placeholder="Get 30-50 photos as complimentary at any one location of your choice" />
+          </label>
+          <label className={px.field}>
+            <span>Notes (one per line — printed as bullets)</span>
+            <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
+          </label>
+          <div className={dx.tools}>
+            <button type="button" className={px.nudge} onClick={() => reset(DEFAULT_COUPLE_SHOOT)}>
+              Reset to the standard offer
+            </button>
+          </div>
+          <label className={px.field}>
+            <span>Note for the client (optional)</span>
+            <input value={note} maxLength={400} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Added a second location, as discussed." />
+          </label>
+          <div className={px.actions}>
+            <button type="button" className={base.btnGhost} disabled={busy} onClick={() => setOpen(false)}>Cancel</button>
+            <button
+              type="button"
+              className={base.btnPrimary}
+              disabled={busy || (!split(offer).length && !split(notes).length)}
+              onClick={async () => {
+                await act("couple_shoot", { shoot: { title, offer: split(offer), notes: split(notes) }, note }, "Couple shoot saved — the PDF is updated, and the founder and client are notified.");
                 setOpen(false);
                 setNote("");
               }}

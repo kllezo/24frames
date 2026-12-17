@@ -514,7 +514,6 @@ export default function InquirePage() {
           )}
 
           <div className={styles.headerRight}>
-            <span className={styles.folioMetadata}>DAY / TIME</span>
           </div>
         </div>
       </header>

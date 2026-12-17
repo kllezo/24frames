@@ -1,7 +1,8 @@
 /* Instagram album edits for each story, shown as an editorial album on the story page. */
 
 export interface AlbumFrame { src: string; webp: string; w: number; h: number }
-export interface StoryAlbum { kicker: string; title: string; intro: string; film: string | null; frames: AlbumFrame[] }
+/** `youtube` is the couple's film on the 24 Frames channel, shown after the last plate. */
+export interface StoryAlbum { kicker: string; title: string; intro: string; film: string | null; youtube?: { id: string; title: string } | null; frames: AlbumFrame[] }
 
 export const STORY_ALBUMS: Record<string, StoryAlbum> = {
   "bellam-srikonda": {
@@ -9,6 +10,7 @@ export const STORY_ALBUMS: Record<string, StoryAlbum> = {
     title: "A reception, in its quietest light",
     intro: "Between the applause and the chandeliers, the frames we kept closest — the ones that read like pages from a family album rather than a red carpet.",
     film: "/images/stories/bellam-srikonda/album/album-film.mp4",
+    youtube: { id: "2EICGi0eENA", title: "Bellamkonda Sai Sreenivas & Kavya Reddy — Grand Reception" },
     frames: [
       { src: "/images/stories/bellam-srikonda/album/album-01-wf.jpg", webp: "/images/stories/bellam-srikonda/album/album-01-wf.webp", w: 1500, h: 2000 },
       { src: "/images/stories/bellam-srikonda/album/album-02-wf.jpg", webp: "/images/stories/bellam-srikonda/album/album-02-wf.webp", w: 1500, h: 1743 },
@@ -29,6 +31,7 @@ export const STORY_ALBUMS: Record<string, StoryAlbum> = {
     title: "Sireesh & Harshitha, page by page",
     intro: "An unhurried sequence of their celebration — laughter, ritual and the small looks that only the two of them noticed.",
     film: null,
+    youtube: { id: "csGBTVTPbAs", title: "Sireesh & Harshitha — Wedding Film" },
     frames: [
       { src: "/images/stories/sirish-and-harshitha/album/album-01-wf.jpg", webp: "/images/stories/sirish-and-harshitha/album/album-01-wf.webp", w: 1170, h: 1357 },
       { src: "/images/stories/sirish-and-harshitha/album/album-02-wf.jpg", webp: "/images/stories/sirish-and-harshitha/album/album-02-wf.webp", w: 1170, h: 1560 },
@@ -53,6 +56,7 @@ export const STORY_ALBUMS: Record<string, StoryAlbum> = {
     title: "Karthik & Gayathri, as they remember it",
     intro: "Turned like the pages of an heirloom book — rich colour, honest moments and the grace of a family coming together.",
     film: null,
+    youtube: { id: "KKVJckxvLiA", title: "Karthik & Gayathri — A Beautiful Beginning" },
     frames: [
       { src: "/images/stories/karthik-and-gayathri/album/album-01-wf.jpg", webp: "/images/stories/karthik-and-gayathri/album/album-01-wf.webp", w: 1500, h: 1730 },
       { src: "/images/stories/karthik-and-gayathri/album/album-02-wf.jpg", webp: "/images/stories/karthik-and-gayathri/album/album-02-wf.webp", w: 1500, h: 1730 },
@@ -111,26 +115,26 @@ export const STORY_ALBUMS: Record<string, StoryAlbum> = {
   },
   "vinitha-and-vivekananda": {
     kicker: "The Album",
-    title: "Vinitha & Vivekananda, in colour and in gold",
-    intro: "Henna and marigold, a reception in blush and black, and a wedding morning in ivory and gold — the frames we kept closest.",
+    title: "Vinitha & Vivekananda, in ivory and gold",
+    intro: "Getting ready, a quiet moment together, and the garlands and rituals under the mandap — the wedding-day frames we kept closest.",
     film: null,
     frames: [
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-01.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-01.webp", w: 1200, h: 1326 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-02.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-02.webp", w: 1200, h: 1342 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-03.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-03.webp", w: 1200, h: 1326 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-04.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-04.webp", w: 1200, h: 1340 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-05.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-05.webp", w: 1200, h: 1298 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-06.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-06.webp", w: 1200, h: 1298 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-07.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-07.webp", w: 1200, h: 1328 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-08.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-08.webp", w: 1200, h: 1298 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-09.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-09.webp", w: 1200, h: 1313 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-10.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-10.webp", w: 1200, h: 1301 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-11.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-11.webp", w: 1200, h: 1298 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-12.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-12.webp", w: 1200, h: 1293 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-13.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-13.webp", w: 1200, h: 1326 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-14.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-14.webp", w: 1200, h: 1327 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-15.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-15.webp", w: 1200, h: 1297 },
-      { src: "/images/stories/vinitha-and-vivekananda/album/album-16.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-16.webp", w: 1200, h: 1334 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-01.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-01.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-02.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-02.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-03.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-03.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-04.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-04.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-05.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-05.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-06.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-06.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-07.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-07.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-08.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-08.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-09.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-09.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-10.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-10.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-11.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-11.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-12.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-12.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-13.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-13.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-14.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-14.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-15.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-15.webp", w: 1067, h: 1512 },
+      { src: "/images/stories/vinitha-and-vivekananda/album/album-16.jpg", webp: "/images/stories/vinitha-and-vivekananda/album/album-16.webp", w: 1067, h: 1512 },
     ],
   },
   "nishanth-and-sanzena": {
@@ -138,6 +142,7 @@ export const STORY_ALBUMS: Record<string, StoryAlbum> = {
     title: "Nishanth & Sanzena, from Gandikota to the wedding",
     intro: "A lilac gown above the gorge, a walk down an empty road, haldi among sunflowers and a wedding in blush silk.",
     film: null,
+    youtube: { id: "s32UT21hnBg", title: "Nishanth & Sanzena — Couple Shoot Film" },
     frames: [
       { src: "/images/stories/nishanth-and-sanzena/album/album-01.jpg", webp: "/images/stories/nishanth-and-sanzena/album/album-01.webp", w: 1200, h: 1300 },
       { src: "/images/stories/nishanth-and-sanzena/album/album-02.jpg", webp: "/images/stories/nishanth-and-sanzena/album/album-02.webp", w: 1200, h: 1264 },

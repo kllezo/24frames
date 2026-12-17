@@ -88,9 +88,9 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     venue: "GMR Arena & Shamshabad Grounds",
     year: "2025",
     chapterKicker: "THE MONUMENTAL RECEPTION",
-    coverImage: "/images/stories/bellam-srikonda/IMG_6339-wf.jpg",
-    coverWebp: "/images/stories/bellam-srikonda/IMG_6339-wf.webp",
-    coverPosition: "center 18%",
+    coverImage: "/images/stories/bellam-srikonda/cover-hd.jpg",
+    coverWebp: "/images/stories/bellam-srikonda/cover-hd.webp",
+    coverPosition: "50% 30%",
     coverCaption: "An intimate whisper amidst the grand celebration — Kavya Reddy & Bellamkonda Sai Sreenivas",
     narrativeOverview:
       "When the scale of celebration reaches thousands and luminaries of cinema gather under cathedral chandeliers, the rarest art is discovering the quiet, unscripted glance where two people remain entirely alone together.",
@@ -160,7 +160,7 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     },
     framesCount: 7,
     nextStorySlug: "karthik-and-gayathri",
-    prevStorySlug: "vidya-sagar-and-harshitha",
+    prevStorySlug: "nishanth-and-sanzena",
     frames: [
       {
         id: "bs-01",
@@ -416,10 +416,10 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     venue: "Hyderabad Celebration Estate",
     year: "2025",
     chapterKicker: "RITUALS, REVELRY & RUNWAY",
-    coverImage: "/images/stories/hrithika-abhishek/IMG_6333_cropped.jpg",
-    coverWebp: "/images/stories/hrithika-abhishek/IMG_6333_cropped.webp",
-    coverPosition: "center 25%",
-    coverCaption: "Editorial harmony: Hrithika & Abhishek in bespoke lavender evening couture",
+    coverImage: "/images/stories/hrithika-abhishek/pt-cover.jpg",
+    coverWebp: "/images/stories/hrithika-abhishek/pt-cover.webp",
+    coverPosition: "50% 30%",
+    coverCaption: "Hrithika in purple Kanjeevaram silk with Abhishek, a quiet portrait in the garden",
     narrativeOverview:
       "A luminous multi-chapter wedding capturing the contrast between ancient ceremonial grace and modern festival exuberance—from the sacred purifying droplets of Mangalasnanam to an electrified celestial Sangeet.",
     curatorialStatement: [
@@ -493,90 +493,90 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
       {
         id: "ha-01",
         frameNo: "01",
-        filename: "IMG_6324.jpg",
-        url: "/images/stories/hrithika-abhishek/IMG_6324-wf.jpg",
-        webpUrl: "/images/stories/hrithika-abhishek/IMG_6324-wf.webp",
-        width: 1170,
-        height: 1629,
+        filename: "pt-frame-01.jpg",
+        url: "/images/stories/hrithika-abhishek/pt-frame-01.jpg",
+        webpUrl: "/images/stories/hrithika-abhishek/pt-frame-01.webp",
+        width: 1067,
+        height: 1462,
         aspect: "portrait",
-        caption: "Auspicious welcome: hand-carved heritage wooden temple doorway flanked by brass urulis and marigold garlands"
+        caption: "Hrithika in red Kanjeevaram silk and heritage gold on her wedding day"
       },
       {
         id: "ha-02",
         frameNo: "02",
-        filename: "IMG_6337.jpg",
-        url: "/images/stories/hrithika-abhishek/IMG_6337-wf.jpg",
-        webpUrl: "/images/stories/hrithika-abhishek/IMG_6337-wf.webp",
-        width: 1170,
-        height: 1617,
+        filename: "pt-frame-02.jpg",
+        url: "/images/stories/hrithika-abhishek/pt-frame-02.jpg",
+        webpUrl: "/images/stories/hrithika-abhishek/pt-frame-02.webp",
+        width: 1067,
+        height: 1462,
         aspect: "portrait",
-        caption: "Sacred Mangalasnanam: holy water streaming through a perforated brass plate, freezing crystalline droplets around the smiling bride"
+        caption: "Hrithika framed by carved wooden temple doors"
       },
       {
         id: "ha-03",
         frameNo: "03",
-        filename: "IMG_6334.jpg",
-        url: "/images/stories/hrithika-abhishek/IMG_6334-wf.jpg",
-        webpUrl: "/images/stories/hrithika-abhishek/IMG_6334-wf.webp",
-        width: 1050,
-        height: 1415,
+        filename: "pt-frame-03.jpg",
+        url: "/images/stories/hrithika-abhishek/pt-frame-03.jpg",
+        webpUrl: "/images/stories/hrithika-abhishek/pt-frame-03.webp",
+        width: 1067,
+        height: 1462,
         aspect: "portrait",
-        caption: "Bridal portrait of Hrithika in deep crimson Kanjeevaram silk saree and heritage gold jewelry beside a woven floral art tapestry"
+        caption: "Hrithika and Abhishek laughing together before the ceremony"
       },
       {
         id: "ha-04",
         frameNo: "04",
-        filename: "IMG_6338.jpg",
-        url: "/images/stories/hrithika-abhishek/IMG_6338-wf.jpg",
-        webpUrl: "/images/stories/hrithika-abhishek/IMG_6338-wf.webp",
-        width: 1168,
-        height: 1588,
+        filename: "pt-frame-04.jpg",
+        url: "/images/stories/hrithika-abhishek/pt-frame-04.jpg",
+        webpUrl: "/images/stories/hrithika-abhishek/pt-frame-04.webp",
+        width: 1067,
+        height: 1462,
         aspect: "portrait",
-        caption: "Groom portrait of Abhishek in an ivory-and-gold zardozi sherwani paired with a layered emerald haar"
+        caption: "Abhishek in an ivory sherwani on the morning of the wedding"
       },
       {
         id: "ha-05",
         frameNo: "05",
-        filename: "IMG_6325.jpg",
-        url: "/images/stories/hrithika-abhishek/IMG_6325-wf.jpg",
-        webpUrl: "/images/stories/hrithika-abhishek/IMG_6325-wf.webp",
-        width: 1170,
-        height: 700,
-        aspect: "landscape",
-        caption: "Sunlit daytime ceremony pavilion with cane lounge seating and pastel watercolor fabric streamers"
+        filename: "pt-frame-05.jpg",
+        url: "/images/stories/hrithika-abhishek/pt-frame-05.jpg",
+        webpUrl: "/images/stories/hrithika-abhishek/pt-frame-05.webp",
+        width: 1067,
+        height: 1462,
+        aspect: "portrait",
+        caption: "Hrithika in jasmine garlands under the mandap"
       },
       {
         id: "ha-06",
         frameNo: "06",
-        filename: "IMG_6322.jpg",
-        url: "/images/stories/hrithika-abhishek/IMG_6322-wf.jpg",
-        webpUrl: "/images/stories/hrithika-abhishek/IMG_6322-wf.webp",
-        width: 1170,
-        height: 670,
-        aspect: "landscape",
-        caption: "Monochrome ceiling installation featuring suspended mirror disco balls and crystal chains above the Sangeet floor"
+        filename: "pt-frame-06.jpg",
+        url: "/images/stories/hrithika-abhishek/pt-frame-06.jpg",
+        webpUrl: "/images/stories/hrithika-abhishek/pt-frame-06.webp",
+        width: 1067,
+        height: 1462,
+        aspect: "portrait",
+        caption: "Hrithika laughing through the talambralu"
       },
       {
         id: "ha-07",
         frameNo: "07",
-        filename: "IMG_6323.jpg",
-        url: "/images/stories/hrithika-abhishek/IMG_6323-wf.jpg",
-        webpUrl: "/images/stories/hrithika-abhishek/IMG_6323-wf.webp",
-        width: 1170,
-        height: 692,
-        aspect: "landscape",
-        caption: "Concert Sangeet stage illuminated by intelligent beam lighting and a monumental glowing H & A monogram"
+        filename: "pt-frame-07.jpg",
+        url: "/images/stories/hrithika-abhishek/pt-frame-07.jpg",
+        webpUrl: "/images/stories/hrithika-abhishek/pt-frame-07.webp",
+        width: 1067,
+        height: 1462,
+        aspect: "portrait",
+        caption: "Abhishek tying the mangalsutra as the family looks on"
       },
       {
         id: "ha-08",
         frameNo: "08",
-        filename: "IMG_6333.jpg",
-        url: "/images/stories/hrithika-abhishek/IMG_6333-wf.jpg",
-        webpUrl: "/images/stories/hrithika-abhishek/IMG_6333-wf.webp",
-        width: 1170,
-        height: 1271,
+        filename: "pt-frame-08.jpg",
+        url: "/images/stories/hrithika-abhishek/pt-frame-08.jpg",
+        webpUrl: "/images/stories/hrithika-abhishek/pt-frame-08.webp",
+        width: 1067,
+        height: 1462,
         aspect: "portrait",
-        caption: "Editorial couple portrait: Hrithika & Abhishek in harmonized lavender evening couture"
+        caption: "Hrithika and Abhishek under the floral mandap, newly married"
       }
     ]
   },
@@ -591,9 +591,9 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     venue: "Botanical Glasshouse & Pavilion",
     year: "2025",
     chapterKicker: "BOTANICAL HARMONY & UNREHEARSED JOY",
-    coverImage: "/images/stories/karthik-and-gayathri/IMG_6330_stories_cover-wf.jpg",
-    coverWebp: "/images/stories/karthik-and-gayathri/IMG_6330_stories_cover-wf.webp",
-    coverPosition: "54% 8%",
+    coverImage: "/images/stories/karthik-and-gayathri/IMG_6330-wf.jpg",
+    coverWebp: "/images/stories/karthik-and-gayathri/IMG_6330-wf.webp",
+    coverPosition: "50% 30%",
     coverCaption: "Intimate forehead embrace: Gayathri in emerald silk & Karthik in ceremonial ivory",
     narrativeOverview:
       "Set against a sun-drenched conservatory of cascading blush blooms, terracotta urns, and open verandas, Karthik and Gayathri's wedding unfolded with breezy elegance, spontaneous dance, and quiet, soulful intimacy.",
@@ -990,22 +990,22 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
     slug: "vinitha-and-vivekananda",
     title: "Vinitha & Vivekananda",
     shortTitle: "Vinitha & Vivekananda",
-    subtitle: "Mehendi, Haldi, Reception & Wedding",
+    subtitle: "The Wedding Day",
     coupleNames: "Vinitha & Vivekananda",
     category: "Wedding",
     location: "",
     venue: "",
     year: "2025",
-    chapterKicker: "MEHENDI · HALDI · RECEPTION · WEDDING",
+    chapterKicker: "THE BRIDE · THE MANDAP · THE VOWS",
     coverImage: "/images/stories/vinitha-and-vivekananda/cover.jpg",
     coverWebp: "/images/stories/vinitha-and-vivekananda/cover.webp",
     coverPosition: "50% 30%",
-    coverCaption: "Vinitha and Vivekananda in ivory and gold on their wedding morning",
+    coverCaption: "Vinitha and Vivekananda close together in ivory and gold on their wedding day",
     narrativeOverview:
-      "Mehendi and haldi in bright colour, a reception in blush and black against gold, and a wedding morning in ivory and gold.",
+      "A wedding day in ivory and gold — the bride getting ready, a quiet moment together, and the garlands and rituals under the mandap.",
     curatorialStatement: [
-      "The celebrations began with henna and marigold — Vinitha laughing through the mehendi, the groom's family dancing through haldi.",
-      "The reception was blush and black against a wall of gold petals; the wedding morning that followed was quieter, all ivory silk and soft light."
+      "The day began quietly — Vinitha in ivory silk and diamonds, getting ready in soft light, and Vivekananda in white and gold on the lawn.",
+      "Then the mandap: garlands exchanged under a canopy of flowers, family gathered close, and the rituals that made it a marriage."
     ],
     editorialSection: {
       chapterBadge: "WEDDING",
@@ -1016,25 +1016,25 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
       },
       provenance: {
         label: "Coverage",
-        value: "Mehendi, haldi, reception & wedding"
+        value: "The wedding day"
       },
       exhibitionFocus: {
         label: "Editorial Style",
         value: "Natural light, colour & quiet portraits"
       },
       narrativeLead:
-        "Four days of celebration, from henna to the wedding morning.",
+        "One wedding day, from getting ready to the vows.",
       curatorialStatement: [
-        "The celebrations began with henna and marigold — Vinitha laughing through the mehendi, the groom's family dancing through haldi.",
-        "The reception was blush and black against a wall of gold petals; the wedding morning that followed was quieter, all ivory silk and soft light."
+        "The day began quietly — Vinitha in ivory silk and diamonds, getting ready in soft light, and Vivekananda in white and gold on the lawn.",
+        "Then the mandap: garlands exchanged under a canopy of flowers, family gathered close, and the rituals that made it a marriage."
       ]
     },
     galleryEditorial: {
       badge: "THE PORTRAITS",
       title: "The Portraits",
-      subtitle: "Quiet frames from between the ceremonies.",
+      subtitle: "Quiet frames from the wedding day.",
       narrativeFragments: [
-        { chapter: "Monochrome", note: "Vinitha, in black and white.", position: "right" },
+        { chapter: "The Mandap", note: "Garlands, exchanged.", position: "right" },
         { chapter: "The Groom", note: "Vivekananda on the open lawn.", position: "left" }
       ]
     },
@@ -1042,7 +1042,7 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
       tag: "Wedding",
       heading: "Tell Us About Your Celebration",
       body:
-        "From the mehendi to the wedding morning, we would love to hear what you are planning.",
+        "From getting ready to the vows, we would love to hear what you are planning.",
       primaryButtonText: "Explore Commission Availability →",
       secondaryButtonText: "Return to All Stories"
     },
@@ -1056,10 +1056,10 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
         filename: "still-01.jpg",
         url: "/images/stories/vinitha-and-vivekananda/still-01.jpg",
         webpUrl: "/images/stories/vinitha-and-vivekananda/still-01.webp",
-        width: 1200,
-        height: 1385,
+        width: 1067,
+        height: 1512,
         aspect: "portrait",
-        caption: "Vinitha in black and white, her hand raised to her face"
+        caption: "Vinitha and Vivekananda exchanging garlands under the mandap"
       },
       {
         id: "vv-02",
@@ -1067,10 +1067,10 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
         filename: "still-02.jpg",
         url: "/images/stories/vinitha-and-vivekananda/still-02.jpg",
         webpUrl: "/images/stories/vinitha-and-vivekananda/still-02.webp",
-        width: 1200,
-        height: 1324,
+        width: 1066,
+        height: 1512,
         aspect: "portrait",
-        caption: "Vivekananda in ivory on an open lawn under a clear sky"
+        caption: "Vinitha in garlands, holding the kalasham during the rituals"
       },
       {
         id: "vv-03",
@@ -1078,10 +1078,10 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
         filename: "still-03.jpg",
         url: "/images/stories/vinitha-and-vivekananda/still-03.jpg",
         webpUrl: "/images/stories/vinitha-and-vivekananda/still-03.webp",
-        width: 1200,
-        height: 1298,
+        width: 1067,
+        height: 1512,
         aspect: "portrait",
-        caption: "Vinitha and Vivekananda before a wall of gold petals at the reception"
+        caption: "Vinitha smiling through the talambralu"
       }
     ]
   },
@@ -1146,7 +1146,7 @@ export const STORIES_DATA: Record<string, StoryDetail> = {
       secondaryButtonText: "Return to All Stories"
     },
     framesCount: 3,
-    nextStorySlug: "jaswanth-and-sai-swetha",
+    nextStorySlug: "bellam-srikonda",
     prevStorySlug: "vinitha-and-vivekananda",
     frames: [
       {
@@ -1199,6 +1199,4 @@ export const STORIES_LIST: StoryDetail[] = [
   STORIES_DATA["sirish-and-harshitha"],
   STORIES_DATA["vinitha-and-vivekananda"],
   STORIES_DATA["nishanth-and-sanzena"],
-  STORIES_DATA["jaswanth-and-sai-swetha"],
-  STORIES_DATA["vidya-sagar-and-harshitha"],
 ];

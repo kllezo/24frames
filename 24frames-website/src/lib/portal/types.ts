@@ -12,7 +12,7 @@
                                    ↘ rejected → (sales revises) → pending_approval
    ============================================================ */
 
-import type { Deliverable } from "@/lib/commission/deliverables";
+import type { CoupleShoot, Deliverable } from "@/lib/commission/deliverables";
 import type { CommissionDraft, CommissionQuote } from "@/lib/commission/types";
 
 export type PortalRole = "client" | "sales" | "owner";
@@ -266,7 +266,8 @@ export interface QuoteEvent {
     | "revived"
     | "production"
     | "payment"
-    | "deliverables";
+    | "deliverables"
+    | "couple_shoot";
   note?: string;
   price?: number;
 }
@@ -345,8 +346,10 @@ export interface PortalQuote {
   payments?: Payment[];
   /** Deliverables tailored by the sales team (null = the studio's standard list). */
   deliverables?: Deliverable[] | null;
-  /** The last time the studio changed the deliverables — shown to the client until they open it. */
+  /** The last time the studio changed the quotation (price, deliverables or couple shoot) — shown to the client until they open it. */
   deliverablesUpdate?: { at: string; by: string; note: string; seenByClient: boolean } | null;
+  /** The proposal's "Couple Photoshoot" block, tailored by the team (null = the studio's standard offer). */
+  coupleShoot?: CoupleShoot | null;
 }
 
 /** True when the client has saved changes the studio hasn't been told about. */
@@ -393,6 +396,7 @@ export function forClient(q: PortalQuote, manager: ManagerCard | null = null) {
     lastSharedAt: q.lastSharedAt ?? null,
     consultations: (q.consultations ?? []).map((c) => ({ at: c.at, mode: c.mode, by: c.by })),
     deliverables: q.deliverables ?? null,
+    coupleShoot: q.coupleShoot ?? null,
     deliverablesUpdate: q.deliverablesUpdate ? { at: q.deliverablesUpdate.at, note: q.deliverablesUpdate.note, seen: q.deliverablesUpdate.seenByClient } : null,
   };
 }

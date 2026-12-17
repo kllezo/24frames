@@ -190,8 +190,10 @@ function QuoteCard({
 }) {
   const ready = q.status === "sent" || q.status === "accepted";
   const [wantPdf, setWantPdf] = useState(false);
+  // A quotation the studio just changed has its new PDF prepared, ready to download.
+  const freshUpdate = !!(q.deliverablesUpdate && !q.deliverablesUpdate.seen);
   const { state } = useProposalPdf(
-    wantPdf ? { draft: q.draft, quote: q.quote, config, reference: q.reference, issuedAt: q.updatedAt, consultant: "24 Frames", finalPrice: q.finalPrice, deliverables: q.deliverables } : null,
+    wantPdf || (freshUpdate && ready) ? { draft: q.draft, quote: q.quote, config, reference: q.reference, issuedAt: q.updatedAt, consultant: "24 Frames", finalPrice: q.finalPrice, deliverables: q.deliverables, coupleShoot: q.coupleShoot } : null,
   );
   const names = coupleNames(q.draft.couple, "Your celebration");
   const events = q.draft.events.map((e) => eventDisplayName(e, config));
@@ -226,10 +228,23 @@ function QuoteCard({
         {dlNotice && (
           <div className={px.cardNotice} role="status">
             <p>
-              <b>24 Frames updated your deliverables</b> · {formatDateLong(dlNotice.at.slice(0, 10))}
+              <b>24 Frames updated your quotation</b> · {formatDateLong(dlNotice.at.slice(0, 10))}
               {dlNotice.note && <span> — “{dlNotice.note}”</span>}
             </p>
-            <p className={px.cardNoticeFine}>Your quotation PDF now lists them.</p>
+            <p className={px.cardNoticeFine}>Your quotation PDF has been updated with the changes.</p>
+            {ready && (
+              <button
+                type="button"
+                className={base.btnPrimary}
+                disabled={state.status !== "ready"}
+                onClick={() => {
+                  if (state.status === "ready") downloadBlob(state.blob, state.filename);
+                  markSeen();
+                }}
+              >
+                {state.status === "ready" ? "Download new PDF" : "Preparing the new PDF…"}
+              </button>
+            )}
             <button type="button" className={base.btnText} onClick={markSeen}>Got it</button>
           </div>
         )}
@@ -238,8 +253,11 @@ function QuoteCard({
         <span className={`${px.chip} ${px[`chip_${q.status}`] ?? ""}`}>{q.statusLabel}</span>
         {ready ? (
           <p className={px.cardPrice}>
+            {q.finalPrice !== null && q.finalPrice < q.quote.grandTotal && (
+              <s className={px.cardNoticeFine}>{formatINR(q.quote.grandTotal)}</s>
+            )}
             {formatINR(q.finalPrice ?? q.quote.grandTotal)}
-            <small>Your quotation</small>
+            <small>{q.finalPrice !== null && q.finalPrice < q.quote.grandTotal ? "Your discounted price" : "Your quotation"}</small>
           </p>
         ) : (
           <p className={px.cardPrice}>
@@ -268,7 +286,7 @@ function QuoteCard({
               }}
               disabled={state.status === "rendering"}
             >
-              {state.status === "rendering" ? "Preparing PDF…" : state.status === "ready" ? "Download PDF" : "Prepare PDF"}
+              {state.status === "rendering" ? "Preparing PDF…" : state.status === "ready" ? "Download latest PDF" : "Prepare PDF"}
             </button>
           )}
           {(q.status === "accepted" || q.status === "pending_approval" || q.status === "approved" || q.status === "rejected") && (

@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import styles from "./Footer.module.css";
 
 /* The closing credits — the site ends the way a film does: on deep forest
-   green, a strip of film running across the top, the invitation set large,
+   green, the invitation set large,
    the credits in four quiet columns and the name of the house cut into the
    bottom edge. The only motion is the marquee and the seal, and both rest
    whenever the footer is off screen or motion is reduced. */
@@ -96,8 +96,6 @@ export default function Footer({ hideCommissionCta = false }: FooterProps) {
 
   return (
     <footer ref={footerRef} className={styles.footer} role="contentinfo">
-      {/* A strip of film across the top edge */}
-      <div className={styles.filmStrip} aria-hidden="true" />
 
       <div className={styles.container}>
         {/* ── The invitation ── */}

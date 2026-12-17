@@ -86,7 +86,7 @@
 }
 .heroBrand { grid-area: brand; display: flex; align-items: center; gap: 1.25rem; animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
 .heroLogo { display: block; width: clamp(9rem, 13vw, 12rem); height: auto; }
-.heroKicker { margin: 0; padding-left: 1.25rem; border-left: 1px solid rgba(214, 184, 120, 0.55); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #e2c988; }
+.heroKicker { margin: 0; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #e2c988; }
 .heroTitle { grid-area: title; margin: 0; font-family: var(--font-headline, "Cormorant Garamond", serif); font-weight: 500; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -0.02em; max-width: 16ch; }
 .word { display: inline-block; overflow: hidden; vertical-align: top; margin-right: 0.22em; padding-bottom: 0.08em; }
 .word > span { display: inline-block; animation: wordUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }

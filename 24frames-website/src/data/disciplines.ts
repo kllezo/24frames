@@ -276,8 +276,8 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
       "From high-octane Sangeet choreographies to prestigious institutional galas—such as the ET Excellence Awards and Sree Vidyanikethan Annual Day celebrations—we document the electric energy of cultural gatherings.",
       "Our proprietary low-light colour science ensures that stage lighting, laser arrays, and floral projections are rendered with cinematic fidelity without blown highlights."
     ],
-    heroImage: "/images/disciplines/events/IMG_6485-wf.jpg",
-    heroFocus: "50% 60%",
+    heroImage: "/images/disciplines/events/pt-event-01-wf.jpg",
+    heroFocus: "50% 45%",
     heroAspect: "cinematic",
     href: "/disciplines/events",
     metadata: {
@@ -291,58 +291,82 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     gallery: [
       {
         id: "e-01",
-        title: "The drummer",
-        client: "Royal Reception Gala",
-        image: "/images/disciplines/events/IMG_6487-wf.jpg",
-        caption: "Rhythm under the lights",
+        title: "The Night of the Stars",
+        client: "The Night of the Stars · Scene Setters",
+        image: "/images/disciplines/events/pt-event-02-wf.jpg",
+        caption: "The stage, before the first song",
         aspect: "portrait"
       },
       {
         id: "e-02",
-        title: "Live in concert",
-        client: "Live Sangeet & Orchestral Evening",
-        image: "/images/disciplines/events/IMG_6492-wf.jpg",
-        caption: "A voice that filled the hall",
-        aspect: "portrait"
-      },
-      {
-        id: "e-03",
-        title: "On the mic",
-        client: "Grand Reception Gala",
-        image: "/images/disciplines/events/IMG_6486-wf.jpg",
-        caption: "A performer, mid-verse",
-        aspect: "portrait"
-      },
-      {
-        id: "e-04",
         title: "Centre stage",
-        client: "Celebration Gala Evening",
-        image: "/images/disciplines/events/IMG_6490-wf.jpg",
+        client: "The Night of the Stars · Scene Setters",
+        image: "/images/disciplines/events/pt-event-03-wf.jpg",
         caption: "One voice, one spotlight",
         aspect: "portrait"
       },
       {
-        id: "e-05",
-        title: "The stage",
-        client: "Fashion & Cultural Gala Feature · Anusha",
-        image: "/images/disciplines/events/IMG_6485-wf.jpg",
-        caption: "Light, smoke and movement",
+        id: "e-03",
+        title: "The finale",
+        client: "The Night of the Stars · Scene Setters",
+        image: "/images/disciplines/events/pt-event-04-wf.jpg",
+        caption: "The whole line-up, together on stage",
         aspect: "landscape"
       },
       {
-        id: "e-06",
-        title: "The beat",
-        client: "Cultural Evening Gala",
-        image: "/images/disciplines/events/IMG_6491.jpg",
-        caption: "A dhol and a crowd in step",
+        id: "e-04",
+        title: "The crowd",
+        client: "The Night of the Stars · Scene Setters",
+        image: "/images/disciplines/events/pt-event-01-wf.jpg",
+        caption: "A full house under the lights",
+        aspect: "landscape"
+      },
+      {
+        id: "e-05",
+        title: "The keynote",
+        client: "SIWPC Global 2026",
+        image: "/images/disciplines/events/pt-event-05-wf.jpg",
+        caption: "An address to the industry",
         aspect: "portrait"
       },
       {
+        id: "e-06",
+        title: "Opening night",
+        client: "SIWPC Global 2026",
+        image: "/images/disciplines/events/pt-event-06-wf.jpg",
+        caption: "Light, smoke and a live band",
+        aspect: "landscape"
+      },
+      {
         id: "e-07",
-        title: "The award",
-        client: "Grand Reception Evening",
-        image: "/images/disciplines/events/IMG_6482.jpg",
-        caption: "A win, said into the mic",
+        title: "Live set",
+        client: "SIWPC Global 2026",
+        image: "/images/disciplines/events/pt-event-07-wf.jpg",
+        caption: "A guitarist under green light",
+        aspect: "portrait"
+      },
+      {
+        id: "e-08",
+        title: "The awards",
+        client: "SIWPC Global 2026",
+        image: "/images/disciplines/events/pt-event-08-wf.jpg",
+        caption: "Honours on the main stage",
+        aspect: "landscape"
+      },
+      {
+        id: "e-09",
+        title: "The gala",
+        client: "SIWPC Global 2026",
+        image: "/images/disciplines/events/pt-event-09-wf.jpg",
+        caption: "The red carpet, closing night",
+        aspect: "portrait"
+      },
+      {
+        id: "e-10",
+        title: "Final night",
+        client: "SIWPC Global 2026",
+        image: "/images/disciplines/events/pt-event-10-wf.jpg",
+        caption: "The last performance of the week",
         aspect: "portrait"
       }
     ],
