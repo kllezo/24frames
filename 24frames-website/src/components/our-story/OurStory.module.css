@@ -152,15 +152,17 @@
 .inaugHead .kicker { grid-column: 1 / -1; margin-bottom: 0; }
 .inaugHead .h2 { margin: 0; }
 .inaugHead .body { margin: 0; }
-/* Every photograph in the gallery shares one row height, so tops and
-   bottoms run in straight lines. Rows: wide · tall · wide (twice), then
-   three wides. */
+/* Photographs in a row share one height, so tops and bottoms run in
+   straight lines. Rows: wide · tall · wide, then three wides, then two
+   wides at their natural 3:2. */
 .gallery { max-width: 87.5rem; margin: 0 auto; display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 1.75rem); row-gap: clamp(1.5rem, 3vw, 2.5rem); }
 .shot { margin: 0; grid-column: span 12; min-width: 0; }
 .shot.tall { grid-column: span 6; }
-.shot:nth-child(n + 7) { grid-column: span 10; }
+.shot:nth-child(n + 4) { grid-column: span 10; }
+.shot:nth-child(n + 7) { grid-column: span 15; }
 .shotImg { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: #e7dfcf; box-shadow: 0 1.75rem 3.5rem -2.5rem rgba(20, 23, 19, 0.5); }
 .shot .shotImg { aspect-ratio: auto; height: clamp(12rem, 25vw, 23rem); }
+.shot:nth-child(n + 7) .shotImg { height: auto; aspect-ratio: 3 / 2; }
 .shot figcaption { display: flex; gap: 0.75rem; align-items: baseline; padding-top: 0.8rem; font-family: var(--font-headline, "Cormorant Garamond", serif); font-size: 1.1rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .shot figcaption span { font-family: var(--font-mono, "Space Mono", monospace); font-size: 0.6875rem; color: var(--gold); }
 @media (hover: hover) and (pointer: fine) {

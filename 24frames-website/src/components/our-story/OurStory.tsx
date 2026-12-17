@@ -24,16 +24,15 @@ const MILESTONES: { year: string; title: string; text: string }[] = [
   { year: "2026", title: "On the TEDx stage", text: "Phani shares his photography and entrepreneurship journey at TEDx KLH University." },
 ];
 
-type Photo = { src: string; alt: string; caption: string; shape: "wide" | "tall" };
+type Photo = { src: string; alt: string; caption: string; shape: "wide" | "tall"; focus?: string };
 const VISIT: Photo[] = [
   { src: "visit-01", alt: "Phani Gogireddy embracing Manchu Manoj as he arrives at the 24 Frames office", caption: "A welcome a year in the making", shape: "wide" },
   { src: "visit-03", alt: "Manchu Manoj seated in a vehicle outside the office, smiling", caption: "The arrival", shape: "tall" },
   { src: "visit-04", alt: "Guests looking at the framed photographs on the office's teal wall", caption: "The wall of frames", shape: "wide" },
   { src: "visit-08", alt: "Manchu Manoj writing a message on the office whiteboard", caption: "A note for the team", shape: "wide" },
-  { src: "visit-14", alt: "Manchu Manoj and Bhuma Mounika standing together in the office", caption: "Manoj & Mounika", shape: "tall" },
+  { src: "launch-01", alt: "Manchu Manoj congratulating Phani Gogireddy at his desk on the day the 24 Frames office opened", caption: "Launch day, July 2025", shape: "wide", focus: "52% 50%" },
   { src: "visit-06", alt: "Phani Gogireddy presenting a gift to Manchu Manoj and Bhuma Mounika", caption: "With gratitude", shape: "wide" },
   { src: "visit-10", alt: "Phani with Manchu Manoj and Bhuma Mounika seated at a desk, laughing", caption: "An unhurried afternoon", shape: "wide" },
-  { src: "visit-13", alt: "Manchu Manoj holding a framed painting presented by the team", caption: "A frame to keep", shape: "wide" },
   { src: "visit-11", alt: "Phani Gogireddy with Manchu Manoj and Bhuma Mounika in the office corridor", caption: "Together, one year on", shape: "wide" },
 ];
 
@@ -197,8 +196,8 @@ export default function OurStory() {
           <h2 id="os-inaug" className={s.h2} data-reveal>A beginning, <em>blessed.</em></h2>
           <p className={s.body} data-reveal>
             In 2025, Manchu Manoj inaugurated the new 24 Frames office — with just a day&apos;s notice — and with it the launch of Alankara Event Decor
-            Company. Exactly one year later, he and Bhuma Mounika walked back in to spend an afternoon with the team. These photographs are from that
-            return visit.
+            Company. Exactly one year later, he and Bhuma Mounika walked back in to spend an afternoon with the team. These photographs are from
+            launch day and that return visit.
           </p>
         </header>
         <div className={s.gallery}>
@@ -207,14 +206,14 @@ export default function OurStory() {
               <div className={s.shotImg}>
                 <picture>
                   <source type="image/webp" srcSet={`/images/our-story/${p.src}-mobile.webp 900w, /images/our-story/${p.src}.webp 1800w`} sizes="(max-width: 767px) 100vw, 45vw" />
-                  <img src={`/images/our-story/${p.src}.jpg`} alt={p.alt} loading="lazy" decoding="async" />
+                  <img src={`/images/our-story/${p.src}.jpg`} alt={p.alt} loading="lazy" decoding="async" style={p.focus ? { objectPosition: p.focus } : undefined} />
                 </picture>
               </div>
               <figcaption><span>{String(i + 1).padStart(2, "0")}</span>{p.caption}</figcaption>
             </figure>
           ))}
         </div>
-        <p className={s.source} data-reveal>Photographs shared by Phani Gogireddy on Instagram, May 18, 2026.</p>
+        <p className={s.source} data-reveal>Launch day: July 10, 2025. Return visit: photographs shared by Phani Gogireddy on Instagram, May 18, 2026.</p>
       </section>
 
       {/* 6 — The people */}
