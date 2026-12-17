@@ -9,7 +9,7 @@ import DeskTop from "./DeskTop";
 import { Funnel, Ring, Trend, lakh } from "./charts";
 import { formatDateLong, formatINR } from "@/lib/commission/format";
 import type { RepStats } from "@/lib/portal/metrics";
-import { PRODUCTION_LABEL, SOURCE_LABEL, type LeadSource, type ProductionStatus, type PublicAccount } from "@/lib/portal/types";
+import { SOURCE_LABEL, type LeadSource, type ProductionStatus, type PublicAccount } from "@/lib/portal/types";
 
 interface Founder {
   revenueThisMonth: number;
@@ -248,11 +248,11 @@ export default function FounderDesk({ me }: { me: PublicAccount }) {
               {f?.upcoming.map((u) => (
                 <li key={u.id}>
                   <span className={ix.listTitle}>
-                    <a href={`/desk/production?q=${u.id}`}>{u.couple}</a>
+                    <a href={`/desk?q=${u.id}`}>{u.couple}</a>
                   </span>
                   <span className={ix.pill}>{formatDateLong(u.date)}</span>
                   <span className={ix.listSub}>
-                    {[u.city, `${u.occasions} occasions`, u.production ? PRODUCTION_LABEL[u.production] : null, u.manager].filter(Boolean).join(" · ")}
+                    {[u.city, `${u.occasions} occasions`, u.manager].filter(Boolean).join(" · ")}
                   </span>
                 </li>
               ))}

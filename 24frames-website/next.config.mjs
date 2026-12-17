@@ -76,6 +76,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The desk's Production page was retired; old bookmarks land on the desk.
+      { source: "/desk/production", destination: "/desk", permanent: false },
       {
         source: "/work/bellamkonda-kavya-reception",
         destination: "/stories/bellam-srikonda",

@@ -7,7 +7,7 @@ import px from "./portal.module.css";
 import ix from "./insights.module.css";
 import type { DeskNotification, PublicAccount } from "@/lib/portal/types";
 
-export type DeskPage = "dashboard" | "quotes" | "converted" | "clients" | "production" | "links" | "analytics" | "team" | "access";
+export type DeskPage = "dashboard" | "quotes" | "converted" | "clients" | "links" | "analytics" | "team" | "access";
 
 const ago = (iso: string) => {
   const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
@@ -27,7 +27,6 @@ export default function DeskTop({ me, current }: { me: PublicAccount; current: D
     { id: "quotes", href: "/desk", label: "Quotations" },
     { id: "clients", href: "/desk/clients", label: "Clients" },
     { id: "converted", href: "/desk/converted", label: "Converted" },
-    { id: "production", href: "/desk/production", label: "Production" },
     { id: "links", href: "/desk/price-links", label: "Price links" },
   ];
   const admin: { id: DeskPage; href: string; label: string; note: string }[] = me.superadmin

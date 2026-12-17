@@ -19,7 +19,6 @@ import type { StudioConfig } from "@/lib/commission/types";
 import {
   CONSULT_LABEL,
   LOST_LABEL,
-  PRODUCTION_LABEL,
   STATUS_LABEL,
   hasUnsharedChanges,
   type LostReason,
@@ -794,15 +793,6 @@ function Outcome({
             <span className={px.priceValue}>{formatINR(Math.max(value - received, 0))}</span>
           </div>
         </div>
-        {q.production && (
-          <p className={px.callout}>
-            <b>Production · {PRODUCTION_LABEL[q.production.status]}</b>
-            {q.production.dueDate ? ` · delivery due ${formatDateLong(q.production.dueDate)}` : ""} ·{" "}
-            <a href={`/desk/production?q=${q.id}`} data-no-transition>
-              Open the production brief →
-            </a>
-          </p>
-        )}
         {(q.payments ?? []).length > 0 && (
           <ul className={px.consultList}>
             {(q.payments ?? []).map((p) => (

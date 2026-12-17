@@ -8,7 +8,7 @@ import ix from "./insights.module.css";
 import DeskTop from "./DeskTop";
 import { formatDateLong, formatINR } from "@/lib/commission/format";
 import type { RepStats } from "@/lib/portal/metrics";
-import { PRODUCTION_LABEL, type FollowUp, type ProductionStatus, type PublicAccount } from "@/lib/portal/types";
+import { type FollowUp, type ProductionStatus, type PublicAccount } from "@/lib/portal/types";
 
 interface Row {
   id: string;
@@ -235,12 +235,11 @@ export default function SalesDashboard({ me }: { me: PublicAccount }) {
               {data?.bookings.map((b) => (
                 <li key={b.id}>
                   <span className={ix.listTitle}>
-                    <a href={`/desk/production?q=${b.id}`}>{b.couple}</a>
+                    <a href={`/desk?q=${b.id}`}>{b.couple}</a>
                   </span>
                   <span className={ix.listValue}>{formatINR(b.value)}</span>
                   <span className={ix.listSub}>
                     {b.reference} · booked {formatDateLong(b.bookedAt.slice(0, 10))}
-                    {b.production ? ` · ${PRODUCTION_LABEL[b.production]}` : ""}
                   </span>
                 </li>
               ))}
