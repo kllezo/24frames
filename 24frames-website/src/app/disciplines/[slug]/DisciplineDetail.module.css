@@ -1197,3 +1197,36 @@
   font-size: 0.9rem;
   color: rgba(9, 69, 62, 0.65);
 }
+
+/* Three to five films: a feature on the left, the rest as a lineup beside it. */
+.filmsGrid.filmsLineup {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+}
+.filmsLineup .filmLead { grid-row: 1 / span var(--side, 3); }
+.filmsLineup .filmLead figcaption b { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.filmsLineup .filmSide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding-bottom: clamp(1rem, 1.8vw, 1.4rem);
+  border-bottom: 1px solid rgba(9, 69, 62, 0.14);
+}
+.filmsLineup .filmSide:last-child { border-bottom: 0; }
+.filmsLineup .filmSide .filmFrame { border-radius: 0.75rem; }
+.filmsLineup .filmSide figcaption {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0;
+  white-space: normal;
+}
+.filmsLineup .filmSide figcaption b { font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+@media (max-width: 960px) {
+  .filmsGrid.filmsLineup { grid-template-columns: minmax(0, 1fr); }
+  .filmsLineup .filmLead { grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .filmsLineup .filmSide { grid-template-columns: minmax(0, 1fr); }
+}

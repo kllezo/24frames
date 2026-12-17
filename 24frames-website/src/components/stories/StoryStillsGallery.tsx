@@ -96,15 +96,6 @@ export default function StoryStillsGallery({ frames, storyTitle, editorial, film
 
 
 
-  const fragments = editorial?.narrativeFragments && editorial.narrativeFragments.length > 0
-    ? editorial.narrativeFragments
-    : [
-        {
-          chapter: "Curatorial Record",
-          note: "Preserved in uncompressed medium-format truth.",
-          position: "right" as const,
-        },
-      ];
 
   const renderFrameCard = (frame: StoryFrame, originalIndex: number) => {
     const isLandscape = frame.aspect === "landscape";
@@ -248,25 +239,6 @@ export default function StoryStillsGallery({ frames, storyTitle, editorial, film
     );
   };
 
-  const renderNarrativeNote = (
-    fragmentIndex: number,
-    fallbackAlign: "left" | "right" | "center" = "left",
-    forceAlign: boolean = false
-  ) => {
-    const fragment = fragments[fragmentIndex % fragments.length];
-    const align = forceAlign ? fallbackAlign : (fragment.position || fallbackAlign);
-
-    return (
-      <div
-        key={`note-${fragmentIndex}-${fragment.chapter}`}
-        className={`${styles.narrativeNote} ${styles[`align_${align}`]}`}
-      >
-        <span className={styles.noteChapter}>{fragment.chapter}</span>
-        <p className={styles.notePoem}>{fragment.note}</p>
-      </div>
-    );
-  };
-
   const badgeText = editorial?.badge || "SELECTED EXHIBITION STILLS";
   const titleText = editorial?.title || "The Archival Sequence";
   const subtitleText =
@@ -304,8 +276,6 @@ export default function StoryStillsGallery({ frames, storyTitle, editorial, film
         {/* ── 2X HERO EXHIBITION CENTERPIECE SPREAD (FRAME 07) ── */}
         {centerpieceItem && (
           <div className={styles.centerpieceSpread}>
-            {/* Exactly 1 Curated Handwritten Quote in Natural Whitespace above Centerpiece */}
-            {renderNarrativeNote(0, "center", true)}
             {renderCenterpieceCard(centerpieceItem.frame, centerpieceItem.originalIndex)}
           </div>
         )}
@@ -325,7 +295,6 @@ export default function StoryStillsGallery({ frames, storyTitle, editorial, film
         <div className={styles.mobileSequentialView}>
           {frames.map((frame, index) => (
             <div key={frame.id} className={styles.mobileSlot}>
-              {index === actualCenterpieceIdx - 1 && renderNarrativeNote(0, "center")}
               {index === actualCenterpieceIdx
                 ? renderCenterpieceCard(frame, index)
                 : renderFrameCard(frame, index)}

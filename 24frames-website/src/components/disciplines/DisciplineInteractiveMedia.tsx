@@ -153,7 +153,10 @@ export default function DisciplineInteractiveMedia({
   /* Editorial mosaic: blocks of five — one feature frame beside four smaller
      ones, the feature alternating sides; a short final block shares the
      row evenly. */
+  // Weddings: an editorial stagger — portrait frames in three columns, the middle one set lower.
+  const staggered = shortTitle.toLowerCase() === "weddings";
   const tileClass = (i: number) => {
+    if (staggered) return styles.staggerTile;
     // A single frame left over would sit alone: lay the last six out as two rows of three.
     if (gallery.length >= 6 && gallery.length % 5 === 1 && i >= gallery.length - 6) return styles.tail3;
     const block = Math.floor(i / 5);
@@ -168,6 +171,7 @@ export default function DisciplineInteractiveMedia({
     <article
       key={item.id}
       className={`${styles.galleryCard} ${tileClass(originalIndex) ?? ""}`}
+      style={{ order: originalIndex }}
       onClick={() => setActiveImageIndex(originalIndex)}
       role="button"
       tabIndex={0}
@@ -236,9 +240,19 @@ export default function DisciplineInteractiveMedia({
               <h2 className={styles.sectionTitle}>{shortTitle} gallery</h2>
             </div>
 
-            <div className={styles.galleryGrid}>
-              {gallery.map((item, index) => renderGalleryCard(item, index))}
-            </div>
+            {staggered ? (
+              <div className={`${styles.galleryGrid} ${styles.galleryStagger}`}>
+                {[0, 1, 2].map((col) => (
+                  <div key={col} className={styles.staggerCol}>
+                    {gallery.map((item, index) => (index % 3 === col ? renderGalleryCard(item, index) : null))}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className={styles.galleryGrid}>
+                {gallery.map((item, index) => renderGalleryCard(item, index))}
+              </div>
+            )}
 
             {editorialThoughts[0] && renderEditorialThought(editorialThoughts[0], "center")}
           </div>
