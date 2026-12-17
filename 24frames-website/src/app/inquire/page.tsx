@@ -35,33 +35,6 @@ export interface CommissionCategory {
   imageFocalPoint?: string;
 }
 
-export interface VisualDirectionItem {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-}
-
-export interface ServiceOption {
-  id: string;
-  name: string;
-  description: string;
-  tag: string;
-}
-
-export interface CelebrationScale {
-  id: string;
-  title: string;
-  description: string;
-}
-
-const CELEBRATION_SCALES: CelebrationScale[] = [
-  { id: "intimate", title: "Intimate", description: "A single day, close family." },
-  { id: "signature", title: "Signature", description: "A multi-day celebration." },
-  { id: "grand", title: "Grand production", description: "A large guest list and multiple crews." },
-  { id: "undecided", title: "Not sure yet", description: "Let's discuss what fits." },
-];
-
 const COMMISSION_CATEGORIES: CommissionCategory[] = [
   {
     id: "weddings",
@@ -194,84 +167,6 @@ function getTimelineConfig(categoryId: string) {
   }
 }
 
-const VISUAL_DIRECTIONS: VisualDirectionItem[] = [
-  {
-    id: "cinematic",
-    title: "Cinematic & Atmospheric",
-    description: "Rich optical anamorphic depth, natural dusk flares, and chiaroscuro emotional lighting.",
-    image: "/images/portfolio/karthik-falaknama/cover-wf.jpg",
-  },
-  {
-    id: "documentary",
-    title: "Documentary & Candid",
-    description: "Unobtrusive observational mastery capturing unscripted tears, laughter, and family warmth.",
-    image: "/images/stories/bellam-srikonda/IMG_6339-wf.jpg",
-  },
-  {
-    id: "royal",
-    title: "Royal & Editorial",
-    description: "Monumental palace architecture, sculpted royal bridal portraits, and timeless regal composure.",
-    image: "/images/portfolio/sireesh-harshitha/cover-wf.jpg",
-  },
-  {
-    id: "intimate",
-    title: "Intimate & Emotional",
-    description: "Quiet ritual details, shared family glances, sacred promises, and generational tenderness.",
-    image: "/images/portfolio/hrithika-abhishek/cover.jpg",
-  },
-  {
-    id: "fashion-led",
-    title: "Fashion-Led & Art Directed",
-    description: "High-couture lighting, sculptural silhouettes, and avant-garde optical framing.",
-    image: "/images/stories/bellam-srikonda/IMG_6341-wf.jpg",
-  },
-  {
-    id: "balanced",
-    title: "A Harmonious Blend",
-    description: "A balanced symphony combining master cinema films, authentic documentary, and fine-art portraits.",
-    image: "/images/stories/sirish-and-harshitha/IMG_6346-wf.jpg",
-  },
-];
-
-const SERVICE_OPTIONS: ServiceOption[] = [
-  {
-    id: "optical-photo",
-    name: "Optical Cinema Master Photography",
-    description: "Medium-format and optical cinema prime stills, color-calibrated and delivered in master high resolution.",
-    tag: "STILLS ARCHIVE",
-  },
-  {
-    id: "theatrical-cinema",
-    name: "Theatrical 4K Master Cinema Film",
-    description: "Feature-length wedding motion picture edited with bespoke orchestral sound design and cinema color grading.",
-    tag: "MASTER CINEMA",
-  },
-  {
-    id: "signature-reels",
-    name: "Signature Teasers & 4K Vertical Reels",
-    description: "Social-first 9:16 cinematic master cuts delivered within 48–72 hours of major rituals.",
-    tag: "SOCIAL MASTER",
-  },
-  {
-    id: "heirloom-albums",
-    name: "Generational Heirloom Bound Albums",
-    description: "Hand-crafted Italian archival leather fine-art books engineered for multi-generational longevity.",
-    tag: "HEIRLOOM VAULT",
-  },
-  {
-    id: "aerial-cinema",
-    name: "Architectural Drone & Aerial Cinematography",
-    description: "Licensed optical cinema drone sweeps capturing grand palace courtyards and monumental settings.",
-    tag: "AERIAL SUITE",
-  },
-  {
-    id: "extended-crew",
-    name: "Extended Multi-Crew Production",
-    description: "Dedicated parallel cinema teams for extensive guest lists and simultaneous bride and groom celebrations.",
-    tag: "PRODUCTION SCALE",
-  },
-];
-
 const INVESTMENT_RANGES = [
   { id: "tier1", label: "₹12,00,000 – ₹20,00,000", desc: "Essential Master Commission Suite" },
   { id: "tier2", label: "₹20,00,000 – ₹35,00,000", desc: "Signature Royal Multi-Day Archive" },
@@ -284,7 +179,7 @@ export default function InquirePage() {
   // 0: The Invitation (Opening)
   // 1: The Commission Category
   // 2: The Occasion Timeline / Project Scope
-  // 3: Visual Direction & Craft Services
+  // 3: (retired — the Visual Direction & Craft step was removed)
   // 4: The Living Brief & Present Commission
   // 5: Personalized Confirmation Folio
   const [stage, setStage] = useState<number>(0);
@@ -301,18 +196,7 @@ export default function InquirePage() {
   // Non-wedding project scope
   const [projectScope, setProjectScope] = useState<string>("");
 
-  // Creative direction
-  const [selectedDirections, setSelectedDirections] = useState<string[]>(["cinematic", "royal"]);
-  const [inspirationNote, setInspirationNote] = useState<string>("");
-
-  // Services & Investment
-  const [selectedServices, setSelectedServices] = useState<string[]>([
-    "optical-photo",
-    "theatrical-cinema",
-    "signature-reels",
-  ]);
-  const [selectedInvestment, setSelectedInvestment] = useState<string>("tier2");
-  const [selectedScale, setSelectedScale] = useState<string>("signature");
+  const [selectedInvestment] = useState<string>("tier2");
 
   // Client Details
   const [fullName, setFullName] = useState<string>("");
@@ -408,35 +292,6 @@ export default function InquirePage() {
     }, 350);
   };
 
-  /* ── Visual Direction & Service Toggles ── */
-  const toggleDirection = (id: string) => {
-    setSelectedDirections((prev) => {
-      const next = prev.includes(id) ? prev.filter((d) => d !== id) : [...prev, id];
-      if (next.length > 0) {
-        setErrors((errs) => {
-          const updated = { ...errs };
-          delete updated.directions;
-          return updated;
-        });
-      }
-      return next;
-    });
-  };
-
-  const toggleService = (id: string) => {
-    setSelectedServices((prev) => {
-      const next = prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id];
-      if (next.length > 0) {
-        setErrors((errs) => {
-          const updated = { ...errs };
-          delete updated.services;
-          return updated;
-        });
-      }
-      return next;
-    });
-  };
-
   /* ── Navigation & Validation ── */
   const handleNext = () => {
     if (stage === 1 && !selectedCategory) {
@@ -447,37 +302,18 @@ export default function InquirePage() {
       return;
     }
 
-    if (stage === 3) {
-      const stageErrors: Record<string, string> = {};
-      if (selectedDirections.length === 0) {
-        stageErrors.directions = "Choose at least one visual direction";
-      }
-      if (selectedServices.length === 0) {
-        stageErrors.services = "Choose at least one craft service.";
-      }
-      if (!selectedScale) {
-        stageErrors.scale = "Choose the scale of your celebration.";
-      }
-      if (Object.keys(stageErrors).length > 0) {
-        setErrors((prev) => ({ ...prev, ...stageErrors }));
-        return;
-      }
-    }
-
     setErrors((prev) => {
       const next = { ...prev };
       delete next.category;
-      delete next.directions;
-      delete next.services;
-      delete next.scale;
       return next;
     });
-    setStage((prev) => Math.min(5, prev + 1));
+    // Step 3 was retired: the timeline leads straight to the brief.
+    setStage((prev) => Math.min(5, prev === 2 ? 4 : prev + 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleBack = () => {
-    setStage((prev) => Math.max(0, prev - 1));
+    setStage((prev) => Math.max(0, prev === 4 ? 2 : prev - 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -516,17 +352,9 @@ export default function InquirePage() {
         "\n"
       : "") +
     (projectScope && isWeddingLike ? `• *Ritual Notes / Vision:* ${projectScope}\n` : "") +
-    `• *Visual Direction:* ${selectedDirections
-      .map((d) => VISUAL_DIRECTIONS.find((vd) => vd.id === d)?.title || d)
-      .join(", ")}\n` +
-    `• *Requested Craft Services:* ${selectedServices
-      .map((s) => SERVICE_OPTIONS.find((so) => so.id === s)?.name || s)
-      .join(", ")}\n` +
-    `• *Scale of Celebration:* ${CELEBRATION_SCALES.find((s) => s.id === selectedScale)?.title || "Signature"} (${CELEBRATION_SCALES.find((s) => s.id === selectedScale)?.description || ""})\n` +
     `• *Investment Scope:* ${currentInvestment.label}\n` +
     `• *Contact:* ${email} | ${phone}\n` +
     (memoriesToRemember ? `• *Memories to Remember:* "${memoriesToRemember}"\n` : "") +
-    (inspirationNote ? `• *Creative Inspo / Notes:* ${inspirationNote}\n` : "") +
     `----------------------------------------\n` +
     `Assembled via 24 Frames Commission Atelier.`;
 
@@ -589,12 +417,8 @@ export default function InquirePage() {
           phone,
           category: currentCategory.title,
           events: events.map((ev) => ({ name: ev.name, date: ev.date, city: ev.city, venue: ev.venue })),
-          directions: selectedDirections.map((d) => VISUAL_DIRECTIONS.find((vd) => vd.id === d)?.title || d),
-          services: selectedServices.map((sv) => SERVICE_OPTIONS.find((so) => so.id === sv)?.name || sv),
-          scale: CELEBRATION_SCALES.find((sc) => sc.id === selectedScale)?.title || "",
           investment: currentInvestment.label,
           projectScope,
-          inspiration: inspirationNote,
           memories: memoriesToRemember,
         }),
       }).catch(() => null);
@@ -634,10 +458,9 @@ export default function InquirePage() {
             <nav className={styles.headerCenterTracker} aria-label="Commission Progress">
               <div className={styles.journeyTrack}>
                 {[
-                  { step: 1, label: "COMMISSION" },
-                  { step: 2, label: "TIMELINE" },
-                  { step: 3, label: "DIRECTION & CRAFT" },
-                  { step: 4, label: "LIVING BRIEF" },
+                  { step: 1, n: 1, label: "COMMISSION" },
+                  { step: 2, n: 2, label: "TIMELINE" },
+                  { step: 4, n: 3, label: "LIVING BRIEF" },
                 ].map((s, idx) => {
                   const isActive = s.step === stage;
                   const isComplete = s.step < stage;
@@ -665,12 +488,12 @@ export default function InquirePage() {
                             : styles.journeyStepUpcoming
                         }`}
                         aria-current={isActive ? "step" : undefined}
-                        aria-label={`Step 0${s.step}: ${s.label}`}
+                        aria-label={`Step 0${s.n}: ${s.label}`}
                       >
                         {isActive ? (
                           <div className={styles.expandedStepContent}>
                             <span className={styles.activeStepDot} aria-hidden="true">●</span>
-                            <span className={styles.activeStepNum}>0{s.step}</span>
+                            <span className={styles.activeStepNum}>0{s.n}</span>
                             <span className={styles.activeStepLabel}>{s.label}</span>
                           </div>
                         ) : isComplete ? (
@@ -679,7 +502,7 @@ export default function InquirePage() {
                           </div>
                         ) : (
                           <div className={styles.collapsedCircle}>
-                            <span className={styles.circleSymbol}>{s.step}</span>
+                            <span className={styles.circleSymbol}>{s.n}</span>
                           </div>
                         )}
                       </button>
@@ -730,8 +553,8 @@ export default function InquirePage() {
                 </p>
 
                 <p className={styles.invitationSubtext}>
-                  This interactive atelier allows you to compose your visual preferences, outline your
-                  celebration rituals, and assemble a live commission brief tailored for your family.
+                  This interactive atelier lets you outline your celebration and assemble a live
+                  commission brief tailored for your family.
                 </p>
 
                 <div className={styles.invitationActions}>
@@ -744,9 +567,6 @@ export default function InquirePage() {
                     <span className={styles.btnArrowIcon}>→</span>
                   </button>
 
-                  <Link href="/" className={styles.secondaryAtelierBtn}>
-                    <span>Explore Visual Archive</span>
-                  </Link>
                 </div>
               </div>
             </div>
@@ -770,7 +590,7 @@ export default function InquirePage() {
             <div className={styles.stageHeader}>
               <div className={styles.stageEyebrowRow}>
                 <span className={styles.stageEyebrow}>STAGE I · THE COMMISSION</span>
-                <span className={styles.stageStepMarker}>01 / 04</span>
+                <span className={styles.stageStepMarker}>01 / 03</span>
               </div>
               <h2 className={styles.stageHeadline}>What sacred story shall we document?</h2>
               <p className={styles.stageSubtitle}>
@@ -844,8 +664,8 @@ export default function InquirePage() {
                 </button>
               </div>
               <div className={styles.stageTopNavRight}>
-                <button onClick={handleNext} className={styles.primaryAtelierBtn} type="button" aria-label="Continue to Direction and Craft">
-                  <span>Continue to Direction &amp; Craft</span>
+                <button onClick={handleNext} className={styles.primaryAtelierBtn} type="button" aria-label="Continue to Living Brief">
+                  <span>Continue to Living Brief</span>
                   <span className={styles.btnArrowIcon}>→</span>
                 </button>
               </div>
@@ -854,7 +674,7 @@ export default function InquirePage() {
             <div className={styles.stageHeader}>
               <div className={styles.stageEyebrowRow}>
                 <span className={styles.stageEyebrow}>{timelineConfig.stageEyebrow}</span>
-                <span className={styles.stageStepMarker}>02 / 04</span>
+                <span className={styles.stageStepMarker}>02 / 03</span>
               </div>
               <h2 className={styles.stageHeadline}>{timelineConfig.headline}</h2>
               <p className={styles.stageSubtitle}>{timelineConfig.subtitle}</p>
@@ -991,182 +811,6 @@ export default function InquirePage() {
         )}
 
         {/* ════════════════════════════════════════════════════════════
-           STAGE 3: VISUAL DIRECTION & CRAFT SERVICES
-           ════════════════════════════════════════════════════════════ */}
-        {stage === 3 && (
-          <section className={styles.stageSection} aria-label="Visual Direction & Craft Services">
-            <div className={styles.stageTopNav}>
-              <div className={styles.stageTopNavLeft}>
-                <button onClick={handleBack} className={styles.backStepQuietBtn} type="button" aria-label="Go to previous step">
-                  <span className={styles.backArrowIcon}>←</span>
-                  <span>Back</span>
-                </button>
-              </div>
-              <div className={styles.stageTopNavRight}>
-                <button onClick={handleNext} className={styles.continueToBriefBtn} type="button" aria-label="Continue to Living Brief">
-                  <span>CONTINUE TO LIVING BRIEF</span>
-                  <span className={styles.btnArrowIcon}>→</span>
-                </button>
-              </div>
-            </div>
-
-            <div className={styles.stageHeader}>
-              <div className={styles.stageEyebrowRow}>
-                <span className={styles.stageEyebrow}>STAGE III · VISUAL DIRECTION &amp; CRAFT</span>
-                <span className={styles.stageStepMarker}>03 / 04</span>
-              </div>
-              <h2 className={styles.stageHeadline}>Compose your aesthetic &amp; craft suite.</h2>
-              <p className={styles.stageSubtitle}>
-                Select the visual styles that resonate with your family, and tailor the cinema and
-                photography services required for your commission.
-              </p>
-            </div>
-
-            {/* Part A: Visual Direction Preferences */}
-            <div className={styles.subSectionBlock}>
-              <div className={styles.subSectionTitleRow}>
-                <h3 className={styles.subSectionTitle}>Visual direction preferences</h3>
-                <span className={styles.subSectionNote}>Select one or several</span>
-              </div>
-
-              <div className={styles.directionGrid}>
-                {VISUAL_DIRECTIONS.map((dir) => {
-                  const isSelected = selectedDirections.includes(dir.id);
-
-                  return (
-                    <button
-                      key={dir.id}
-                      type="button"
-                      onClick={() => toggleDirection(dir.id)}
-                      className={`${styles.directionCard} ${isSelected ? styles.directionCardSelected : ""}`}
-                      aria-pressed={isSelected}
-                    >
-                      <div className={styles.directionImgWrap}>
-                        <img src={dir.image} alt={dir.title} className={styles.directionImg} />
-                        <div className={styles.directionOverlay} />
-                        <div className={`${styles.circleIndicator} ${isSelected ? styles.circleIndicatorSelected : ""}`}>
-                          {isSelected && <span>✓</span>}
-                        </div>
-                      </div>
-
-                      <div className={styles.directionContent}>
-                        <h4 className={styles.directionCardTitle}>{dir.title}</h4>
-                        <p className={styles.directionCardDesc}>{dir.description}</p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {errors.directions && (
-                <div className={styles.inlineErrorWarning}>
-                  <span className={styles.errorIcon}>!</span>
-                  <span>{errors.directions}</span>
-                </div>
-              )}
-
-              <div className={styles.optionalInspoRow}>
-                <label className={styles.fieldLabel}>Specific visual references or Pinterest / inspiration link (optional)</label>
-                <input
-                  type="text"
-                  value={inspirationNote}
-                  onChange={(e) => setInspirationNote(e.target.value)}
-                  placeholder="Paste a link or mention films, styles or aesthetics you love..."
-                  className={styles.atelierInput}
-                />
-              </div>
-            </div>
-
-            {/* Part B: Selectable Craft Services */}
-            <div className={styles.subSectionBlock}>
-              <div className={styles.subSectionTitleRow}>
-                <h3 className={styles.subSectionTitle}>Selectable craft services</h3>
-                <span className={styles.subSectionNote}>Curated for uncompromised archival quality</span>
-              </div>
-
-              <div className={styles.servicesGrid}>
-                {SERVICE_OPTIONS.map((srv) => {
-                  const isChecked = selectedServices.includes(srv.id);
-
-                  return (
-                    <button
-                      key={srv.id}
-                      type="button"
-                      onClick={() => toggleService(srv.id)}
-                      className={`${styles.serviceCard} ${isChecked ? styles.serviceCardChecked : ""}`}
-                      aria-pressed={isChecked}
-                    >
-                      <div className={styles.serviceTopRow}>
-                        <span className={styles.serviceTag}>{srv.tag}</span>
-                        <div className={`${styles.serviceCheckbox} ${isChecked ? styles.serviceCheckboxChecked : ""}`}>
-                          {isChecked ? <span>✓</span> : null}
-                        </div>
-                      </div>
-
-                      <h4 className={styles.serviceName}>{srv.name}</h4>
-                      <p className={styles.serviceDesc}>{srv.description}</p>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {errors.services && (
-                <div className={styles.inlineErrorWarning}>
-                  <span className={styles.errorIcon}>!</span>
-                  <span>{errors.services}</span>
-                </div>
-              )}
-            </div>
-
-            {/* Part C: Scale of Celebration */}
-            <div className={styles.subSectionBlock}>
-              <div className={styles.subSectionTitleRow}>
-                <h3 className={styles.subSectionTitle}>Scale of celebration</h3>
-                <span className={styles.subSectionNote}>Helps us plan the right crew and equipment</span>
-              </div>
-
-              <div className={styles.celebrationGrid}>
-                {CELEBRATION_SCALES.map((scale) => {
-                  const isChosen = selectedScale === scale.id;
-
-                  return (
-                    <button
-                      key={scale.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedScale(scale.id);
-                        setErrors((prev) => {
-                          const next = { ...prev };
-                          delete next.scale;
-                          return next;
-                        });
-                      }}
-                      className={`${styles.celebrationCard} ${isChosen ? styles.celebrationCardChosen : ""}`}
-                      aria-pressed={isChosen}
-                    >
-                      <div className={styles.celebrationTop}>
-                        <h4 className={styles.celebrationTitle}>{scale.title}</h4>
-                        <div className={`${styles.radioCircle} ${isChosen ? styles.radioCircleChosen : ""}`}>
-                          {isChosen && <span className={styles.radioInnerDot} />}
-                        </div>
-                      </div>
-                      <p className={styles.celebrationDesc}>{scale.description}</p>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {errors.scale && (
-                <div className={styles.inlineErrorWarning}>
-                  <span className={styles.errorIcon}>!</span>
-                  <span>{errors.scale}</span>
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
-        {/* ════════════════════════════════════════════════════════════
            STAGE 4: THE LIVING BRIEF & PRESENT COMMISSION
            ════════════════════════════════════════════════════════════ */}
         {stage === 4 && (
@@ -1199,7 +843,7 @@ export default function InquirePage() {
             </div>
 
             <div className={styles.stageHeader}>
-              <span className={styles.stageEyebrow}>STAGE IV · THE LIVING BRIEF</span>
+              <span className={styles.stageEyebrow}>STAGE III · THE LIVING BRIEF</span>
               <h2 className={styles.stageHeadline}>Your Master Commission Brief.</h2>
               <p className={styles.stageSubtitle}>
                 This archival document has been live-assembled from your selections. Review your
@@ -1274,64 +918,6 @@ export default function InquirePage() {
                     )}
                   </div>
 
-                  {/* Visual Direction Section */}
-                  <div className={styles.docSection}>
-                    <div className={styles.docSectionTitleRow}>
-                      <span className={styles.docSectionKicker}>III. VISUAL DIRECTION</span>
-                      <button onClick={() => handleJumpToStage(3)} className={styles.editSectionBtn}>
-                        Edit ↗
-                      </button>
-                    </div>
-                    <div className={styles.docTagsRow}>
-                      {selectedDirections.map((d) => {
-                        const dir = VISUAL_DIRECTIONS.find((vd) => vd.id === d);
-                        return (
-                          <span key={d} className={styles.docPillTag}>
-                            {dir?.title || d}
-                          </span>
-                        );
-                      })}
-                    </div>
-                    {inspirationNote && (
-                      <div className={styles.docInspoNote}>“{inspirationNote}”</div>
-                    )}
-                  </div>
-
-                    {/* Craft Services Section */}
-                  <div className={styles.docSection}>
-                    <div className={styles.docSectionTitleRow}>
-                      <span className={styles.docSectionKicker}>IV. CRAFT SERVICES</span>
-                      <button onClick={() => handleJumpToStage(3)} className={styles.editSectionBtn}>
-                        Edit ↗
-                      </button>
-                    </div>
-                    <ul className={styles.docServicesList}>
-                      {selectedServices.map((s) => {
-                        const srv = SERVICE_OPTIONS.find((so) => so.id === s);
-                        return (
-                          <li key={s} className={styles.docServiceBullet}>
-                            <span>• {srv?.name || s}</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-
-                  {/* Scale of Celebration Section */}
-                  <div className={styles.docSection}>
-                    <div className={styles.docSectionTitleRow}>
-                      <span className={styles.docSectionKicker}>V. SCALE OF CELEBRATION</span>
-                      <button onClick={() => handleJumpToStage(3)} className={styles.editSectionBtn}>
-                        Edit ↗
-                      </button>
-                    </div>
-                    <div className={styles.docValueHighlighted}>
-                      {CELEBRATION_SCALES.find((s) => s.id === selectedScale)?.title || "Signature"}
-                    </div>
-                    <div className={styles.docValueMuted}>
-                      {CELEBRATION_SCALES.find((s) => s.id === selectedScale)?.description || "A multi-day celebration."}
-                    </div>
-                  </div>
                 </div>
 
                 <div className={styles.folioDocFooter}>
