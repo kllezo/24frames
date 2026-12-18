@@ -207,6 +207,14 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     },
     gallery: [
       {
+        id: "c-04",
+        title: "Manchu Manoj",
+        client: "Celebrity Reception Gathering",
+        image: "/images/disciplines/celebrities/IMG_6474-wf.jpg",
+        caption: "A milestone, spoken aloud",
+        aspect: "portrait"
+      },
+      {
         id: "c-08",
         title: "Vijay Deverakonda",
         client: "Cinema Portraiture",
@@ -215,22 +223,6 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
         caption: "Ease, in black",
         aspect: "portrait",
         focus: "50% 25%"
-      },
-      {
-        id: "c-04",
-        title: "At the podium",
-        client: "Celebrity Reception Gathering",
-        image: "/images/disciplines/celebrities/IMG_6474-wf.jpg",
-        caption: "A milestone, spoken aloud",
-        aspect: "portrait"
-      },
-      {
-        id: "c-05",
-        title: "Grace",
-        client: "Distinguished Family Portrait",
-        image: "/images/disciplines/celebrities/IMG_6476-wf.jpg",
-        caption: "A greeting in green silk",
-        aspect: "portrait"
       },
       {
         id: "c-09",
@@ -243,8 +235,16 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
         focus: "50% 30%"
       },
       {
+        id: "c-05",
+        title: "Regina Cassandra",
+        client: "Distinguished Family Portrait",
+        image: "/images/disciplines/celebrities/IMG_6476-wf.jpg",
+        caption: "A greeting in green silk",
+        aspect: "portrait"
+      },
+      {
         id: "c-06",
-        title: "In black",
+        title: "Kartikeya Gummakonda",
         client: "High-Profile Bridal Commission",
         image: "/images/disciplines/celebrities/IMG_6278-wf.jpg",
         caption: "A quiet, assured portrait",
@@ -252,7 +252,7 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
       },
       {
         id: "c-07",
-        title: "Warmth",
+        title: "Payal Rajput",
         client: "Cinema Luminary Portraiture",
         image: "/images/disciplines/celebrities/IMG_6468-wf.jpg",
         caption: "A smile between takes",
