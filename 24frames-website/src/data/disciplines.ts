@@ -207,6 +207,16 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     },
     gallery: [
       {
+        id: "c-08",
+        title: "Vijay Deverakonda",
+        client: "Cinema Portraiture",
+        image: "/images/disciplines/celebrities/vijay-deverakonda.jpg",
+        webp: "/images/disciplines/celebrities/vijay-deverakonda.webp",
+        caption: "Ease, in black",
+        aspect: "portrait",
+        focus: "50% 25%"
+      },
+      {
         id: "c-04",
         title: "At the podium",
         client: "Celebrity Reception Gathering",
@@ -223,6 +233,16 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
         aspect: "portrait"
       },
       {
+        id: "c-09",
+        title: "Rashmika Mandanna",
+        client: "Cinema Event Portraiture",
+        image: "/images/disciplines/celebrities/rashmika-mandanna.jpg",
+        webp: "/images/disciplines/celebrities/rashmika-mandanna.webp",
+        caption: "A smile from the front row",
+        aspect: "portrait",
+        focus: "50% 30%"
+      },
+      {
         id: "c-06",
         title: "In black",
         client: "High-Profile Bridal Commission",
@@ -237,26 +257,6 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
         image: "/images/disciplines/celebrities/IMG_6468-wf.jpg",
         caption: "A smile between takes",
         aspect: "portrait"
-      },
-      {
-        id: "c-08",
-        title: "Vijay Deverakonda",
-        client: "Cinema Portraiture",
-        image: "/images/disciplines/celebrities/vijay-deverakonda.jpg",
-        webp: "/images/disciplines/celebrities/vijay-deverakonda.webp",
-        caption: "Ease, in black",
-        aspect: "portrait",
-        focus: "50% 25%"
-      },
-      {
-        id: "c-09",
-        title: "Rashmika Mandanna",
-        client: "Cinema Event Portraiture",
-        image: "/images/disciplines/celebrities/rashmika-mandanna.jpg",
-        webp: "/images/disciplines/celebrities/rashmika-mandanna.webp",
-        caption: "A smile from the front row",
-        aspect: "portrait",
-        focus: "50% 30%"
       }
     ],
     quotes: [

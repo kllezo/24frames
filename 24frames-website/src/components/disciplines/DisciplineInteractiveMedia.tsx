@@ -153,8 +153,11 @@ export default function DisciplineInteractiveMedia({
      row evenly. */
   // Weddings: an editorial stagger — portrait frames in three columns, the middle one set lower.
   const staggered = shortTitle.toLowerCase() === "weddings";
+  // Celebrities: a rhythm of tall portraits and stacked pairs.
+  const rhythm = shortTitle.toLowerCase() === "celebrities" && gallery.length === 6;
   const tileClass = (i: number) => {
     if (staggered) return styles.staggerTile;
+    if (rhythm) return styles.rhythmTile;
     // A single frame left over would sit alone: lay the last six out as two rows of three.
     if (gallery.length >= 6 && gallery.length % 5 === 1 && i >= gallery.length - 6) return styles.tail3;
     const block = Math.floor(i / 5);
@@ -247,7 +250,7 @@ export default function DisciplineInteractiveMedia({
                 ))}
               </div>
             ) : (
-              <div className={styles.galleryGrid}>
+              <div className={`${styles.galleryGrid} ${rhythm ? styles.galleryRhythm : ""}`}>
                 {gallery.map((item, index) => renderGalleryCard(item, index))}
               </div>
             )}

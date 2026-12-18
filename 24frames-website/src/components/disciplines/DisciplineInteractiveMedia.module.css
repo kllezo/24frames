@@ -932,3 +932,38 @@
   .staggerCol { display: contents; }
   .galleryStagger .staggerTile .galleryImgWrap { aspect-ratio: 4 / 5 !important; }
 }
+
+/* Celebrities: tall portrait, stacked pair, tall portrait, stacked pair. */
+.galleryGrid.galleryRhythm {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, clamp(13rem, 19vw, 20rem));
+  grid-auto-rows: unset;
+  grid-auto-flow: row;
+  gap: clamp(0.85rem, 1.6vw, 1.4rem);
+}
+.galleryRhythm .rhythmTile { grid-column: auto; grid-row: auto; }
+.galleryRhythm .rhythmTile:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+.galleryRhythm .rhythmTile:nth-child(2) { grid-column: 2; grid-row: 1; }
+.galleryRhythm .rhythmTile:nth-child(3) { grid-column: 2; grid-row: 2; }
+.galleryRhythm .rhythmTile:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; }
+.galleryRhythm .rhythmTile:nth-child(5) { grid-column: 4; grid-row: 1; }
+.galleryRhythm .rhythmTile:nth-child(6) { grid-column: 4; grid-row: 2; }
+.galleryRhythm .rhythmTile:nth-child(3n + 2) .galleryImg,
+.galleryRhythm .rhythmTile:nth-child(3n) .galleryImg { object-position: 50% 22% !important; }
+@media (max-width: 960px) {
+  .galleryGrid.galleryRhythm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, clamp(12rem, 36vw, 18rem));
+  }
+  .galleryRhythm .rhythmTile:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+  .galleryRhythm .rhythmTile:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .galleryRhythm .rhythmTile:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .galleryRhythm .rhythmTile:nth-child(4) { grid-column: 2; grid-row: 3 / span 2; }
+  .galleryRhythm .rhythmTile:nth-child(5) { grid-column: 1; grid-row: 3; }
+  .galleryRhythm .rhythmTile:nth-child(6) { grid-column: 1; grid-row: 4; }
+}
+@media (max-width: 560px) {
+  .galleryGrid.galleryRhythm { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; }
+  .galleryRhythm .rhythmTile:nth-child(n) { grid-column: auto; grid-row: auto; }
+  .galleryRhythm .rhythmTile .galleryImgWrap { aspect-ratio: 4 / 5; height: auto; }
+}
