@@ -99,7 +99,7 @@ export const COLLECTION_DISCIPLINES: CollectionDiscipline[] = [
     count: "50+ ANAMORPHIC FILMS",
     tagline: "2.39:1 Anamorphic motion pictures paired with orchestral audio scores.",
     heroDescription:
-      "Shot with dedicated cinema crews on ARRI and Sony FX cinema lines. Edited as theatrical-grade wedding features.",
+      "Shot with dedicated cinema crews on Nikon Z cinema lines. Edited as theatrical-grade wedding features.",
     image: "/images/disciplines/cinema/IMG_6289-wf.jpg",
     webpImage: "/images/disciplines/cinema/IMG_6289-wf.webp",
     fallbackImage: "/images/disciplines/cinema/IMG_6467.jpg",

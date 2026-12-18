@@ -51,8 +51,8 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
       "From Megastar Chiranjeevi to Akkineni Nagarjuna and Naga Chaitanya, dignitaries joined on stage to celebrate the union of Bellamkonda Sai Sreenivas & Kavya Reddy."
     ],
     filmReel: {
-      camera: "Sony FX6 & FX3 Cinema Line",
-      lens: "Zeiss Supreme Primes & G-Master 50mm f/1.2",
+      camera: "Nikon Z9 & Z6III Cinema Line",
+      lens: "NIKKOR Z 50mm f/1.2 S & Z Primes",
       aspectRatio: "2.39:1 Anamorphic",
       colorProfile: "S-Cinetone / Custom 24F Film Emulsion",
       framesCount: "4,200 curated still frames"
@@ -156,8 +156,8 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
       "The celebration transitioned seamlessly from traditional temple entryway florals to an electrifying concert Sangeet stage beneath hundreds of mirror disco spheres."
     ],
     filmReel: {
-      camera: "Sony FX3 & A1 Flagships",
-      lens: "Leica R Vintage Primes",
+      camera: "Nikon Z8 & Z9 Flagships",
+      lens: "NIKKOR Z f/1.2 S Primes",
       aspectRatio: "16:9 Cinema Wide",
       colorProfile: "Custom 24F Emulsion",
       framesCount: "2,800 curated still frames"
@@ -204,8 +204,8 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
       "From fine-art macro captures of varmala florals against intricate zardozi weaves to an exuberant couple dance before the mandap, every frame celebrates organic emotion."
     ],
     filmReel: {
-      camera: "Hasselblad X2D 100C",
-      lens: "Hasselblad XCD 55V & 90V",
+      camera: "Nikon Z8",
+      lens: "NIKKOR Z 58mm f/0.95 S & 85mm f/1.2 S",
       aspectRatio: "3:4 Fine Art Portrait",
       colorProfile: "Natural Color Solution (HNCS)",
       framesCount: "Curated Master Selection"
@@ -251,7 +251,7 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
       "Graded with archival film print curves and accompanied by an orchestral audio master."
     ],
     filmReel: {
-      camera: "Sony FX6 & FX3 Multi-Cam Cinema Rig",
+      camera: "Nikon Z9 & Z6III Multi-Cam Cinema Rig",
       lens: "Cooke Anamorphic /i Cinema Primes",
       aspectRatio: "2.39:1 Anamorphic Cinema",
       colorProfile: "Custom 24F Warm Master LUT",
@@ -283,8 +283,8 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
       "Produced and edited by 24 Frames Wedding Films."
     ],
     filmReel: {
-      camera: "Sony FX9 & Sony FX6 Multi-Cam Cinema Rig",
-      lens: "Angénieux EZ-1 & Sony G-Master Primes",
+      camera: "Nikon Z9 & Z8 Multi-Cam Cinema Rig",
+      lens: "NIKKOR Z S-Line Zooms & Primes",
       aspectRatio: "2.39:1 Cinema",
       colorProfile: "S-Gamut3.Cine / S-Log3 Grade",
       framesCount: "Duration: 14m 55s Feature Length"

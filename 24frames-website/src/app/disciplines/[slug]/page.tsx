@@ -199,29 +199,6 @@ export default async function DisciplineDetailPage({ params }: PageProps) {
             </div>
             )}
 
-            {/* Archival Specification Grid */}
-            <div className={styles.specGrid}>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>LEAD ARTIST</span>
-                <span className={styles.specValue}>{discipline.metadata.leadArtist}</span>
-              </div>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>OPTICS & PROFILE</span>
-                <span className={styles.specValue}>
-                  {discipline.metadata.opticsProfile}
-                </span>
-              </div>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>ARCHIVE ESTABLISHED</span>
-                <span className={styles.specValue}>{discipline.metadata.established}</span>
-              </div>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>DOCUMENTED COMMISSIONS</span>
-                <span className={styles.specValue}>
-                  {discipline.metadata.archiveVolume}
-                </span>
-              </div>
-            </div>
           </div>
         </section>
 

@@ -94,7 +94,7 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     metadata: {
       disciplineNumber: "01 / 05",
       leadArtist: "Phani Gogireddy",
-      opticsProfile: "Leica Summilux & Zeiss Supreme Cinema Primes",
+      opticsProfile: "Nikon Z9 & NIKKOR Z Primes",
       established: "2012",
       archiveVolume: "350+ Vedic Ceremonies Documented",
       primaryLocations: ["Hyderabad", "Bengaluru", "Chennai", "Udaipur", "Tirupati"]
@@ -190,7 +190,7 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     curatorialNotes: [
       "Our celebrity portraiture eschews superficial gloss in favor of cinema-grade key lighting, dimensional shadows, and honest expressions.",
       "Verified historical commissions include the grand reception coverage of Indian cinema star Bellamkonda Sai Sreenivas & Kavya Reddy, longstanding mentorship associations with Tollywood actor Manchu Manoj, and official collaborations honored by industry stalwarts such as Dia Mirza and veteran cinematographer K.K. Senthil Kumar (ISC).",
-      "Every portrait is captured using Hasselblad medium format and custom-calibrated cinema lenses to render nuanced skin tones and authentic textile textures."
+      "Every portrait is captured using Nikon Z-series cameras and NIKKOR Z lenses to render nuanced skin tones and authentic textile textures."
     ],
     heroImage: "/images/disciplines/celebrities/ac5a03ed-7e13-465b-92b0-c7bd3053af69-wf.JPG",
     heroWebp: "/images/disciplines/celebrities/ac5a03ed-7e13-465b-92b0-c7bd3053af69-wf.JPG.webp",
@@ -200,7 +200,7 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     metadata: {
       disciplineNumber: "02 / 05",
       leadArtist: "Phani Gogireddy",
-      opticsProfile: "Medium Format 100MP & ARRI Cinema Lighting",
+      opticsProfile: "Nikon Z9 & Cinema Lighting",
       established: "2014",
       archiveVolume: "15+ Public Figure & Celebrity Commissions",
       primaryLocations: ["Jubilee Hills", "Banjara Hills", "Shamshabad", "Chennai"]
@@ -424,7 +424,7 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     metadata: {
       disciplineNumber: "04 / 05",
       leadArtist: "Phani Gogireddy",
-      opticsProfile: "Medium Format 100MP & Macro Optical Primes",
+      opticsProfile: "Nikon Z8 & NIKKOR Z MC Macro",
       established: "2016",
       archiveVolume: "10+ Dedicated Editorial Lookbooks",
       primaryLocations: ["Hyderabad", "Mumbai", "Chennai"]
@@ -544,11 +544,11 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     count: "50+ Anamorphic Films",
     tagline: "2.39:1 Anamorphic motion pictures paired with orchestral audio scores.",
     heroDescription:
-      "Shot with dedicated cinema crews on ARRI and Sony FX cinema lines. Edited as theatrical-grade wedding features.",
+      "Shot with dedicated cinema crews on Nikon Z cinema lines. Edited as theatrical-grade wedding features.",
     fullDescription:
       "Cinema is the heartbeat of 24 Frames. Founded by Phani Gogireddy with roots in Telugu feature cinema, we craft widescreen motion pictures that reject standard videography conventions. Each film is shot on genuine cinema lenses, recorded with multi-track orchestral audio, and edited with theatrical narrative discipline.",
     curatorialNotes: [
-      "Our cinematography units utilize Sony FX6 and FX3 cinema cameras mounted with anamorphic lenses to deliver true 2.39:1 widescreen scope with cinematic oval bokeh and flare characteristics.",
+      "Our cinematography units utilize Nikon Z9 and Z6III cinema cameras mounted with anamorphic lenses to deliver true 2.39:1 widescreen scope with cinematic oval bokeh and flare characteristics.",
       "Audio is recorded on 32-bit float wireless systems, ensuring sacred Vedic mantras, emotional parental toasts, and delicate acoustic performances are preserved with pristine clarity.",
       "Color grading is performed in DaVinci Resolve using our proprietary custom 24F film emulsion look, honoring organic skin tones while lending timeless celluloid warmth."
     ],
@@ -559,7 +559,7 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
     metadata: {
       disciplineNumber: "05 / 05",
       leadArtist: "Phani Gogireddy & Cinema Unit",
-      opticsProfile: "Sony FX6 / FX3 Cinema Line & Anamorphic Primes",
+      opticsProfile: "Nikon Z9 / Z6III & Anamorphic Primes",
       established: "2012",
       archiveVolume: "50+ Theatrical Widescreen Wedding Films",
       primaryLocations: ["Hyderabad", "Dubai", "Goa", "Bengaluru", "Chennai"]

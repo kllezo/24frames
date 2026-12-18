@@ -373,7 +373,7 @@ export default function ClientGalleryPage() {
                                   <span className={styles.playTriangleIcon} aria-hidden="true">▶</span>
                                 </button>
                                 <span className={styles.cinemaQualityBadge}>
-                                  4K THEATRICAL CUT · SONY FX9 &amp; FX6 CINEMA PRIMES
+                                  4K THEATRICAL CUT · NIKON Z9 &amp; NIKKOR Z PRIMES
                                 </span>
                               </div>
 
