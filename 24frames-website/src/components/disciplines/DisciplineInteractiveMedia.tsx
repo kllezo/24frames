@@ -24,9 +24,7 @@ const DISCIPLINE_EDITORIAL_THOUGHTS: Record<string, string[]> = {
     "Observational reverence for sacred rituals, family blessings, and the quiet spaces between.",
     "Preserving the emotional truth of your wedding without theatrical interference.",
   ],
-  celebrities: [
-    "Beyond the public spotlight lies the quiet, sculptural dignity of character.",
-  ],
+  celebrities: [],
   events: [
     "The electric symphony of thousands gathered under celebratory skies.",
   ],

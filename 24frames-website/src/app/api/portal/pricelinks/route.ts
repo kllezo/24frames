@@ -31,10 +31,13 @@ export async function POST(request: Request) {
   if (!sameOrigin(request)) return json({ error: "Not allowed." }, 403);
   const me = await requireRole("owner", "sales");
   if (me instanceof Response) return me;
-  const b = await body<{ mode?: "percent" | "exact"; percent?: number; prices?: Record<string, number>; label?: string; email?: string }>(request, 8000);
+  const b = await body<{ mode?: "percent" | "exact" | "standard"; percent?: number; prices?: Record<string, number>; label?: string; email?: string }>(request, 8000);
   let factor = 1;
   let prices: Record<string, number> | null = null;
-  if (b?.mode === "exact") {
+  if (b?.mode === "standard") {
+    /* Standard rates: the normal rate card — the link still assigns the lead to whoever made it. */
+    factor = 1;
+  } else if (b?.mode === "exact") {
     /* Exact prices: the team types the price for any service; blanks stay at the normal rate. */
     const config = (await getConfig()).config;
     prices = cleanOverrides(b.prices, config);

@@ -21,7 +21,7 @@ type Svc = { id: string; name: string; price: number };
 export default function PriceLinks({ me, services }: { me: PublicAccount; services: Svc[] }) {
   const [links, setLinks] = useState<Link[] | null>(null);
   const [label, setLabel] = useState("");
-  const [mode, setMode] = useState<"percent" | "exact">("percent");
+  const [mode, setMode] = useState<"percent" | "exact" | "standard">("percent");
   const [percent, setPercent] = useState("15");
   const [prices, setPrices] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -54,7 +54,9 @@ export default function PriceLinks({ me, services }: { me: PublicAccount; servic
       body: JSON.stringify(
         mode === "exact"
           ? { mode, label, prices: Object.fromEntries(Object.entries(prices).filter(([, v]) => v.trim() !== "").map(([k, v]) => [k, Number(v.replace(/[^\d.]/g, ""))])) }
-          : { mode, label, percent: Number(percent) },
+          : mode === "standard"
+            ? { mode, label }
+            : { mode, label, percent: Number(percent) },
       ),
     }).catch(() => null);
     const d = res ? ((await res.json().catch(() => ({}))) as { link?: Link; error?: string }) : {};
@@ -76,7 +78,7 @@ export default function PriceLinks({ me, services }: { me: PublicAccount; servic
     const v = (prices[s.id] ?? "").replace(/[^\d.]/g, "");
     return v !== "" && Number(v) !== s.price;
   }).length;
-  const ready = !!label.trim() && (mode === "exact" ? changed > 0 : Number.isFinite(pct) && pct !== 0);
+  const ready = !!label.trim() && (mode === "standard" || (mode === "exact" ? changed > 0 : Number.isFinite(pct) && pct !== 0));
   return (
     <div className={`${cx.cinema} ${qx.page}`}>
       <DeskTop me={me} current="links" />
@@ -110,6 +112,9 @@ export default function PriceLinks({ me, services }: { me: PublicAccount; servic
                 <button role="tab" aria-selected={mode === "exact"} className={mode === "exact" ? ix.segOn : ""} onClick={() => setMode("exact")}>
                   Exact prices
                 </button>
+                <button role="tab" aria-selected={mode === "standard"} className={mode === "standard" ? ix.segOn : ""} onClick={() => setMode("standard")}>
+                  Standard rates
+                </button>
               </div>
               <div className={ix.formRow}>
                 {mode === "percent" && (
@@ -142,7 +147,9 @@ export default function PriceLinks({ me, services }: { me: PublicAccount; servic
                 </div>
               )}
               <p className={ix.panelNote}>
-                {mode === "exact"
+                {mode === "standard"
+                  ? "The normal rate card — a personal sign-up link for this client."
+                  : mode === "exact"
                   ? changed
                     ? `${changed} service${changed === 1 ? "" : "s"} repriced; everything left blank stays at the normal rate.`
                     : "Type the price you want for any service — leave the rest blank to keep the normal rate."

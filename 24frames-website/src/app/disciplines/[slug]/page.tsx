@@ -5,6 +5,7 @@ import { DISCIPLINES_DATA, DisciplineItem } from "@/data/disciplines";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import DisciplineInteractiveMedia from "@/components/disciplines/DisciplineInteractiveMedia";
+import FilmLineup from "@/components/disciplines/FilmLineup";
 import styles from "./DisciplineDetail.module.css";
 
 interface PageProps {
@@ -268,13 +269,12 @@ export default async function DisciplineDetailPage({ params }: PageProps) {
                   Watch the <em>full features</em>
                 </h2>
               </div>
-              <div className={`${styles.filmsGrid} ${films.length >= 3 && films.length <= 5 ? styles.filmsLineup : ""}`}>
-                {films.map((f, i) => (
-                  <figure
-                    key={f.youtubeId}
-                    className={`${styles.film} ${i === 0 ? styles.filmLead : styles.filmSide}`}
-                    style={i === 0 && films.length >= 3 && films.length <= 5 ? ({ "--side": films.length - 1 } as React.CSSProperties) : undefined}
-                  >
+              {films.length >= 3 && films.length <= 5 ? (
+                <FilmLineup films={films} />
+              ) : (
+                <div className={styles.filmsGrid}>
+                {films.map((f) => (
+                  <figure key={f.youtubeId} className={styles.film}>
                     <div className={styles.filmFrame}>
                       <iframe
                         src={`https://www.youtube-nocookie.com/embed/${f.youtubeId}?rel=0&modestbranding=1`}
@@ -292,6 +292,7 @@ export default async function DisciplineDetailPage({ params }: PageProps) {
                   </figure>
                 ))}
               </div>
+              )}
             </div>
           </section>
         )}

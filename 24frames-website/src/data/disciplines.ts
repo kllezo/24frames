@@ -237,6 +237,26 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
         image: "/images/disciplines/celebrities/IMG_6468-wf.jpg",
         caption: "A smile between takes",
         aspect: "portrait"
+      },
+      {
+        id: "c-08",
+        title: "Vijay Deverakonda",
+        client: "Cinema Portraiture",
+        image: "/images/disciplines/celebrities/vijay-deverakonda.jpg",
+        webp: "/images/disciplines/celebrities/vijay-deverakonda.webp",
+        caption: "Ease, in black",
+        aspect: "portrait",
+        focus: "50% 25%"
+      },
+      {
+        id: "c-09",
+        title: "Rashmika Mandanna",
+        client: "Cinema Event Portraiture",
+        image: "/images/disciplines/celebrities/rashmika-mandanna.jpg",
+        webp: "/images/disciplines/celebrities/rashmika-mandanna.webp",
+        caption: "A smile from the front row",
+        aspect: "portrait",
+        focus: "50% 30%"
       }
     ],
     quotes: [
@@ -244,16 +264,6 @@ export const DISCIPLINES_DATA: Record<string, DisciplineItem> = {
         text: "Beyond the roar of the applause, the quiet dignity of character speaks loudest.",
         placement: "curatorial",
         align: "left",
-      },
-      {
-        text: "Not a pose for an audience, but a testament to who you are when the lights go down.",
-        placement: "mid-gallery",
-        align: "right",
-      },
-      {
-        text: "Monuments fade; iconic character studies endure.",
-        placement: "pre-related",
-        align: "center",
       },
     ],
     relatedSlugs: ["weddings", "fashion", "cinema"]
